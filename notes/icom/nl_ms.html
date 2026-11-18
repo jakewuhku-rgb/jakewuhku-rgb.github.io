@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICOM6012 — Lecture 5: Network Layer Master Study Suite</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<style>
+  :root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --bg-elevated: #273549;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-blue: #38bdf8;
+    --accent-indigo: #818cf8;
+    --accent-emerald: #34d399;
+    --accent-amber: #fbbf24;
+    --accent-rose: #fb7185;
+    --border-color: #334155;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --radius-md: 10px;
+    --radius-lg: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sticky Navigation */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 16px;
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .course-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .course-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  .tab-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border-color: var(--accent-blue);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+  }
+
+  /* Main Container */
+  .main-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 16px 64px;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.25s ease-in-out;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-hero {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .section-hero h1 {
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .section-hero p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Cheatsheet Grid */
+  .cheatsheet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+    gap: 18px;
+  }
+
+  .cs-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cs-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .cs-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+  }
+
+  .cs-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+  }
+
+  .cs-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-blue);
+  }
+
+  .cs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cs-list li {
+    padding-left: 16px;
+    position: relative;
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+  }
+
+  .cs-list li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--accent-indigo);
+    font-weight: bold;
+  }
+
+  .cs-list strong {
+    color: var(--text-primary);
+  }
+
+  .formula-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-emerald);
+    border-radius: 8px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 4px 0;
+  }
+
+  .formula-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-emerald);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* Responsive Tables */
+  .table-responsive {
+    overflow-x: auto;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin: 8px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+
+  th {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:nth-child(even) td {
+    background: rgba(15, 23, 42, 0.35);
+  }
+
+  /* Bitfield Diagram */
+  .bitfield-grid {
+    display: grid;
+    grid-template-columns: repeat(32, 1fr);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 0.75rem;
+    text-align: center;
+    min-width: 500px;
+  }
+
+  .bf-cell {
+    padding: 7px 4px;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .bf-span-4 { grid-column: span 4; }
+  .bf-span-8 { grid-column: span 8; }
+  .bf-span-12 { grid-column: span 12; }
+  .bf-span-13 { grid-column: span 13; }
+  .bf-span-16 { grid-column: span 16; }
+  .bf-span-20 { grid-column: span 20; }
+  .bf-span-32 { grid-column: span 32; }
+  .bf-highlight { background: rgba(56, 189, 248, 0.14); color: var(--accent-blue); }
+  .bf-warn { background: rgba(251, 191, 36, 0.14); color: var(--accent-amber); }
+
+  /* Detailed Summary Chapters */
+  .chapter-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chapter-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .chapter-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .slide-pill {
+    background: rgba(129, 140, 248, 0.18);
+    color: var(--accent-indigo);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .chapter-card h3 {
+    font-size: 1.02rem;
+    color: var(--accent-blue);
+    margin: 16px 0 8px;
+  }
+
+  .chapter-card p {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+
+  .chapter-card ul, .chapter-card ol {
+    margin-left: 20px;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+  }
+
+  .chapter-card li {
+    margin-bottom: 6px;
+  }
+
+  .callout {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    border-left: 4px solid;
+    font-size: 0.92rem;
+  }
+
+  .callout-info {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: var(--accent-blue);
+  }
+
+  .callout-warn {
+    background: rgba(251, 191, 36, 0.1);
+    border-color: var(--accent-amber);
+  }
+
+  .callout-worked {
+    background: rgba(52, 211, 153, 0.1);
+    border-color: var(--accent-emerald);
+  }
+
+  .callout-title {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+
+  .dual-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 12px 0;
+  }
+
+  .sub-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .sub-box h4 {
+    color: var(--accent-indigo);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+  }
+
+  /* Q&A Bank */
+  .qa-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .filter-btn {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent-indigo);
+    color: #0f172a;
+    border-color: var(--accent-indigo);
+  }
+
+  .qa-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .qa-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .qa-badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .badge-explicit {
+    background: rgba(251, 191, 36, 0.18);
+    color: var(--accent-amber);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .badge-inferred {
+    background: rgba(52, 211, 153, 0.18);
+    color: var(--accent-emerald);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .badge-slide {
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .qa-question {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  .qa-answer {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    margin-bottom: 14px;
+  }
+
+  .qa-answer p {
+    margin-bottom: 8px;
+  }
+
+  .qa-answer ul {
+    margin-left: 20px;
+    margin-bottom: 8px;
+  }
+
+  .key-takeaway {
+    background: rgba(56, 189, 248, 0.1);
+    border-left: 3px solid var(--accent-blue);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+  }
+
+  .key-takeaway strong {
+    color: var(--accent-blue);
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: rgba(15, 23, 42, 0.7);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.88em;
+    color: var(--accent-amber);
+  }
+
+  /* Responsive Breakpoint */
+  @media (max-width: 768px) {
+    .main-container {
+      padding: 14px 12px 48px;
+    }
+    .dual-col {
+      grid-template-columns: 1fr;
+    }
+    .cs-card, .chapter-card, .qa-card {
+      padding: 15px;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+    }
+  }
+
+  /* Print Optimization */
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .sticky-nav, .qa-filters {
+      display: none !important;
+    }
+    .tab-panel {
+      display: block !important;
+      page-break-after: always;
+    }
+    .cs-card, .chapter-card, .qa-card, .sub-box, .formula-box {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 1px solid #cccccc !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+    .cs-card-title, .chapter-title, .qa-question, th, td, p, li, .key-takeaway {
+      color: #000000 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="sticky-nav">
+  <div class="nav-inner">
+    <div class="course-brand">
+      <span class="brand-badge">ICOM6012 • Lecture 5</span>
+      <span class="course-title">Network Layer: Data Plane, IP, Routing &amp; ICMP</span>
+    </div>
+    <nav class="tab-group" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+      <button class="tab-btn" onclick="switchTab('summary', this)">2. Detailed Course Summary</button>
+      <button class="tab-btn" onclick="switchTab('qabank', this)">3. Complete Slide Q&amp;A Bank</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: EXAM FAST-REVIEW CHEATSHEET                                    -->
+  <!-- ===================================================================== -->
+  <section id="tab-cheatsheet" class="tab-panel active">
+    <div class="section-hero">
+      <h1>Exam Fast-Review Cheatsheet</h1>
+      <p>High-density synthesis of Network Layer architecture, router internals, IPv4/IPv6 addressing, fragmentation math, routing algorithms (LS/DV/BGP), and ICMP diagnostics (Slides 1–88).</p>
+    </div>
+
+    <div class="cheatsheet-grid">
+
+      <!-- Card 1 -->
+      <div class="cs-card">
+        <div class="cs-card-header">
+          <span class="cs-card-title">1. Core Definitions, Layer Boundaries &amp; Addressing</span>
+          <span class="cs-tag">Foundations</span>
+        </div>
+        <ul class="cs-list">
+          <li><strong>Network Layer Service Model:</strong> Provides logical host-to-host communication. Unlike transport layer ideals (no loss, bounded delay, in-order delivery, min bandwidth, bounded jitter), IP offers strictly <strong>best-effort service</strong> (no guarantees).</li>
+          <li><strong>Data Plane (Forwarding):</strong> Local per-router hardware action moving arriving packets from an input link to the appropriate output link via local forwarding table lookup (nanosecond timescale).</li>
+          <li><strong>Control Plane (Routing):</strong> Network-wide logic determining end-to-end source-to-destination paths via distributed routing algorithms (OSPF, RIP, BGP) or centralized SDN controllers (e.g., OpenFlow).</li>
+          <li><strong>IP Address vs. MAC Address:</strong>
+            <ul>
+              <li><strong>IPv4 Address (32-bit):</strong> Hierarchical, location-dependent network-layer identifier assigned to a <em>network interface</em> (used by routers across subnets).</li>
+              <li><strong>MAC Address (48-bit / 6 octets):</strong> Flat, portable physical/link-layer identifier burned into NIC ROM (3-octet IEEE OUI + 3-octet NIC-specific; private MAC sets bit $b_1 = 1$). Used by switches within a single LAN/subnet.</li>
+            </ul>
+          </li>
+          <li><strong>ARP (Address Resolution Protocol):</strong> Resolves an IP address to a MAC address strictly within the <strong>same subnet/LAN</strong> using broadcast ARP queries and unicast ARP replies cached in <code>&lt;IP; MAC; TTL&gt;</code> tables.</li>
+          <li><strong>RFC 1918 Private IP Blocks:</strong> <code>10.0.0.0/8</code> (24-bit block), <code>172.16.0.0/12</code> (20-bit block), and <code>192.168.0.0/16</code> (16-bit block).</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="cs-card">
+        <div class="cs-card-header">
+          <span class="cs-card-title">2. Routing Protocols &amp; Control Plane Matrix</span>
+          <span class="cs-tag">Comparison</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocol / Paradigm</th>
+                <th>Scope</th>
+                <th>Algorithm &amp; Metric</th>
+                <th>Transport / Encapsulation</th>
+                <th>Key Characteristics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>OSPF</strong><br><small>RFC 2328</small></td>
+                <td>Intra-AS</td>
+                <td><strong>Link-State</strong> (Dijkstra)<br>Admin link weights</td>
+                <td>Directly over IP<br>(Upper layer = <code>89</code>)</td>
+                <td>Floods LSAs to entire area; 2-level hierarchy (local areas + backbone).</td>
+              </tr>
+              <tr>
+                <td><strong>RIP</strong><br><small>RFC 2453</small></td>
+                <td>Intra-AS</td>
+                <td><strong>Distance Vector</strong> (Bellman-Ford)<br>Hop count ($\max = 15$)</td>
+                <td>UDP segments<br>(Port 520)</td>
+                <td>Exchanges DVs every 30s; link cost = 1; "routing by rumors".</td>
+              </tr>
+              <tr>
+                <td><strong>BGP (eBGP / iBGP)</strong></td>
+                <td>Inter-AS</td>
+                <td><strong>Path-Vector</strong><br>Policy + AS-PATH + Hot Potato</td>
+                <td>TCP connections<br>(Server Port <code>179</code>)</td>
+                <td>Import/export policies govern transit revenue; prevents transit between peers.</td>
+              </tr>
+              <tr>
+                <td><strong>SDN Control</strong></td>
+                <td>Centralized</td>
+                <td>Remote Controller computes global paths</td>
+                <td>OpenFlow protocol to Control Agents (CA)</td>
+                <td>Match+action on multiple header fields; eliminates blackbox routing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="cs-card">
+        <div class="cs-card-header">
+          <span class="cs-card-title">3. Quantitative Formulas &amp; Packet Arithmetic</span>
+          <span class="cs-tag">Exam Math</span>
+        </div>
+        <div class="formula-box">
+          <span class="formula-label">Serialization / Line-Rate Processing Time</span>
+          $$T_{\text{pkt}} = \frac{L_{\text{bits}}}{R_{\text{bps}}} = \frac{64 \times 8\text{ bits}}{100 \times 10^9\text{ bps}} = 5.12\text{ ns}$$
+        </div>
+        <div class="formula-box">
+          <span class="formula-label">IPv4 Fragmentation &amp; 8-Byte Offset Rule</span>
+          $$\text{Max Payload per Fragment} = \left\lfloor \frac{\text{MTU} - H_{\text{IP}}}{8} \right\rfloor \times 8$$
+          $$\text{Fragment Offset}_i = \frac{\text{Starting Payload Byte Index}_i}{8}, \quad \text{Total Length}_i = H_{\text{IP}} + \text{Payload}_i$$
+        </div>
+        <div class="formula-box">
+          <span class="formula-label">Dijkstra's Link-State Relaxation</span>
+          $$D(v) = \min\big(D(v),\; D(w) + c(w,v)\big) \quad \forall v \notin N'$$
+        </div>
+        <div class="formula-box">
+          <span class="formula-label">Bellman-Ford Distance Vector Equation</span>
+          $$d_x(y) = \min_{v \in \text{Neighbors}(x)} \big\{ c(x,v) + d_v(y) \big\}$$
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="cs-card">
+        <div class="cs-card-header">
+          <span class="cs-card-title">4. IPv4 Datagram Header &amp; MTU/Overhead</span>
+          <span class="cs-tag">Bitfields</span>
+        </div>
+        <div class="table-responsive">
+          <div class="bitfield-grid">
+            <div class="bf-cell bf-span-4 bf-highlight">Ver (4)</div>
+            <div class="bf-cell bf-span-4 bf-highlight">HLen (4)</div>
+            <div class="bf-cell bf-span-8">TOS / Precedence + ECN (8)</div>
+            <div class="bf-cell bf-span-16 bf-highlight">Total Datagram Length in Bytes (16)</div>
+
+            <div class="bf-cell bf-span-16 bf-warn">16-bit Identifier (ID)</div>
+            <div class="bf-cell bf-span-4 bf-warn">Flags (3)</div>
+            <div class="bf-cell bf-span-12 bf-warn">13-bit Fragment Offset (8-byte units)</div>
+
+            <div class="bf-cell bf-span-8">Time to Live / TTL (8)</div>
+            <div class="bf-cell bf-span-8 bf-highlight">Upper Layer Proto (8)</div>
+            <div class="bf-cell bf-span-16">Header Checksum (16)</div>
+
+            <div class="bf-cell bf-span-32">32-bit Source IP Address</div>
+            <div class="bf-cell bf-span-32">32-bit Destination IP Address</div>
+            <div class="bf-cell bf-span-32">Options (variable, optional) + Payload Data (TCP/UDP segment)</div>
+          </div>
+        </div>
+        <ul class="cs-list">
+          <li><strong>Minimum Overhead:</strong> $20\text{ B (IPv4)} + 20\text{ B (TCP)} = 40\text{ bytes}$ before application payload.</li>
+          <li><strong>Upper Layer Protocol Numbers:</strong> ICMP = <code>1</code>, TCP = <code>6</code>, UDP = <code>17</code>, OSPF = <code>89</code>.</li>
+          <li><strong>Fragmentation Flags (3 bits):</strong> Bit 0 = Reserved (<code>0</code>); Bit 1 = <code>DF</code> (Don't Fragment); Bit 2 = <code>MF</code> (<code>1</code> = More Fragments, <code>0</code> = Last Fragment). Reassembly occurs <strong>only at the final destination host</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="cs-card">
+        <div class="cs-card-header">
+          <span class="cs-card-title">5. Router Internals, Queuing &amp; Protocol Flows</span>
+          <span class="cs-tag">Hardware &amp; Control</span>
+        </div>
+        <ul class="cs-list">
+          <li><strong>Switching Fabrics:</strong>
+            <ul>
+              <li><em>Memory:</em> CPU-controlled; 2 system bus crossings per datagram (limited by memory bandwidth).</li>
+              <li><em>Bus:</em> Shared bus transfer (e.g., 32 Gbps Cisco 5600); limited by bus contention.</li>
+              <li><em>Interconnection Network (Crossbar / Clos Multistage):</em> Parallel cell switching across $N \times N$ switch elements (e.g., Cisco CRS-3 up to 161 Tbps).</li>
+            </ul>
+          </li>
+          <li><strong>Input vs. Output Port Queuing:</strong> Input queuing causes <strong>Head-of-the-Line (HOL) blocking</strong> when two front packets contend for the same output port, stalling packets behind them destined for idle ports. Output queuing occurs when switch fabric arrival rate exceeds output line speed.</li>
+          <li><strong>DHCP (DORA) 4-Step Exchange:</strong> 1) <code>DHCP Discover</code> (broadcast) $\to$ 2) <code>DHCP Offer</code> (broadcast) $\to$ 3) <code>DHCP Request</code> (broadcast) $\to$ 4) <code>DHCP ACK</code> (broadcast). Steps 1–2 can be skipped if reusing a cached lease (RFC 2131). Returns IP, subnet mask, first-hop router IP, and DNS server.</li>
+          <li><strong>BGP Route Selection Tie-Breakers:</strong> 1) Highest <code>LOCAL_PREF</code> (policy) $\to$ 2) Shortest <code>AS-PATH</code> $\to$ 3) Closest <code>NEXT-HOP</code> router (<strong>Hot Potato Routing</strong>) $\to$ 4) Additional criteria.</li>
+        </ul>
+      </div>
+
+      <!-- Card 6 (Full Width) -->
+      <div class="cs-card full-width">
+        <div class="cs-card-header">
+          <span class="cs-card-title">6. IPv6 Transition, NAT &amp; ICMP Diagnostic Mechanics</span>
+          <span class="cs-tag">Evolution &amp; Operations</span>
+        </div>
+        <div class="dual-col">
+          <div class="sub-box">
+            <h4>IPv6 &amp; Tunneling Architecture (RFC 8200)</h4>
+            <ul class="cs-list">
+              <li><strong>128-bit Addressing:</strong> Solves IPv4 exhaustion (ICANN/APNIC exhausted in 2011; RIPE in 2019).</li>
+              <li><strong>Header Streamlining:</strong> Fixed 40-byte header; removes header checksum, options, and router fragmentation; adds <strong>Flow Label</strong> and <strong>Traffic Class</strong> for QoS; renames TTL to <strong>Hop Limit</strong>.</li>
+              <li><strong>IPv6-over-IPv4 Tunneling:</strong> Dual-stack border routers encapsulate the entire IPv6 datagram (<code>src: A, dest: F</code>) as the payload inside an IPv4 datagram (<code>src: B, dest: E</code>) across IPv4-only cores.</li>
+              <li><strong>NAT (Network Address Translation):</strong> Rewrites private <code>(IP, Port)</code> pairs (e.g., <code>10.0.0.1:3345</code>) to a single public WAN IP + unique port (e.g., <code>138.76.29.7:5001</code>) using a stateful NAT translation table.</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>ICMP &amp; Traceroute Mechanics (Upper Layer = 1)</h4>
+            <ul class="cs-list">
+              <li><strong>Key ICMP Type/Code Pairs:</strong>
+                <ul>
+                  <li><code>Type 8, Code 0</code>: Echo Request (<code>ping</code>)</li>
+                  <li><code>Type 0, Code 0</code>: Echo Reply (<code>ping</code>)</li>
+                  <li><code>Type 11, Code 0</code>: TTL Expired (sent by intermediate routers)</li>
+                  <li><code>Type 3, Code 3</code>: Destination Port Unreachable (stopping signal for UDP <code>traceroute</code>)</li>
+                  <li><code>Type 3, Code 0/1/2</code>: Network / Host / Protocol Unreachable</li>
+                </ul>
+              </li>
+              <li><strong>Traceroute Execution:</strong> Sends sets of 3 UDP probes with incrementing $TTL = 1, 2, 3, \dots$ to an unlikely destination port. Each $n$-th router decrements TTL to 0, discards the packet, and returns ICMP <code>Type 11, Code 0</code>; destination host returns ICMP <code>Type 3, Code 3</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: DETAILED COURSE SUMMARY                                        -->
+  <!-- ===================================================================== -->
+  <section id="tab-summary" class="tab-panel">
+    <div class="section-hero">
+      <h1>Detailed Course Summary</h1>
+      <p>Comprehensive, sequential walkthrough of ICOM6012 Lecture 5 across all 88 slides, preserving architectural trade-offs, hardware internals, step-by-step calculations, and RFC standards.</p>
+    </div>
+
+    <!-- Chapter 1 -->
+    <article class="chapter-card">
+      <div class="chapter-header">
+        <h2 class="chapter-title">Chapter 1: Network Layer Overview, Service Models &amp; Control Planes</h2>
+        <span class="slide-pill">Slides 1 – 8</span>
+      </div>
+      <p>The network layer sits directly beneath the transport layer and above the link layer, providing <strong>logical host-to-host communication</strong> across interconnected heterogeneous networks (mobile, enterprise, ISP, and datacenter networks).</p>
+
+      <div class="dual-col">
+        <div class="sub-box">
+          <h4>Sending &amp; Receiving Host Actions</h4>
+          <ul>
+            <li><strong>Sending Host:</strong> Accepts transport-layer segments (TCP/UDP), encapsulates them into IP datagrams with network-layer headers, and passes them down to the link layer.</li>
+            <li><strong>Receiving Host:</strong> Receives datagrams from the link layer, inspects network headers, extracts the transport segment, and demultiplexes it to the appropriate transport protocol.</li>
+          </ul>
+        </div>
+        <div class="sub-box">
+          <h4>Intermediate Router Actions</h4>
+          <ul>
+            <li><strong>Header Inspection:</strong> Examines IP header fields in every datagram passing through its interfaces (unlike link-layer switches, which inspect MAC frames).</li>
+            <li><strong>Port-to-Port Transfer:</strong> Moves datagrams from input ports to output ports along the end-to-end path using forwarding tables.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Network Service Models: Ideal vs. Internet Reality</h3>
+      <p>A transport-layer protocol might desire per-datagram guarantees (zero packet loss, bounded worst-case end-to-end delay such as $&lt;40\text{ ms}$) or per-flow guarantees (in-order delivery, minimum guaranteed bandwidth, and bounded delay jitter). However, the Internet's IP layer implements strictly a <strong>best-effort service model</strong>—offering <strong>no guarantees</strong> on delivery, ordering, delay, or bandwidth, pushing complexity to the network edge ("smart edge, dumb core").</p>
+
+      <h3>Data Plane vs. Control Plane &amp; SDN Evolution</h3>
+      <ul>
+        <li><strong>Data Plane (Forwarding):</strong> A local, per-router function executed in hardware that transfers an arriving packet from an input link to an output link based on header values (traditionally destination IP).</li>
+        <li><strong>Control Plane (Routing):</strong> A global, network-wide function determining end-to-end paths. It can be realized via two architectures:
+          <ol>
+            <li><strong>Distributed (Per-Router Control):</strong> Traditional model where routing algorithms run independently inside every router, exchanging messages to self-heal and compute local forwarding tables. Drawback: routers act as vendor "blackboxes," making centralized traffic engineering difficult.</li>
+            <li><strong>Centralized (Software-Defined Networking / SDN):</strong> A logically centralized remote controller computes paths and installs flow tables into routers (acting as OpenFlow switches) via a Control Agent (CA) using the <strong>OpenFlow</strong> protocol. Enables multi-header matching and programmable routing updates.</li>
+          </ol>
+        </li>
+      </ul>
+    </article>
+
+    <!-- Chapter 2 -->
+    <article class="chapter-card">
+      <div class="chapter-header">
+        <h2 class="chapter-title">Chapter 2: Router Architecture, Switching Fabrics &amp; Queuing Bottlenecks</h2>
+        <span class="slide-pill">Slides 9 – 19</span>
+      </div>
+      <p>A high-speed router separates its software-based <strong>routing processor</strong> (control plane) from its hardware-based <strong>forwarding plane</strong> consisting of input ports, a high-speed switching fabric, and output ports (exemplified by carrier-grade routers like the Cisco XR 12410 and Cisco CRS-3 scaling to 1152 line cards at 140 Gbps each = 161 Tbps).</p>
+
+      <h3>Input Port Pipeline &amp; Head-of-the-Line (HOL) Blocking</h3>
+      <ol>
+        <li><strong>Line Termination (Physical Layer):</strong> Bit-level optical/electrical signal reception.</li>
+        <li><strong>Link Layer Protocol (Data Link Layer):</strong> Frame decapsulation (e.g., Ethernet).</li>
+        <li><strong>Decentralized Lookup, Forwarding &amp; Queuing:</strong> Searches a local copy of the forwarding table pushed from the routing processor to determine the destination output port at <strong>line rate</strong>.</li>
+      </ol>
+
+      <div class="callout callout-worked">
+        <span class="callout-title">Worked Timing Benchmark (Slide 13): Line-Rate Processing Budget</span>
+        For a minimum-sized $64\text{-byte}$ packet arriving on a $100\text{ Gbps}$ link:
+        $$\text{Packet Transmission Time} = \frac{64\text{ bytes} \times 8\text{ bits/byte}}{100 \times 10^9\text{ bits/sec}} = \frac{512}{10^{11}}\text{ s} = 5.12\text{ nanoseconds}$$
+        The input port must complete header parsing, longest-prefix table lookup, and fabric transfer within $5.12\text{ ns}$ to avoid input buffer buildup.
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-title">Bottleneck: Head-of-the-Line (HOL) Blocking (Slide 14)</span>
+        When the switching fabric cannot transfer packets fast enough—or when two input ports simultaneously send packets destined for the <strong>same output port</strong>—output port contention occurs. One packet wins arbitration while the losing packet waits at the front of its input queue. Consequently, a packet queued behind the loser is blocked from advancing even if its own target output port is completely free.
+      </div>
+
+      <h3>Three Switching Fabric Topologies &amp; Output Port Queuing</h3>
+      <ul>
+        <li><strong>Switching via Memory:</strong> Traditional CPU-assisted routers copy packets from input port to system memory and out to the output port—requiring <strong>2 system bus crossings</strong> per datagram.</li>
+        <li><strong>Switching via a Bus:</strong> Datagrams traverse a shared backplane bus directly between ports (e.g., 32 Gbps in Cisco 5600), bounded by shared bus bandwidth contention.</li>
+        <li><strong>Switching via Interconnection Network:</strong> Uses a crossbar or multi-stage <strong>Clos network</strong> (e.g., $8 \times 8$ switch built from 3 stages of $4 \times 4$ and $2 \times 2$ switches) that fragments datagrams into fixed-length cells at entry, switches them in parallel, and reassembles them at exit.</li>
+        <li><strong>Output Port Queuing:</strong> Even with an infinitely fast switch fabric ($N \times$ line rate), if multiple input streams converge onto a single output port simultaneously, packets accumulate in the output datagram buffer, requiring a <strong>packet scheduler</strong> (FIFO, priority, WFQ) and risking tail-drop loss.</li>
+      </ul>
+    </article>
+
+    <!-- Chapter 3 -->
+    <article class="chapter-card">
+      <div class="chapter-header">
+        <h2 class="chapter-title">Chapter 3: IPv4 Datagram Format, Fragmentation &amp; Addressing Hierarchy</h2>
+        <span class="slide-pill">Slides 20 – 38</span>
+      </div>
+      <p>The Internet network layer comprises three tightly coupled components: the <strong>IP protocol</strong> (addressing, datagram format, packet handling), <strong>routing protocols</strong> (RIP, OSPF, BGP populating the forwarding table), and <strong>ICMP</strong> (error reporting and signaling).</p>
+
+      <h3>IPv4 Datagram Fields &amp; Fragmentation Mechanics</h3>
+      <p>An IPv4 header is normally <strong>20 bytes</strong> (without options). Combined with a 20-byte TCP header, every TCP/IP packet incurs <strong>40 bytes of protocol overhead</strong>. Because different physical links impose different <strong>Maximum Transmission Units (MTUs)</strong>, a router receiving a datagram larger than the outgoing link's MTU must fragment it into smaller datagrams, which are <strong>reassembled only at the final destination host</strong>.</p>
+
+      <div class="callout callout-worked">
+        <span class="callout-title">Worked Numerical Example (Slide 24): IPv4 Fragmentation</span>
+        <strong>Problem:</strong> A $4000\text{-byte}$ IPv4 datagram ($20\text{-byte}$ header + $3980\text{-byte}$ payload, $\text{ID} = x$) traverses a link with $\text{MTU} = 1500\text{ bytes}$. Compute the length, flags, and offset of each fragment.<br>
+        <strong>Step 1 — Maximum Payload per Fragment:</strong> Subtract the $20\text{-byte}$ IP header from the $1500\text{-byte}$ MTU: $1500 - 20 = 1480\text{ bytes}$. Since $1480$ is divisible by $8$ ($1480 / 8 = 185$), each full fragment carries $1480\text{ bytes}$ of payload.<br>
+        <strong>Step 2 — Split the $3980\text{-byte}$ Payload:</strong>
+        $$3980 = 1480 + 1480 + 1020\text{ bytes}$$
+        <strong>Step 3 — Construct Fragment Headers:</strong>
+        <ul>
+          <li><strong>Fragment 1:</strong> Total Length $= 1480 + 20 = 1500\text{ B}$; $\text{ID} = x$; $\text{MF} = 1$; $\text{Offset} = 0 / 8 = 0$.</li>
+          <li><strong>Fragment 2:</strong> Total Length $= 1480 + 20 = 1500\text{ B}$; $\text{ID} = x$; $\text{MF} = 1$; $\text{Offset} = 1480 / 8 = 185$.</li>
+          <li><strong>Fragment 3:</strong> Total Length $= 1020 + 20 = 1040\text{ B}$; $\text{ID} = x$; $\text{MF} = 0$ (last fragment); $\text{Offset} = 2960 / 8 = 370$.</li>
+        </ul>
+      </div>
+
+      <h3>MAC Addresses, Subnets, CIDR &amp; Global IP Allocation</h3>
+      <ul>
+        <li><strong>MAC vs. IP Portability:</strong> A 48-bit MAC address is permanently tied to a NIC (3-octet OUI assigned by IEEE + 3-octet NIC ID assigned by vendor) and moves with the device. A 32-bit IP address is tied to the <em>topological subnet</em> where the interface connects.</li>
+        <li><strong>Subnets &amp; CIDR (Classless Inter-Domain Routing):</strong> Replacing rigid Class A (<code>/8</code>, 127 nets), Class B (<code>/16</code>, 16,384 nets), and Class C (<code>/24</code>, 2,097,152 nets) boundaries, CIDR generalizes subnet masks to arbitrary prefix lengths $a.b.c.d/x$ (e.g., <code>200.23.16.0/23</code>).</li>
+        <li><strong>Special Reserved Addresses:</strong> <code>0.0.0.0</code> (this host during bootstrap), network prefix + all-0s suffix (identifies network), network prefix + all-1s suffix (directed broadcast), <code>255.255.255.255</code> (limited local broadcast), and <code>127.0.0.0/8</code> (loopback testing).</li>
+        <li><strong>Global Governance &amp; Exhaustion:</strong> <strong>ICANN</strong> (incorporating IANA) allocates <code>/8</code> blocks to five Regional Internet Registries (<strong>ARIN, LACNIC, RIPE NCC, AFRINIC, APNIC</strong>), which delegate to National Internet Registries (e.g., <strong>HKIRC</strong>, CNNIC, JPNIC; HKU holds <code>147.8.0.0/16</code>). Central ICANN and APNIC pools exhausted IPv4 in <strong>2011</strong>, followed by LACNIC (2014), ARIN (2015), AFRINIC (2017), and RIPE (2019).</li>
+      </ul>
+    </article>
+
+    <!-- Chapter 4 -->
+    <article class="chapter-card">
+      <div class="chapter-header">
+        <h2 class="chapter-title">Chapter 4: DHCP, ARP, Cross-LAN Forwarding, NAT &amp; IPv6 Tunneling</h2>
+        <span class="slide-pill">Slides 39 – 60</span>
+      </div>
+
+      <h3>Dynamic Host Configuration Protocol (DHCP)</h3>
+      <p>DHCP enables plug-and-play host configuration via a 4-phase <strong>DORA</strong> exchange: (1) arriving client broadcasts <code>DHCP Discover</code>, (2) server(s) broadcast <code>DHCP Offer</code> with a proposed IP lease, (3) client broadcasts <code>DHCP Request</code> accepting one offer, and (4) server broadcasts <code>DHCP ACK</code> confirming the lease. Beyond an IP address, DHCP delivers the <strong>subnet mask</strong>, <strong>first-hop default gateway IP</strong>, and <strong>local DNS server IP/name</strong>.</p>
+
+      <h3>Address Resolution Protocol (ARP) &amp; Cross-LAN Packet Walk</h3>
+      <p>When host $A$ (<code>111.111.111.111</code>, MAC <code>74-29-9C-E8-FF-55</code>) sends a datagram to host $B$ (<code>222.222.222.222</code>, MAC <code>49-BD-D2-C7-56-2A</code>) across router $R$:</p>
+      <ol>
+        <li>$A$ checks its subnet mask and sees $B$ is on a remote subnet, so it targets its first-hop router $R$'s LAN interface (<code>111.111.111.110</code>). If $R$'s MAC is not in $A$'s ARP cache, $A$ broadcasts an ARP query and learns <code>E6-E9-00-17-BB-4B</code>.</li>
+        <li>$A$ builds an IP datagram (<code>IP src: 111.111.111.111, IP dest: 222.222.222.222</code>) inside an Ethernet frame addressed to $R$ (<code>MAC src: 74-29-9C-E8-FF-55, MAC dest: E6-E9-00-17-BB-4B</code>).</li>
+        <li>Router $R$ strips the link-layer frame, inspects <code>IP dest</code>, looks up its forwarding table, and re-encapsulates the <em>unchanged</em> IP datagram into a new frame on its outgoing interface (<code>MAC src: 1A-23-F9-CD-06-9B, MAC dest: 49-BD-D2-C7-56-2A</code>) for delivery to $B$.</li>
+      </ol>
+
+      <h3>Network Address Translation (NAT) &amp; IP Geolocation</h3>
+      <p>NAT allows an entire local private network (e.g., <code>10.0.0.0/24</code>) to share a single public WAN IP address (<code>138.76.29.7</code>) by multiplexing connections across 16-bit port numbers:</p>
+      <ul>
+        <li><strong>Outbound:</strong> Host <code>10.0.0.1:3345</code> sends to <code>128.119.40.186:80</code>. The NAT router assigns an unused WAN port (e.g., <code>5001</code>), records <code>(138.76.29.7, 5001) &lt;-&gt; (10.0.0.1, 3345)</code> in its NAT translation table, and rewrites the packet's source IP and port.</li>
+        <li><strong>Inbound:</strong> Reply packets arriving at <code>138.76.29.7:5001</code> match the NAT table entry and have their destination rewritten back to <code>10.0.0.1:3345</code>.</li>
+      </ul>
+
+      <h3>IPv6 Header &amp; Tunneling Transition</h3>
+      <p>IPv6 (RFC 8200) expands addresses from 32 bits to <strong>128 bits</strong> while simplifying the header to a fixed 40 bytes: it eliminates header checksum recalculation at every hop, removes in-network fragmentation, and introduces a 20-bit <strong>Flow Label</strong> and 8-bit <strong>Traffic Class</strong>. Because all routers cannot upgrade simultaneously ("no flag days"), <strong>tunneling</strong> encapsulates an entire IPv6 datagram as the payload inside an IPv4 datagram between dual-stack boundary routers (<code>IPv6/v4</code>) across an IPv4-only core.</p>
+    </article>
+
+    <!-- Chapter 5 -->
+    <article class="chapter-card">
+      <div class="chapter-header">
+        <h2 class="chapter-title">Chapter 5: Intra-AS Routing Algorithms — Link-State (OSPF) vs. Distance-Vector (RIP)</h2>
+        <span class="slide-pill">Slides 61 – 71</span>
+      </div>
+
+      <h3>Link-State Routing &amp; Dijkstra's Algorithm</h3>
+      <p>In Link-State routing, every node broadcasts its incident link costs to all other nodes via link-state flooding so every router possesses an identical global topology graph. Each node independently runs <strong>Dijkstra's shortest-path algorithm</strong>:</p>
+      <ul>
+        <li>Initialize $D(v) = c(u,v)$ for neighbors of source $u$, and $\infty$ otherwise; set visited set $N' = \{u\}$.</li>
+        <li>Iteratively select unvisited node $w \notin N'$ with minimum $D(w)$, add $w$ to $N'$, and relax all neighbors $v \notin N'$ via $D(v) = \min(D(v), D(w) + c(w,v))$.</li>
+        <li><strong>OSPF (Open Shortest Path First, RFC 2328):</strong> Runs directly over IP (<code>Upper layer = 89</code>), floods link-state advertisements, and scales to large enterprise networks using a <strong>two-level hierarchy</strong> (local areas connected via area border routers to a central backbone area).</li>
+      </ul>
+
+      <h3>Distance-Vector Routing &amp; RIP</h3>
+      <p>In Distance-Vector (DV) routing, nodes lack global topology knowledge ("routing by rumors"). Instead, each router maintains a vector of estimated costs to all destinations and periodically exchanges vectors exclusively with directly attached neighbors, updating costs via the <strong>Bellman-Ford equation</strong>:</p>
+      $$d_x(y) = \min_{v \in N(x)} \big\{ c(x,v) + d_v(y) \big\}$$
+
+      <div class="callout callout-worked">
+        <span class="callout-title">Worked Trace (Slides 67–70): 3-Step Distance Vector Convergence</span>
+        In the 6-node network ($A, B, C, D, E, F$) where $c(A,E)=2, c(A,F)=6, c(A,B)=4, c(E,F)=3, c(B,F)=1, c(F,C)=1, c(C,D)=1, c(B,D)=3$:
+        <ul>
+          <li><strong>Step 1 (1-hop neighbors):</strong> Node $A$ knows $d_A(B)=4, d_A(E)=2, d_A(F)=6$, and $d_A(C)=d_A(D)=\infty$.</li>
+          <li><strong>Step 2 (2-hop exchange):</strong> Receiving vectors from $E, F, B$, node $A$ discovers $F$ via $E$ ($2+3=5 &lt; 6$), $C$ via $F$ ($6+1=7$), and $D$ via $B$ ($4+3=7$).</li>
+          <li><strong>Step 3 (3-hop convergence):</strong> Once $F$ updates its cost to $A$ to $5$ (via $B$) and advertises $C$ at cost $1$, node $A$ refines $d_A(C) = \min(7, d_A(E)+d_E(C)) = 2 + 4 = 6$ (next hop $E$).</li>
+        </ul>
+      </div>
+      <p><strong>RIP (Routing Information Protocol, RFC 2453):</strong> Implements DV routing using hop count as its metric (each link cost $= 1$, maximum valid path $= 15$ hops; $16 = \infty$), exchanging routing tables every <strong>30 seconds</strong> inside UDP segments.</p>
+    </article>
+
+    <!-- Chapter 6 -->
+    <article class="chapter-card">
+      <div class="chapter-header">
+        <h2 class="chapter-title">Chapter 6: Hierarchical Inter-AS Routing (BGP) &amp; ICMP Diagnostics</h2>
+        <span class="slide-pill">Slides 72 – 88</span>
+      </div>
+
+      <h3>Autonomous Systems (AS) &amp; Border Gateway Protocol (BGP)</h3>
+      <p>A flat routing model fails at Internet scale due to routing table explosion and administrative autonomy. Networks are grouped into <strong>Autonomous Systems (AS)</strong> identified by unique AS numbers (e.g., HKU is <code>AS4528</code>). Within an AS, routers run an <strong>Intra-AS</strong> protocol (OSPF/RIP); across AS boundaries, gateway routers run <strong>BGP (Border Gateway Protocol)</strong> over persistent TCP connections (<strong>port 179</strong>).</p>
+      <ul>
+        <li><strong>eBGP vs. iBGP:</strong> <strong>eBGP</strong> sessions exchange reachability between border routers of <em>different</em> ASes; <strong>iBGP</strong> sessions disseminate externally learned prefixes to all internal routers within the <em>same</em> AS.</li>
+        <li><strong>Policy-Driven Routing:</strong> Unlike intra-AS protocols that minimize metric cost, BGP is governed by commercial <strong>import and export policies</strong>. For example, a dual-homed customer network $x$ connected to providers $B$ and $C$ will <em>not</em> advertise routes learned from $B$ to $C$ so it does not act as an unpaid transit backbone between two ISPs. Similarly, provider $B$ will not advertise path $BAw$ to peer $C$ because neither $w$ nor $C$ is $B$'s customer.</li>
+        <li><strong>BGP Route Selection Rules:</strong> When multiple routes exist to a destination prefix, a router eliminates candidates in strict order: (1) highest policy <code>LOCAL_PREF</code> attribute, (2) shortest <code>AS-PATH</code>, (3) closest <code>NEXT-HOP</code> gateway router (<strong>Hot Potato Routing</strong>, minimizing internal intra-AS cost to exit the local AS quickly), and (4) tie-breakers.</li>
+      </ul>
+
+      <h3>Internet Control Message Protocol (ICMP) &amp; Traceroute</h3>
+      <p>ICMP operates at the network layer logically "above" IP (encapsulated inside IP datagrams with <code>Upper layer protocol = 1</code>) to report network errors and perform reachability diagnostics:</p>
+      <ul>
+        <li><strong>Ping:</strong> Source sends ICMP <code>Type 8, Code 0</code> (Echo Request); destination host replies with ICMP <code>Type 0, Code 0</code> (Echo Reply).</li>
+        <li><strong>Traceroute Mechanism:</strong> The source transmits sets of 3 UDP probes toward an unlikely destination port with $TTL = 1, 2, 3, \dots$. Each $n$-th router decrements $TTL$ to $0$, drops the datagram, and returns an ICMP <strong>Time Exceeded</strong> message (<code>Type 11, Code 0</code>) containing its router name and IP address. When probes finally reach the destination host, the host returns an ICMP <strong>Destination Port Unreachable</strong> message (<code>Type 3, Code 3</code>), signaling the source to terminate probing.</li>
+      </ul>
+    </article>
+
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK                              -->
+  <!-- ===================================================================== -->
+  <section id="tab-qabank" class="tab-panel">
+    <div class="section-hero">
+      <h1>Complete Slide Q&amp;A Knowledge Bank</h1>
+      <p>Two-tier exam preparation bank covering every explicit question posed across the lecture slides alongside foundational architectural synthesis questions.</p>
+    </div>
+
+    <div class="qa-filters">
+      <button class="filter-btn active" onclick="filterQA('all', this)">All Questions (16)</button>
+      <button class="filter-btn" onclick="filterQA('explicit', this)">Tier 1: Explicit Slide Questions (11)</button>
+      <button class="filter-btn" onclick="filterQA('inferred', this)">Tier 2: Inferred Core Concepts (5)</button>
+    </div>
+
+    <!-- Q1 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 4</span>
+        </div>
+      </div>
+      <div class="qa-question">Q1. What service model might a transport-layer protocol want from the network layer, and what does IP actually provide?</div>
+      <div class="qa-answer">
+        <p>A transport-layer protocol ideally desires two classes of guarantees from the network layer:</p>
+        <ul>
+          <li><strong>For individual datagrams:</strong> Guaranteed delivery (zero packet loss) and a worst-case end-to-end delay bound (e.g., $&lt; 40\text{ ms}$).</li>
+          <li><strong>For a flow of datagrams:</strong> In-order packet delivery, a guaranteed minimum bandwidth/throughput, and bounded delay jitter (restrictions on variations in inter-packet arrival spacing).</li>
+        </ul>
+        <p>In reality, the Internet's IP protocol provides strictly a <strong>best-effort service model</strong>, offering none of these guarantees—packets may be dropped, reordered, delayed arbitrarily, or duplicated.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> IP is strictly <em>best-effort</em>; reliability, ordering, and congestion control must be implemented end-to-end at the transport layer (e.g., TCP) rather than inside core routers.
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 6</span>
+        </div>
+      </div>
+      <div class="qa-question">Q2. Between Centralized (SDN) and Distributed control planes, why is changing routing algorithms easier in SDN, and which approach is better?</div>
+      <div class="qa-answer">
+        <p><strong>Why changing algorithms is easier in SDN:</strong> In a centralized SDN architecture, routing logic resides on a single remote software controller rather than being hardcoded inside proprietary router firmware ("blackboxes"). Operators can update or deploy new routing algorithms simply by modifying controller software, which then pushes updated flow tables to switches via OpenFlow.</p>
+        <p><strong>Which approach is better (Trade-off Analysis):</strong> Neither dominates universally:</p>
+        <ul>
+          <li><strong>Centralized (SDN)</strong> excels at fine-grained <strong>traffic engineering</strong>, multi-header flow matching, and rapid policy deployment within controlled domains (such as datacenters and campus/WAN backbones).</li>
+          <li><strong>Distributed</strong> excels at <strong>scalability, fault tolerance, and autonomous self-healing</strong> across the global multi-ISP Internet without relying on a single point of failure or controller control-channel latency.</li>
+        </ul>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> SDN trades distributed self-healing simplicity for global visibility and programmable traffic engineering via OpenFlow match-action tables.
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 14</span>
+        </div>
+      </div>
+      <div class="qa-question">Q3. How can Head-of-the-Line (HOL) blocking at router input ports be minimized or eliminated?</div>
+      <div class="qa-answer">
+        <p>HOL blocking happens when a packet at the head of a single FIFO input queue loses output-port contention and physically blocks subsequent packets in that same input buffer that are destined for idle output ports. Standard architectural remedies include:</p>
+        <ul>
+          <li><strong>Virtual Output Queuing (VOQ):</strong> Maintain separate logical queues at each input port—one per output port—so a blocked packet for output $j$ never stalls packets destined for an idle output $k$.</li>
+          <li><strong>Switching Fabric Speedup:</strong> Increase internal switching fabric bandwidth to $S \times$ line rate (where $S &gt; 1$, up to $N \times$), moving queues from the input ports to the <strong>output ports</strong>, where HOL blocking does not occur.</li>
+        </ul>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> Replacing a single FIFO input queue with per-output Virtual Output Queues (VOQ) or speeding up the switching fabric eliminates input-port HOL blocking.
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 26</span>
+        </div>
+      </div>
+      <div class="qa-question">Q4. What are the fundamental differences between IP addresses and MAC addresses (especially regarding portability)?</div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Layer &amp; Length:</strong> MAC addresses are 48-bit (6-octet) link-layer hardware identifiers; IPv4 addresses are 32-bit network-layer logical identifiers.</li>
+          <li><strong>Structure:</strong> MAC addresses have a flat structure (3-octet IEEE OUI + 3-octet NIC serial), whereas IP addresses are hierarchical (network subnet prefix + host suffix).</li>
+          <li><strong>Portability:</strong> A MAC address is permanently bound to the physical NIC and moves with the device across networks (like a Social Security / ID number). An IP address is bound to the topological subnet where the device is currently attached and changes when the host moves to a new network (like a postal mailing address).</li>
+        </ul>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> MAC addresses are flat and <em>portable</em> across networks; IP addresses are hierarchical and <em>location-dependent</em> so routers can aggregate routes by prefix.
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 27</span>
+        </div>
+      </div>
+      <div class="qa-question">Q5. Why do private MAC addresses set bit $b_1 = 1$, and can IP addresses be assigned permanently by hardware vendors in the same way as MAC addresses?</div>
+      <div class="qa-answer">
+        <p><strong>Why $b_1 = 1$ in Private MAC Addresses:</strong> In IEEE 802 MAC addressing, the second least-significant bit ($b_1$, the U/L or Universal/Local bit) of the first octet indicates whether the address is globally administered by an IEEE OUI (<code>0</code>) or locally administered/randomized (<code>1</code>). Modern smartphones (such as iOS Private Wi-Fi Address) randomize MAC addresses with $b_1 = 1$ to prevent passive Wi-Fi tracking across networks without colliding with manufacturer-burned OUIs.</p>
+        <p><strong>Can IP addresses be assigned the same way?</strong> <strong>No.</strong> If IP addresses were permanently burned into NICs by manufacturers, hosts from the same vendor would scatter across the globe. Routers could not aggregate addresses by subnet prefix and would be forced to store billions of individual host routes in every forwarding table, collapsing Internet routing scalability.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> Hierarchical IP allocation by topological region (ICANN $\to$ RIR $\to$ ISP) is mandatory for route aggregation; flat vendor-assigned IPs would destroy routing scalability.
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slides 28 – 29</span>
+        </div>
+      </div>
+      <div class="qa-question">Q6. How can a host with multiple network interfaces (e.g., cellular and Wi-Fi on a smartphone) make simultaneous use of both interfaces?</div>
+      <div class="qa-answer">
+        <p>Standard plain TCP binds a connection to a single source/destination IP pair, leaving the second interface idle even when available. <strong>Multipath TCP (MPTCP, RFC 8684)</strong> solves this by inserting a multipath management layer beneath the application socket that splits a single byte stream across multiple underlying plain TCP <strong>subflows</strong> (e.g., Subflow 1 over cellular IP <code>10.11.12.13</code> and Subflow 2 over Wi-Fi IP <code>10.11.12.14</code>), aggregating bandwidth and providing seamless handover resilience.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> MPTCP (RFC 8684) multiplexes one application socket across multiple TCP subflows bound to distinct interface IP addresses.
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slides 30 – 31</span>
+        </div>
+      </div>
+      <div class="qa-question">Q7. How are device interfaces connected within a subnet, and what is the formal recipe for identifying subnets in a network diagram?</div>
+      <div class="qa-answer">
+        <p><strong>Physical Connectivity:</strong> Interfaces within the same subnet are interconnected at the link layer without an intervening router—either via wired Ethernet switches or via a wireless Wi-Fi access point/base station.</p>
+        <p><strong>Recipe for Defining Subnets:</strong> Detach every network interface from its host or router in the topology diagram. The resulting isolated connected components ("islands" of links/switches) are the individual IP subnets.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> Every router interface connects to a distinct subnet; detaching all host and router interfaces reveals the exact subnet count.
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 45</span>
+        </div>
+      </div>
+      <div class="qa-question">Q8. At which protocol layer does ARP operate, and how does Host A know whether Host B is on the same LAN before sending an ARP query?</div>
+      <div class="qa-answer">
+        <p><strong>Protocol Layer:</strong> ARP sits at the boundary between the <strong>Network Layer and Data Link Layer</strong> (often classified as a link-layer helper protocol for IP, encapsulated directly inside Ethernet frames with EtherType <code>0x0806</code> rather than IP).</p>
+        <p><strong>Same-LAN Determination:</strong> Host $A$ performs a bitwise <code>AND</code> between its own subnet mask and both its own IP address and Host $B$'s IP address. If the resulting network prefixes match, $B$ is on the same LAN and $A$ broadcasts an ARP query for $B$'s IP; otherwise, $A$ sends an ARP query for its configured default gateway router's IP.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> ARP translates IP $\to$ MAC strictly within a single broadcast domain (LAN) after a subnet-mask prefix check confirms local reachability.
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 54</span>
+        </div>
+      </div>
+      <div class="qa-question">Q9. How can you determine whether your device is currently using a private IP address behind NAT?</div>
+      <div class="qa-answer">
+        <p>Compare the local IPv4 address assigned to your device's network interface (e.g., via <code>ifconfig</code>, <code>ipconfig</code>, or Wi-Fi network settings, such as <code>10.68.9.238</code> on Slide 25) against the public IP address reported by an external web service (such as <code>whatismyipaddress.com</code> or <code>ipinfo.io</code>).</p>
+        <p>If your local interface address falls inside one of the three RFC 1918 private blocks—<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, or <code>192.168.0.0/16</code>—and differs from your externally visible public IP, your traffic is traversing a NAT router.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> Memorize the three RFC 1918 private ranges: <code>10/8</code>, <code>172.16/12</code>, and <code>192.168/16</code>.
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 55</span>
+        </div>
+      </div>
+      <div class="qa-question">Q10. How does IP geolocation compare in accuracy to smartphone geolocation (Google Maps with and without Wi-Fi/cellular), and what privacy issues arise?</div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>IP Geolocation:</strong> Maps a device's public IP address to an ISP/city-level location using WHOIS and IP-to-location databases—yielding only coarse metropolitan/regional accuracy.</li>
+          <li><strong>Google Maps with Wi-Fi &amp; Cellular On:</strong> Combines GPS satellites with crowd-sourced Wi-Fi BSSID (MAC) databases and cell-tower triangulation, achieving meter-level indoor and urban accuracy.</li>
+          <li><strong>Google Maps with Wi-Fi &amp; Cellular Off:</strong> Falls back solely to hardware GPS receivers, which remain accurate outdoors with clear sky view but degrade or fail indoors and experience slower Time-To-First-Fix (TTFF) without Assisted-GPS (A-GPS).</li>
+          <li><strong>Privacy Concerns:</strong> Passive IP logging and Wi-Fi MAC scanning enable cross-site tracking, behavioral profiling, and physical movement surveillance (mitigated by features like iOS Private Wi-Fi Address and iCloud Private Relay).</li>
+        </ul>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> IP geolocation resolves only to ISP/city granularity, whereas Wi-Fi BSSID + GPS fusion achieves meter-level precision at the cost of tracking exposure.
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="qa-card" data-tier="explicit">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-explicit">[Explicit]</span>
+          <span class="badge-slide">Slide 82</span>
+        </div>
+      </div>
+      <div class="qa-question">Q11. In BGP policy routing, should provider network $B$ advertise path $BAw$ to peer provider network $C$?</div>
+      <div class="qa-answer">
+        <p><strong>No.</strong> Provider $B$ will <em>not</em> advertise path $BAw$ to peer $C$. In commercial ISP peering, $B$ earns revenue only when routing traffic to or from its own paying customers. Because neither customer $w$ (a customer of $A$) nor peer $C$ pays $B$ for transit, advertising $BAw$ to $C$ would cause $C$ to send $w$-bound traffic through $B$'s backbone for free. By withholding $BAw$, $B$ forces $C$ to route traffic destined for $w$ directly via $A$.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> BGP export policies enforce valley-free commercial routing: an AS advertises peer-learned routes only to its own paying customers, never to other peers or upstream providers.
+      </div>
+    </div>
+
+    <!-- Q12 (Inferred) -->
+    <div class="qa-card" data-tier="inferred">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-inferred">[Inferred Core]</span>
+          <span class="badge-slide">Slides 46 – 51</span>
+        </div>
+      </div>
+      <div class="qa-question">Q12. During multi-hop packet forwarding across routers, which packet header addresses stay constant end-to-end and which change at every hop?</div>
+      <div class="qa-answer">
+        <p>As a datagram travels from Host $A$ through Router $R$ to Host $B$:</p>
+        <ul>
+          <li><strong>Constant End-to-End:</strong> The <strong>Source IP address</strong> and <strong>Destination IP address</strong> inside the IPv4/IPv6 header remain unchanged across every router hop (assuming no NAT or tunneling).</li>
+          <li><strong>Rewritten at Every Hop:</strong> The <strong>Source MAC address</strong> and <strong>Destination MAC address</strong> inside the link-layer Ethernet frame are stripped and regenerated on each link—always holding the MAC of the immediate transmitting interface and the MAC of the next-hop receiving interface.</li>
+        </ul>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> IP addresses govern end-to-end host delivery; MAC addresses govern single-hop link delivery and are rewritten at every router.
+      </div>
+    </div>
+
+    <!-- Q13 (Inferred) -->
+    <div class="qa-card" data-tier="inferred">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-inferred">[Inferred Core]</span>
+          <span class="badge-slide">Slides 56 – 60</span>
+        </div>
+      </div>
+      <div class="qa-question">Q13. How does IPv6 accelerate per-router packet processing compared to IPv4, and how does IPv6-over-IPv4 tunneling work?</div>
+      <div class="qa-answer">
+        <p><strong>IPv6 Router Processing Optimizations:</strong></p>
+        <ul>
+          <li><strong>Fixed 40-byte header:</strong> Eliminates variable-length options parsing so hardware can locate payload offsets immediately.</li>
+          <li><strong>No Header Checksum:</strong> Removes the requirement for routers to recompute the IP header checksum every time TTL/Hop Limit is decremented (relying on link-layer CRC and transport-layer checksums instead).</li>
+          <li><strong>No Router Fragmentation:</strong> Intermediate routers never fragment IPv6 packets; if a packet exceeds link MTU, the router drops it and returns an ICMPv6 "Packet Too Big" error so the source performs Path MTU Discovery.</li>
+        </ul>
+        <p><strong>Tunneling Mechanism:</strong> When an IPv6 packet (<code>src: A, dest: F</code>) must cross an IPv4-only core between dual-stack routers $B$ and $E$, router $B$ encapsulates the entire IPv6 datagram inside the payload of an IPv4 datagram (<code>src: B, dest: E</code>, protocol <code>41</code>). Intermediate IPv4 routers ($C, D$) forward it using standard IPv4 headers until $E$ decapsulates and forwards the native IPv6 packet to $F$.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> IPv6 drops header checksums and router fragmentation to achieve fast-path hardware forwarding, using IPv4 encapsulation tunneling to traverse legacy v4 islands.
+      </div>
+    </div>
+
+    <!-- Q14 (Inferred) -->
+    <div class="qa-card" data-tier="inferred">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-inferred">[Inferred Core]</span>
+          <span class="badge-slide">Slides 62 – 71</span>
+        </div>
+      </div>
+      <div class="qa-question">Q14. Compare Link-State (OSPF) and Distance-Vector (RIP) routing in terms of global knowledge, message complexity, and convergence speed.</div>
+      <div class="qa-answer">
+        <ul>
+          <li><strong>Topology Knowledge:</strong> Link-State broadcasts full network link states so every router builds a complete graph; Distance-Vector shares only local distance estimates with immediate neighbors.</li>
+          <li><strong>Message Complexity:</strong> With $n$ nodes and $E$ links, Link-State requires $O(nE)$ broadcast messages whenever link costs change; Distance-Vector exchanges $O(n)$ vector entries solely between adjacent neighbors every 30 seconds (in RIP).</li>
+          <li><strong>Convergence &amp; Failure Modes:</strong> Link-State converges rapidly in $O(n^2)$ or $O(E \log n)$ local computation time; Distance-Vector converges slowly on link-cost increases (vulnerable to count-to-infinity, bounded in RIP by $\max = 15$ hops).</li>
+        </ul>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> Link-State trades higher flooding overhead for rapid convergence and global visibility; Distance-Vector exchanges compact neighbor-only vectors at the cost of slower convergence.
+      </div>
+    </div>
+
+    <!-- Q15 (Inferred) -->
+    <div class="qa-card" data-tier="inferred">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-inferred">[Inferred Core]</span>
+          <span class="badge-slide">Slides 77, 83 – 84</span>
+        </div>
+      </div>
+      <div class="qa-question">Q15. Explain Hot Potato Routing and how Intra-AS and Inter-AS protocols cooperate to populate a router's forwarding table.</div>
+      <div class="qa-answer">
+        <p><strong>Hot Potato Routing:</strong> When an AS learns via BGP that an external prefix $X$ is reachable via two different border gateway routers (e.g., $1c$ toward AS3 and $1b$ toward AS2) with equal <code>LOCAL_PREF</code> and <code>AS-PATH</code> length, an internal router ($1d$) selects the gateway with the <strong>smallest intra-AS path cost</strong>—getting the packet out of its own AS network as cheaply and quickly as possible.</p>
+        <p><strong>Table Population Workflow:</strong> (1) Internal router $1d$ learns external prefix $N_1$ and its chosen exit gateway ($1c$) via <strong>iBGP</strong> route selection; (2) $1d$ queries its <strong>Intra-AS protocol (OSPF)</strong> to find the least-cost local output port leading toward $1c$; (3) $1d$ installs the combined entry <code>(N1, output_port)</code> into its hardware forwarding table.</p>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> BGP selects <em>which border gateway</em> exits the AS (using policy, AS-PATH, and Hot Potato routing); OSPF/RIP selects <em>which local interface</em> reaches that gateway.
+      </div>
+    </div>
+
+    <!-- Q16 (Inferred) -->
+    <div class="qa-card" data-tier="inferred">
+      <div class="qa-header">
+        <div class="qa-badges">
+          <span class="badge-inferred">[Inferred Core]</span>
+          <span class="badge-slide">Slides 86 – 87</span>
+        </div>
+      </div>
+      <div class="qa-question">Q16. Trace the exact ICMP message types and codes generated during a UDP-based <code>traceroute</code> execution from hop 1 to destination arrival.</div>
+      <div class="qa-answer">
+        <ol>
+          <li><strong>Probing Hop $n$ ($n = 1, 2, 3, \dots$):</strong> The source transmits 3 UDP datagrams addressed to the destination IP with an unused high UDP port number and initial IP $TTL = n$.</li>
+          <li><strong>Intermediate Router Expiration:</strong> At the $n$-th router along the path, the router decrements $TTL$ from $1$ to $0$, discards the datagram, and sends back an ICMP <strong>Time Exceeded</strong> message (<code>Type 11, Code 0</code>) containing the router's IP address and hostname, allowing the source to compute RTTs.</li>
+          <li><strong>Destination Termination:</strong> When $n$ equals the path hop count, the probes reach the destination host with $TTL \ge 1$. Because no application is listening on the unlikely UDP port, the destination host returns an ICMP <strong>Destination Port Unreachable</strong> message (<code>Type 3, Code 3</code>), instructing the source to stop sending probes.</li>
+        </ol>
+      </div>
+      <div class="key-takeaway">
+        <strong>Exam Key Takeaway:</strong> Intermediate hops trigger ICMP <code>Type 11, Code 0</code> (TTL expired); the final destination triggers ICMP <code>Type 3, Code 3</code> (Port unreachable).
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.classList.remove('active');
+    });
+    document.getElementById('tab-' + tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterQA(tier, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.qa-card').forEach(card => {
+      if (tier === 'all' || card.getAttribute('data-tier') === tier) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
