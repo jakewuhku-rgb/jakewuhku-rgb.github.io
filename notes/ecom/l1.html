@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 1: Introduction to E-Commerce Technology — 3-in-1 Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --bg-elevated: #283548;
+      --border-color: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+    }
+
+    .course-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    h2 {
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 14px 0 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-blue { background: rgba(56, 189, 248, 0.15); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-emerald { background: rgba(52, 211, 153, 0.15); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-amber { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .badge-rose { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); border: 1px solid rgba(251, 113, 133, 0.3); }
+    .badge-indigo { background: rgba(129, 140, 248, 0.15); color: var(--accent-indigo); border: 1px solid rgba(129, 140, 248, 0.3); }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--accent-blue);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    /* Formula & Diagram Boxes */
+    .formula-box {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 0.94rem;
+    }
+
+    .callout {
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    .callout-info {
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 4px solid var(--accent-blue);
+      color: var(--text-secondary);
+    }
+
+    .callout-warn {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid var(--accent-amber);
+      color: var(--text-secondary);
+    }
+
+    .callout-danger {
+      background: rgba(251, 113, 133, 0.1);
+      border-left: 4px solid var(--accent-rose);
+      color: var(--text-secondary);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    /* Summary Sections */
+    .summary-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .slide-pill {
+      display: inline-block;
+      background: var(--bg-elevated);
+      color: var(--accent-emerald);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    /* Q&A Bank Cards */
+    .qa-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .qa-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .qa-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .qa-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .qa-answer {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .key-takeaway {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-left: 4px solid var(--accent-emerald);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .key-takeaway strong {
+      color: var(--accent-emerald);
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .card, .summary-section, .qa-card {
+        padding: 16px 14px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF Export Rules */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .sticky-header {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .summary-section, .qa-card, .formula-box, .callout, .key-takeaway {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      h1, h2, h3, strong, .card-title, .qa-question, th {
+        color: #000000 !important;
+      }
+      td, li, p, .qa-answer, .subtitle {
+        color: #111111 !important;
+      }
+      th {
+        background: #f1f5f9 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-brand">
+        <span class="course-tag">HKU MSc(ECIC) &bull; ECOM6013 (2026–27)</span>
+        <span class="course-title">Topic 1: Introduction to E-Commerce Technology</span>
+      </div>
+      <nav class="tab-group" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" onclick="switchTab('summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" onclick="switchTab('qa', this)">3. Slide Q&amp;A Knowledge Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: EXAM FAST-REVIEW CHEATSHEET                                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-cheatsheet" class="tab-panel active">
+      <h1>Exam Fast-Review Cheatsheet</h1>
+      <p class="subtitle">High-density reference covering ECOM6013 Topic 1 definitions, market benchmarks, 8 unique e-commerce features, business models, and syllabus roadmap.</p>
+
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1: Core Definitions & System Boundaries -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">1. Core Definitions &amp; Organizational Boundaries</span>
+            <span class="badge badge-blue">Slides 25–27</span>
+          </div>
+          <ul>
+            <li><strong>E-Commerce (External Boundary):</strong> Digitally enabled commercial transactions between and among organizations and individuals using the Internet, Web, or mobile apps. Involves an <em>exchange of value across organizational boundaries</em>.</li>
+            <li><strong>E-Business (Internal Boundary):</strong> Digital enablement of transactions and processes <em>within a firm</em>, involving information systems under the firm's direct control. Does <strong>not</strong> include external value exchange (e.g., internal <strong>ERP</strong> systems are E-Business, not E-Commerce).</li>
+            <li><strong>Three Lenses of E-Commerce:</strong>
+              <ul>
+                <li><em>Technology:</em> Digital computing &amp; communications mastery (primary focus of ECOM6013).</li>
+                <li><em>Business:</em> New ways of organizing production &amp; transacting value.</li>
+                <li><em>Society:</em> Intellectual property (IP), individual privacy, and public welfare policy.</li>
+              </ul>
+            </li>
+            <li><strong>Course Assessment Split:</strong> Continuous Assessment <strong>50%</strong> (Individual Report on 2 topics: <strong>20%</strong> + Group Mini-Project: <strong>30%</strong>) + Written Exam <strong>50%</strong> (2 hrs, Dec 2026, Open-Book/Open-Notes, <em>strictly no electronic devices</em>).</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: E-Commerce Classification Matrix -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">2. Market &amp; Technology Classification Matrix</span>
+            <span class="badge badge-emerald">Slides 33–35</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Relationship / Mechanism</th>
+                  <th>Canonical Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>B2C</strong></td>
+                  <td>Business-to-Consumer (Transactional, brand, media, comparison)</td>
+                  <td>Amazon, Unilever, Kelkoo</td>
+                </tr>
+                <tr>
+                  <td><strong>B2B</strong></td>
+                  <td>Business-to-Business (Largest dollar volume; $8.5T US in 2022)</td>
+                  <td>EC21, Euroffice, Alibaba B2B</td>
+                </tr>
+                <tr>
+                  <td><strong>C2C / P2P</strong></td>
+                  <td>Consumer-to-Consumer / Peer-to-Peer value or file/comm exchange</td>
+                  <td>eBay, Skype, social networks</td>
+                </tr>
+                <tr>
+                  <td><strong>C2B / C2G</strong></td>
+                  <td>Consumer sets price/feedback to Business or Government</td>
+                  <td>Priceline (C2B), pressure groups (C2G)</td>
+                </tr>
+                <tr>
+                  <td><strong>G2C / G2B / G2G</strong></td>
+                  <td>E-Government tax, regulatory, and inter-agency services</td>
+                  <td>Inland Revenue tax portals</td>
+                </tr>
+                <tr>
+                  <td><strong>M-Commerce &amp; O2O</strong></td>
+                  <td>Mobile super-apps &amp; Online-to-Offline local service integration</td>
+                  <td>WeChat ("one phone all done"), Meituan</td>
+                </tr>
+                <tr>
+                  <td><strong>D2C &amp; Social</strong></td>
+                  <td>Direct-to-Consumer storefronts &amp; KOL/livestream commerce</td>
+                  <td>Shopify (D2C), Douyin (KOL)</td>
+                </tr>
+                <tr>
+                  <td><strong>Online AI Services</strong></td>
+                  <td>Commercialized LLM, generative, and agentic AI platforms</td>
+                  <td>OpenAI, DeepSeek, Kimi, Midjourney</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 3: Quantitative Benchmarks & Neural Computation -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">3. Quantitative Benchmarks &amp; AI Perceptron Math</span>
+            <span class="badge badge-indigo">Slides 6, 10, 30–32, 37</span>
+          </div>
+          <div class="formula-box">
+            <strong>Artificial Neuron (Perceptron) Forward Pass:</strong>
+            $$z = b + \sum_{i=1}^{n} w_i x_i = \mathbf{w}^T \mathbf{x} + b, \qquad y = f(z)$$
+            <span style="font-size:0.84rem; color:#94a3b8;">Human brain benchmark: $80\text{–}100 \times 10^9$ biological neurons operating in parallel.</span>
+          </div>
+          <ul>
+            <li><strong>Top Internet Revenue (2025):</strong> #1 Amazon ($\$691\text{B} \approx$ Singapore GDP of $\$660\text{B}$; $4.1\times$ GM; $10\times$ IBM), #2 Alphabet ($\$385\text{B}$), #3 Meta ($\$189\text{B}$), #4 JD.com ($\$181\text{B}$), #5 Alibaba ($\$140\text{B}$).</li>
+            <li><strong>China E-Commerce GMV (2025):</strong> Total online shopping GMV $\approx \text{RMB } 16\text{T}$; physical goods online $= \text{RMB } 13.09\text{T}$ ($26.1\%$ of total consumer retail sales, vs. nominal GDP of $\text{RMB } 140\text{T}$). Livestreaming GMV $> \text{RMB } 5\text{T}$ ($\approx 1/3$ of online retail).</li>
+            <li><strong>Singles' Day 2025 (ECDB):</strong> Total GMV $= \text{RMB } 1,565\text{B}$ over $27$ days ($\text{RMB } 58\text{B/day}$), vs. $\sim\text{US\$80B}$ for US Black Friday &amp; Cyber Monday. Platform shares: Alibaba $55\%$, JD.com $29\%$, Pinduoduo $6\%$, Other $10\%$. Livestreaming share reached $\sim 25\%$ ($\sim \text{RMB } 391\text{B}$).</li>
+            <li><strong>Global Retail Headroom (Laudon Fig 1.6 &amp; 1.9):</strong> Global retail market $\$28\text{T}$ vs. retail e-commerce $\$5.4\text{T}$ ($\approx 19.3\%$). US 2022 volume: B2B $\$8.5\text{T}$ vs. B2C $\$1.3\text{T}$ (Mobile $\$500\text{B}$, C2C $\$200\text{B}+$, Local $\$150\text{B}+$, Social $\$55\text{B}$).</li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Eight Unique Features of E-Commerce Technology -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">4. Eight Unique Features of E-Commerce Tech</span>
+            <span class="badge badge-amber">Slide 32 (Laudon Ch. 1)</span>
+          </div>
+          <ol>
+            <li><strong>Ubiquity:</strong> Marketspace is removed from physical/temporal boundaries; shopping is available everywhere, anytime (via desktop and mobile).</li>
+            <li><strong>Global Reach:</strong> Transactions cross cultural and national boundaries seamlessly, expanding potential market size to global online populations.</li>
+            <li><strong>Universal Standards:</strong> One set of technical Internet/Web standards (TCP/IP, HTTP, HTML) lowers market entry costs and consumer search costs.</li>
+            <li><strong>Information Richness:</strong> Video, audio, and text messages are integrated into a single marketing message and consumer experience.</li>
+            <li><strong>Interactivity:</strong> Two-way communication between merchant and consumer (and among peers), simulating face-to-face engagement at scale.</li>
+            <li><strong>Information Density:</strong> Total amount and quality of information available to all market participants increases dramatically while storage/processing costs drop (enabling price/cost transparency).</li>
+            <li><strong>Personalization / Customization:</strong> Merchants target messages to individuals based on behavior (personalization) and alter products/services to user preferences (customization).</li>
+            <li><strong>Social Technology:</strong> User-generated content (UGC) and social networks enable many-to-many broadcasting and social commerce.</li>
+          </ol>
+        </div>
+
+        <!-- Card 5: Traditional Inventory vs. Dropshipping -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">5. Traditional Inventory Model vs. Dropshipping</span>
+            <span class="badge badge-rose">Slide 35</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Traditional E-Commerce</th>
+                  <th>Dropshipping Model</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Inventory Ownership</strong></td>
+                  <td>Merchant purchases, stores, and manages stock upfront.</td>
+                  <td>Zero inventory held; third-party supplier holds stock.</td>
+                </tr>
+                <tr>
+                  <td><strong>Order Fulfillment</strong></td>
+                  <td>Merchant picks, packs, and ships directly to buyer.</td>
+                  <td>Supplier packs and ships directly to customer.</td>
+                </tr>
+                <tr>
+                  <td><strong>Upfront Capital</strong></td>
+                  <td>High (wholesale inventory purchase + warehousing).</td>
+                  <td>Very low (merchant pays supplier only <em>after</em> customer sale).</td>
+                </tr>
+                <tr>
+                  <td><strong>Operational Control</strong></td>
+                  <td>High control over QA, custom packaging, and delivery SLA.</td>
+                  <td>Low control; brand reputation depends entirely on supplier reliability.</td>
+                </tr>
+                <tr>
+                  <td><strong>Unit Margins</strong></td>
+                  <td>Higher per-unit margin (bulk wholesale discounts).</td>
+                  <td>Lower per-unit margin due to higher per-item supplier fulfillment fees.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 6: Full-Width Course Architecture & Future Trajectory -->
+        <div class="card full-width">
+          <div class="card-header">
+            <span class="card-title">6. ECOM6013 10-Topic Technical Stack &amp; Strategic Future Outlook</span>
+            <span class="badge badge-blue">Slides 20–24, 38–41</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>Core Technical Scope</th>
+                  <th>Related HKU Electives</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>T1–T2</strong></td>
+                  <td>E-Commerce foundations, AI in learning, TCP/IP, Web architecture &amp; languages</td>
+                  <td>ICOM6012 Internet Infrastructure Tech</td>
+                </tr>
+                <tr>
+                  <td><strong>T3–T4</strong></td>
+                  <td>Web SDLC, physical design/testing; Network security, Encryption, PKI &amp; secure transactions</td>
+                  <td>ICOM6034 Website Eng; ICOM6045 E-Com Security</td>
+                </tr>
+                <tr>
+                  <td><strong>T5–T6</strong></td>
+                  <td>Mobile/Wireless networks, LBS, <strong>SpaceX/LEO satellite</strong>; E-Payment systems &amp; security</td>
+                  <td>ECOM7124 Mobile &amp; IoT; ECOM6016 E-Payments</td>
+                </tr>
+                <tr>
+                  <td><strong>T7–T8</strong></td>
+                  <td>Blockchain, Distributed Ledgers, BTC/ETH, Stablecoins, <strong>CBDC</strong>; NFTs, IoT, VR/Metaverse</td>
+                  <td>ECOM6023 E-Fin; FITE7409 Blockchain; ECOM7123 Smart Cities</td>
+                </tr>
+                <tr>
+                  <td><strong>T9–T10</strong></td>
+                  <td>AI/ML, Deep Learning, <strong>LLMs, GenAI &amp; Agentic AI</strong>; Gartner Hype Cycle &amp; future trends</td>
+                  <td>ECOM7126 Machine Learning for Business</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.88rem; color:#cbd5e1; margin-top:8px;">
+            <strong>Key Future Structural Shifts (Slides 38–41):</strong> Hybrid omnichannel (integrated offline/online) stores will outnumber pure-play online stores; prices/margins will normalize upward as subsidies fade; growth faces headwinds from the <em>digital divide</em>, energy costs, regulatory scrutiny, and geopolitical fragmentation ("bipolar Internet"); social media algorithms risk amplifying misinformation (Avaaz 2020 report: 3.8B views of health misinformation on Facebook, nearly $4\times$ WHO/CDC traffic).
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: DETAILED COURSE SUMMARY                                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-summary" class="tab-panel">
+      <h1>Detailed Course Summary (Sequential Slide-by-Slide Analysis)</h1>
+      <p class="subtitle">Comprehensive walkthrough of ECOM6013 Topic 1 (Slides 1–41), preserving pedagogical frameworks, empirical data, technological trajectories, and societal implications.</p>
+
+      <!-- Section 1: Slides 1-4 -->
+      <div class="summary-section">
+        <span class="slide-pill">Slides 1–4 &bull; Course Mission &amp; Epistemology</span>
+        <h2>1. Course Identity, HKU MSc(ECIC) Mission &amp; Metacognition</h2>
+        <p>
+          <strong>ECOM6013 (E-Commerce Technologies, 2026–27)</strong> is taught by Prof. Paul Cheung (<code>paul.cheung@hku.hk</code>) with TA Leo Lim (<code>leolim@connect.hku.hk</code>), anchored on Kenneth C. Laudon and Carol Guercio Traver's <em>E-commerce 2023–2024: business. technology. society.</em> (18th Global Edition, Parts 1 &amp; 2) supplemented by contemporary industry case studies.
+        </p>
+        <ul>
+          <li><strong>Program Mission:</strong> The HKU MSc in Electronic Commerce and Internet Computing (ECIC) is built on the core mandate: <em>"Transform businesses with technology."</em></li>
+          <li><strong>Resilience &amp; Mindset:</strong> Illustrated via Jack Ma's early career rejections (Goalcast case), emphasizing perseverance when pioneering disruptive technology ventures.</li>
+          <li><strong>Epistemological Foundation:</strong> Grounded in Confucius's maxim (<em>"知之為知之，不知為不知，是知也"</em> — Knowing what you know and knowing what you don't know is true knowledge) and Prof. Cheung's corollary: <em>"Knowing what you don't know is more important than knowing what you know"</em>—which drives graduate-level inquiry and prevents blind spots in rapidly evolving tech stacks.</li>
+        </ul>
+      </div>
+
+      <!-- Section 2: Slides 5-8 -->
+      <div class="summary-section">
+        <span class="slide-pill">Slides 5–8 &bull; Cognitive Science, Neural Networks &amp; Bloom's Taxonomy</span>
+        <h2>2. Biological vs. Artificial Neural Networks &amp; The "Operator's Trap"</h2>
+        <p>
+          Before diving into network protocols and commerce architectures, the lecture establishes a cognitive framework for how humans and machines learn:
+        </p>
+        <ul>
+          <li><strong>Human Cognitive Architecture:</strong> The human cerebrum (frontal, parietal, temporal, and occipital lobes across left/right hemispheres) contains approximately <strong>80–100 billion biological neurons</strong> operating in massive parallel via dendrites (inputs), soma/nucleus (integration), and axons (output transmission).</li>
+          <li><strong>Artificial Neural Networks (ANNs):</strong> Modeled directly on biological neurons via the <strong>Perceptron</strong>. Inputs $x_1, \dots, x_n$ (plus bias $x_0 = 1$ with weight $b$) are multiplied by synaptic weights $w_1, \dots, w_n$, summed linearly ($z = \sum w_i x_i + b$), and passed through a non-linear activation function $y = f(z)$. Stacking input, hidden, and output layers creates deep neural networks—the foundation of modern AI.</li>
+          <li><strong>Bloom's Taxonomy (1956) &amp; Learning as a Process:</strong> Hierarchical cognitive levels progress from lower-order recall to higher-order synthesis:
+            <ol>
+              <li><em>Level 1 — Remembering:</em> Define, list, recall, memorize.</li>
+              <li><em>Level 2 — Understanding:</em> Classify, describe, explain, paraphrase.</li>
+              <li><em>Level 3 — Applying:</em> Implement, execute, operate, solve in a new context.</li>
+              <li><em>Level 4 — Analyzing:</em> Differentiate, compare, contrast, test, deconstruct.</li>
+              <li><em>Level 5 — Evaluating:</em> Appraise, argue, defend, judge, critique.</li>
+              <li><em>Level 6 — Creating:</em> Design, construct, formulate, develop new products/architectures.</li>
+            </ol>
+          </li>
+        </ul>
+        <div class="callout callout-warn">
+          <span class="callout-title">Exam &amp; Career Warning: Beware of the "Operator's Trap"</span>
+          "Learning is a Process, NOT an outcome!" Relying solely on Generative AI to produce answers traps students at Levels 1–3 (or reduces them to passive tool operators). Graduate mastery requires operating at Levels 4–6 (Analyzing, Evaluating, Creating) and cultivating Erich Fromm's <em>"Being Mode"</em> (deep internalization and transformation) rather than the <em>"Having Mode"</em> (superficial possession of notes or degrees).
+        </div>
+      </div>
+
+      <!-- Section 3: Slides 9-10 -->
+      <div class="summary-section">
+        <span class="slide-pill">Slides 9–10 &bull; Historical Evolution &amp; Scale of Internet Giants</span>
+        <h2>3. Five Decades of Computing Transformation &amp; 2025 Platform Dominance</h2>
+        <ul>
+          <li><strong>Hardware &amp; Infrastructure Evolution:</strong>
+            <ul>
+              <li><em>1973 (53 years ago):</em> Room-sized mainframe computing (e.g., IBM System/370 era, V20-9220)—centralized, batch-oriented, institutional.</li>
+              <li><em>1981 (45 years ago):</em> Minicomputers and early workstations (e.g., DEC PDP-11, Sun workstations)—departmental computing and early ARPANET/Internet interconnectivity.</li>
+              <li><em>1999 (27 years ago):</em> Early consumer Internet startups launched out of residential apartments (e.g., Jack Ma founding Alibaba in Hangzhou in 1999).</li>
+            </ul>
+          </li>
+          <li><strong>Global Scale Comparison (2025 Revenue Benchmarks, Investopedia / IMF):</strong>
+            <ul>
+              <li><strong>Amazon (AMZN):</strong> $\$691\text{B}$ revenue—comparable to the entire national GDP of Singapore ($\$660\text{B}$ in 2025), $4.1\times$ General Motors (GM), and $10\times$ IBM.</li>
+              <li><strong>Top 10 Global Internet Firms (2025):</strong> #1 Amazon ($\$691\text{B}$), #2 Alphabet ($\$385\text{B}$), #3 Meta ($\$189\text{B}$), #4 JD.com ($\$181\text{B}$), #5 Alibaba ($\$140\text{B}$), #6 Tencent ($\$90\text{B}$), #7 PDD Holdings ($\$58\text{B}$), #8 Uber ($\$50\text{B}$), #9 Netflix ($\$43\text{B}$), #10 Meituan ($\$39\text{B}$).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section 4: Slides 11-24 -->
+      <div class="summary-section">
+        <span class="slide-pill">Slides 11–24 &bull; Governance, Assessments &amp; 10-Topic Curriculum</span>
+        <h2>4. Course Governance, Academic Integrity &amp; Syllabus Architecture</h2>
+        <ul>
+          <li><strong>Pedagogical Format:</strong> Interactive lectures (with a 15-minute mid-lecture break), Moodle offline discussion forums (moderated with TA Leo Lim), study groups, and attendance tracking via the HKU Attendance App.</li>
+          <li><strong>Strict Generative AI Policy:</strong> GenAI tools are permitted strictly as <em>learning aids</em> (concept exploration), <strong>never</strong> for generating submitted text. All written deliverables (Individual Report on 2 topics = $20\%$; Group Mini-Project of max 4 members = $30\%$) undergo <strong>Turnitin plagiarism and AI-detection screening</strong>. Group projects also include peer evaluation and potential oral defense.</li>
+          <li><strong>Final Examination ($50\%$):</strong> 2-hour written exam in December 2026. Open-book and open-notes (printed/handwritten), with a zero-tolerance ban on phones, tablets, smartwatches, and laptops.</li>
+          <li><strong>End-to-End Curriculum Map (Topics 1–10):</strong> Progresses systematically from E-Commerce foundations (T1) &rarr; Internet/Web protocols (T2) &rarr; Web engineering SDLC (T3) &rarr; Encryption/PKI security (T4) &rarr; Mobile/LBS/SpaceX satellite comms (T5) &rarr; Electronic payments (T6) &rarr; Blockchain/Stablecoins/CBDC (T7) &rarr; NFTs/IoT/Metaverse (T8) &rarr; AI/ML/LLMs/Agentic AI (T9) &rarr; Technology Hype Cycle &amp; Future Trends (T10).</li>
+        </ul>
+      </div>
+
+      <!-- Section 5: Slides 25-32 -->
+      <div class="summary-section">
+        <span class="slide-pill">Slides 25–32 &bull; Conceptual Foundations, China Market Data &amp; 8 Unique Features</span>
+        <h2>5. E-Commerce vs. E-Business, Macro Trends &amp; Unique Technological Features</h2>
+        <h3>A. E-Commerce vs. E-Business Boundary</h3>
+        <p>
+          <strong>E-Commerce</strong> encompasses digitally enabled commercial transactions across organizational boundaries (value exchange between firms and individuals/other firms). <strong>E-Business</strong> refers to the digital enablement of internal processes and information systems under a firm's control (such as internal ERP, HR, or inventory systems) where no external commercial value exchange occurs. E-commerce infrastructure sits at the intersection of <strong>Technology</strong> (computing/communications), <strong>Business</strong> (new value-creation models), and <strong>Society</strong> (IP, privacy, governance).
+        </p>
+
+        <h3>B. Macro Technological &amp; Market Trends (2025–2026)</h3>
+        <ul>
+          <li><strong>Technological Drivers:</strong> Mobile/LEO satellite connectivity, cloud computing, IoT, big data analytics, blockchain, VR/Metaverse, Machine Learning, LLMs, Generative AI, and Agentic AI.</li>
+          <li><strong>China E-Commerce &amp; Livestreaming Scale (2025):</strong> Against a nominal GDP of $\text{RMB } 140\text{T}$, China's broader online shopping GMV reached $\sim\text{RMB } 16\text{T}$, with physical goods online accounting for $\text{RMB } 13.09\text{T}$ ($26.1\%$ of total consumer retail sales). Livestreaming e-commerce alone surpassed $\text{RMB } 5\text{T}$ ($\approx 33\%$ of online retail), propelled by Pinduoduo, Douyin, Alibaba, and JD.com.</li>
+          <li><strong>Alibaba Singles' Day 2025 Case Study (ECDB Data):</strong>
+            <ul>
+              <li><em>GMV Trajectory:</em> Grew from $\text{RMB } 913\text{B}$ (2020, 11 days) to $\text{RMB } 1,565\text{B}$ (2025, 27 days, averaging $\text{RMB } 58\text{B/day}$)—dwarfing the $\sim\text{US\$80B}$ combined US Black Friday and Cyber Monday volume.</li>
+              <li><em>Market Share:</em> Alibaba ($55\%$), JD.com ($29\%$), Pinduoduo ($6\%$), Other ($10\%$).</li>
+              <li><em>Top Categories:</em> Household Appliances ($13.4\%$), Phones ($11.8\%$), and Clothing ($11.5\%$) together account for $\sim 37\%$ of GMV, followed by Personal Care ($6.7\%$) and Shoes/Luggage ($5.3\%$).</li>
+              <li><em>Livestreaming Penetration:</em> Surged from $8\%$ of Singles' Day GMV in 2020 ($\text{RMB } 73\text{B}$) to $\sim 25\%$ in 2025 ($\sim\text{RMB } 391\text{B}$).</li>
+              <li><em>Global Spillover:</em> $61\%$ of surveyed consumers planned to join a major sales event; $33\%$ recognized Singles' Day globally ($21\%$ awareness and $17\%$ shopping intent in Germany).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>C. Eight Unique Features of E-Commerce Technology (Laudon Framework)</h3>
+        <p>
+          Unlike traditional broadcast media or brick-and-mortar commerce, Internet/Web e-commerce technology possesses eight defining structural properties: <strong>(1) Ubiquity</strong> (available everywhere/always, reducing transaction costs and cognitive energy), <strong>(2) Global Reach</strong> (cross-border market access), <strong>(3) Universal Standards</strong> (shared TCP/IP &amp; Web protocols lowering entry and search costs), <strong>(4) Information Richness</strong> (video/audio/text multimedia complexity), <strong>(5) Interactivity</strong> (two-way dynamic engagement), <strong>(6) Information Density</strong> (ubiquitous, low-cost, accurate data creating price and cost transparency), <strong>(7) Personalization/Customization</strong> (tailored marketing and product configuration), and <strong>(8) Social Technology</strong> (user-generated content and peer-to-peer social networks).
+        </p>
+      </div>
+
+      <!-- Section 6: Slides 33-36 -->
+      <div class="summary-section">
+        <span class="slide-pill">Slides 33–36 &bull; Taxonomy of Business Models &amp; Platform Strategy</span>
+        <h2>6. Classification of E-Commerce Models &amp; Platform Ecosystems</h2>
+        <ul>
+          <li><strong>Market-Relationship Matrix:</strong> Categorizes transactions across three actor types—<em>Consumer/Citizen</em>, <em>Business</em>, and <em>Government</em>—yielding 9 cells: B2C (Amazon), B2B (EC21), C2C (eBay), C2B (Priceline), C2G (civic feedback portals), B2G (government procurement/regulatory portals), G2C (tax filing), G2B (corporate tax/licensing), and G2G (inter-agency data exchange).</li>
+          <li><strong>Technology-Enabled Models:</strong> Encompasses Peer-to-Peer (P2P), Mobile Commerce (M-Commerce, exemplified by WeChat's super-app ecosystem), Online-to-Offline (O2O), Direct-to-Consumer (D2C via Shopify), Social/KOL Commerce, and <strong>Online AI Services</strong> (OpenAI, Google, DeepSeek, Kimi, Midjourney).</li>
+          <li><strong>Dropshipping vs. Traditional Inventory Model:</strong> Dropshipping decouples storefront marketing from physical inventory ownership and fulfillment—eliminating upfront inventory capital at the cost of lower unit margins and zero direct control over supplier quality or shipping speed.</li>
+          <li><strong>Jack Ma at WEF (Jan 2017) — Alibaba vs. Amazon:</strong> Highlights the fundamental architectural contrast between Amazon (a vertically integrated, asset-heavy retailer controlling warehouses, logistics, and first-party inventory) and Alibaba (an asset-light ecosystem platform empowering millions of SMEs with marketplace infrastructure, Alipay escrow/payments, and Cainiao logistics coordination).</li>
+        </ul>
+      </div>
+
+      <!-- Section 7: Slides 37-41 -->
+      <div class="summary-section">
+        <span class="slide-pill">Slides 37–41 &bull; Growth Limits, Future Predictions &amp; Societal Risks</span>
+        <h2>7. Growth Ceilings, Future Trajectory &amp; Social Media Perils</h2>
+        <ul>
+          <li><strong>B2B vs. B2C Scale &amp; Headroom:</strong> Global retail e-commerce ($\$5.4\text{T}$) still represents under one-fifth of the $\$28\text{T}$ total global retail market, leaving substantial room for expansion—led overwhelmingly by Asia-Pacific in both B2C e-commerce and M-commerce. In the US (2022), B2B e-commerce ($\$8.5\text{T}$) was more than $6.5\times$ larger than B2C ($\$1.3\text{T}$).</li>
+          <li><strong>Structural Limitations on B2C Growth:</strong>
+            <ul>
+              <li><em>Technical &amp; Skill Barriers:</em> Historically high development costs and specialized engineering skills (now increasingly mitigated by SaaS templates, AI assistants, and "vibe coding").</li>
+              <li><em>Socio-Economic &amp; Physical Friction:</em> Enduring cultural preference for tactile physical shopping experiences and persistent global inequality creating a <strong>digital divide</strong> in device and broadband access.</li>
+              <li><em>Macroeconomic &amp; Geopolitical Headwinds:</em> Market saturation/ceiling effects in mature economies, de-globalization, trade wars, and geopolitical tariffs.</li>
+            </ul>
+          </li>
+          <li><strong>Strategic Predictions for the Next Era:</strong> Ubiquitous propagation of commerce tech; rising retail prices and normalized margins as venture subsidies end; incumbents entering late but leveraging scale; dominance of <strong>integrated offline/online (omnichannel)</strong> stores over pure-play online stores; rising energy costs for AI/cloud infrastructure; stricter global regulation; and the risk of a fragmented <strong>"bipolar Internet"</strong> divided along geopolitical blocs.</li>
+          <li><strong>Interdisciplinary Foundations:</strong> E-commerce draws equally from <em>Technical Disciplines</em> (Computer Science, Management Science, Information Systems, Electrical &amp; Electronic Engineering) and <em>Behavioral Disciplines</em> (IS, Economics, Marketing, Management, Finance/Accounting, Sociology, Psychology).</li>
+          <li><strong>Societal Impact &amp; Algorithmic Disinformation (Slides 41):</strong> Reflecting on Wael Ghonim's Arab Spring lessons, internet platforms act as double-edged swords. While enabling civic mobilization, engagement-maximizing social algorithms amplify falsehoods: an August 2020 Avaaz investigation revealed Facebook's algorithm drove <strong>3.8 billion views</strong> of health misinformation in one year—nearly <strong>$4\times$</strong> the traffic of authoritative bodies like the WHO and CDC.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-qa" class="tab-panel">
+      <h1>Complete Slide Q&amp;A Knowledge Bank</h1>
+      <p class="subtitle">Two-tier exam preparation bank covering all explicit questions posed in Topic 1 slides alongside foundational architectural and strategic questions.</p>
+
+      <!-- TIER 1: EXPLICIT SLIDE QUESTIONS -->
+      <h2>Tier 1: Explicit Questions from Lecture Slides</h2>
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-amber">[Explicit]</span>
+            <span class="badge badge-blue">Slide 3</span>
+          </div>
+        </div>
+        <div class="qa-question">Q1. Why are you here at HKU MSc(ECIC), and what is the philosophical foundation of true knowledge in this program?</div>
+        <div class="qa-answer">
+          The mission of the HKU MSc in Electronic Commerce and Internet Computing (ECIC) is to <strong>"Transform businesses with technology."</strong> Academically, the course anchors learning on Confucius's epistemological principle (<em>"知之為知之，不知為不知，是知也"</em> — knowing what you know and knowing what you don't know is true knowledge) and Prof. Paul Cheung's corollary that <strong>knowing what you don't know is more important than knowing what you know</strong>. Identifying knowledge gaps prevents overconfidence and directs systematic technical investigation.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Graduate-level mastery requires metacognitive awareness of blind spots rather than passive memorization of tools.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-amber">[Explicit]</span>
+            <span class="badge badge-blue">Slide 8</span>
+          </div>
+        </div>
+        <div class="qa-question">Q2. Across Bloom's Taxonomy (Levels 1–6), what cognitive capabilities define genuine learning, and what is the "Operator's Trap"?</div>
+        <div class="qa-answer">
+          Bloom's Taxonomy (1956) structures learning into six progressive tiers:
+          <ul>
+            <li><strong>Level 1 (Remembering):</strong> Can the learner recall or memorize information? (define, list, state)</li>
+            <li><strong>Level 2 (Understanding):</strong> Can the learner explain ideas or concepts? (classify, describe, paraphrase)</li>
+            <li><strong>Level 3 (Applying):</strong> Can the learner use information in a new way? (implement, operate, solve)</li>
+            <li><strong>Level 4 (Analyzing):</strong> Can the learner distinguish between different parts? (compare, contrast, differentiate, test)</li>
+            <li><strong>Level 5 (Evaluating):</strong> Can the learner justify a stand or decision? (appraise, argue, defend, judge)</li>
+            <li><strong>Level 6 (Creating):</strong> Can the learner create a new product or point of view? (design, construct, formulate, develop)</li>
+          </ul>
+          The <strong>"Operator's Trap"</strong> occurs when students treat learning as a static outcome (Erich Fromm's <em>Having Mode</em>) or rely on AI tools to execute routine tasks without mastering underlying first principles—leaving them stuck at surface-level tool operation rather than Levels 4–6 architectural design and critical evaluation.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Learning is an active cognitive process (Levels 4–6: Analyzing, Evaluating, Creating), not a static credential or copy-pasted AI output.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-amber">[Explicit]</span>
+            <span class="badge badge-blue">Slide 12</span>
+          </div>
+        </div>
+        <div class="qa-question">Q3. Are you willing to put in the required effort, and what distinguishes the "Being Mode" from the "Having Mode" in learning?</div>
+        <div class="qa-answer">
+          Drawing on Erich Fromm's <em>To Have or to Be?</em>, the <strong>Having Mode</strong> views knowledge as an external commodity to be possessed (e.g., collecting slide decks, transcripts, or grades without internalizing concepts). The <strong>Being Mode</strong> treats learning as an active, transformative engagement—reading primary texts, participating in study groups, questioning assumptions, and applying concepts to real-world systems so the knowledge becomes part of one's cognitive capability.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Active participation, peer study groups, and critical inquiry ("Being Mode") drive durable technical mastery.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-amber">[Explicit]</span>
+            <span class="badge badge-blue">Slide 25</span>
+          </div>
+        </div>
+        <div class="qa-question">Q4. In E-Commerce and Data Science, what does "exploring scalability" mean when matching clients with technologies and goals?</div>
+        <div class="qa-answer">
+          Exploring scalability evaluates whether a system's technical architecture, infrastructure, and business processes can handle orders-of-magnitude growth in concurrent users, transaction throughput, data volume, and geographic reach without degrading latency, reliability, or unit economics. In e-commerce, this means ensuring backend databases, payment gateways, cloud compute, and supply-chain fulfillment can seamlessly absorb massive traffic spikes (such as Singles' Day flash sales) while maintaining low marginal cost per transaction.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Scalability measures a system's ability to sustain exponential workload and market growth without performance collapse or linear cost blowup.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-amber">[Explicit]</span>
+            <span class="badge badge-blue">Slide 26</span>
+          </div>
+        </div>
+        <div class="qa-question">Q5. What is E-Commerce, and how does it strictly differ from E-Business?</div>
+        <div class="qa-answer">
+          <ul>
+            <li><strong>E-Commerce:</strong> Digitally enabled commercial transactions between and among organizations and individuals (typically via the Internet, Web, or mobile apps). Its defining criterion is an <strong>exchange of value across organizational boundaries</strong>.</li>
+            <li><strong>E-Business:</strong> The digital enablement of internal transactions and business processes within a single firm, relying on information systems under the firm's direct control. It does <strong>not</strong> involve commercial value exchange across firm boundaries (e.g., an internal Enterprise Resource Planning [ERP] system is E-Business, not E-Commerce).</li>
+          </ul>
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> The boundary line is commercial value exchange across organizational borders: external transaction = E-Commerce; internal process automation (ERP) = E-Business.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-amber">[Explicit]</span>
+            <span class="badge badge-blue">Slide 35</span>
+          </div>
+        </div>
+        <div class="qa-question">Q6. What are the core differences, pros, and cons between Traditional E-Commerce (Inventory Model) and Dropshipping?</div>
+        <div class="qa-answer">
+          <ul>
+            <li><strong>Inventory &amp; Fulfillment:</strong> Traditional e-commerce requires purchasing, warehousing, packing, and shipping stock in-house. Dropshipping holds zero inventory; third-party suppliers store, pick, pack, and ship orders directly to end customers.</li>
+            <li><strong>Pros &amp; Cons of Traditional E-Commerce:</strong> <em>Pros:</em> Higher profit margins per unit (via wholesale volume pricing) and full control over product quality, branding/packaging, and delivery speed. <em>Cons:</em> High upfront capital expenditure, warehousing overhead, and unsold inventory risk.</li>
+            <li><strong>Pros &amp; Cons of Dropshipping:</strong> <em>Pros:</em> Ultra-low startup capital (merchant pays supplier only after receiving customer payment) and zero warehouse management. <em>Cons:</em> Thin unit margins, stockout vulnerability, and complete dependence on supplier reliability for quality and shipping SLAs.</li>
+          </ul>
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Traditional e-commerce trades high upfront capital for higher margins and quality control; dropshipping trades margin and fulfillment control for near-zero inventory risk.
+        </div>
+      </div>
+
+      <!-- TIER 2: FOUNDATIONAL INFERRED QUESTIONS -->
+      <h2>Tier 2: Foundational Architectural &amp; Strategic Questions</h2>
+
+      <!-- Q7 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-indigo">[Inferred Core]</span>
+            <span class="badge badge-blue">Slide 6</span>
+          </div>
+        </div>
+        <div class="qa-question">Q7. How does an Artificial Perceptron mathematically abstract a biological neuron to enable modern AI applications in e-commerce?</div>
+        <div class="qa-answer">
+          A biological neuron receives electrochemical signals through dendrites, integrates them in the cell body (soma/nucleus), and fires an output pulse down the axon if a threshold is exceeded. An artificial <strong>Perceptron</strong> models this via two stages:
+          <ol>
+            <li><strong>Linear Weighted Sum:</strong> Each input feature $x_i$ is multiplied by a learnable weight $w_i$ and summed with a bias term $b$ ($x_0 = 1$): $z = \sum_{i=1}^n w_i x_i + b$.</li>
+            <li><strong>Non-Linear Activation:</strong> The weighted sum passes through an activation function $y = f(z)$ (e.g., ReLU, sigmoid) to produce the output signal.</li>
+          </ol>
+          Connecting thousands or billions of perceptrons across input, hidden, and output layers forms Deep Neural Networks and LLMs that power recommendation engines, fraud detection, and conversational shopping agents.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> A Perceptron computes $y = f(\sum w_i x_i + b)$, mapping dendritic inputs to weighted features and axonal firing to activation functions.
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-indigo">[Inferred Core]</span>
+            <span class="badge badge-blue">Slide 32</span>
+          </div>
+        </div>
+        <div class="qa-question">Q8. Why does "Universal Standards" in e-commerce technology simultaneously reduce costs for both merchants and consumers?</div>
+        <div class="qa-answer">
+          Universal technical standards (such as TCP/IP, HTTP/HTTPS, HTML, and standardized payment protocols) ensure that any compliant client device can communicate seamlessly with any merchant server worldwide. For <strong>merchants</strong>, universal standards eliminate the need to build proprietary network stacks, drastically lowering market entry and software integration costs. For <strong>consumers</strong>, consistent browser interfaces and standardized search/comparison protocols drastically lower <em>search costs</em>—the effort required to discover products, compare prices, and verify sellers.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Universal technical standards lower market entry costs for sellers and search/switching costs for buyers, increasing market efficiency.
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-indigo">[Inferred Core]</span>
+            <span class="badge badge-blue">Slides 30–31</span>
+          </div>
+        </div>
+        <div class="qa-question">Q9. What structural shifts in Chinese e-commerce are demonstrated by the 2025 Singles' Day and national GMV statistics?</div>
+        <div class="qa-answer">
+          The 2025 empirical metrics highlight three major structural shifts:
+          <ul>
+            <li><strong>Extended Campaign Windows:</strong> Singles' Day expanded from an 11-day event in 2020 ($\text{RMB } 913\text{B}$) to a 27-day shopping season in 2025 ($\text{RMB } 1,565\text{B}$) to sustain volume amid maturing domestic retail demand.</li>
+            <li><strong>Dominance of Livestreaming Commerce:</strong> Livestreaming grew from $8\%$ of Singles' Day GMV in 2020 to $\sim 25\%$ ($\sim\text{RMB } 391\text{B}$) in 2025, and surpassed $\text{RMB } 5\text{T}$ nationally (nearly one-third of China's $\text{RMB } 16\text{T}$ online shopping GMV), merging entertainment, social trust, and instant checkout.</li>
+            <li><strong>Platform Fragmentation:</strong> While Alibaba ($55\%$) and JD.com ($29\%$) lead Singles' Day share, social and mobile-first challengers like Pinduoduo ($6\%$ Singles' Day share) and Douyin have captured substantial everyday market share.</li>
+          </ul>
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Modern Chinese e-commerce is defined by multi-week promotional cycles, deep livestreaming integration ($\sim 25\%\text{–}33\%$ of GMV), and mobile-social platform competition.
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-indigo">[Inferred Core]</span>
+            <span class="badge badge-blue">Slides 38–39</span>
+          </div>
+        </div>
+        <div class="qa-question">Q10. Why will the number of successful pure-play online stores remain smaller than integrated offline/online (omnichannel) stores in the future?</div>
+        <div class="qa-answer">
+          Pure-play online retailers face rising customer acquisition costs, high return-logistics expenses, and an inability to satisfy consumers' persistent cultural and sensory preference for physical inspection and immediate gratification. Conversely, <strong>integrated omnichannel retailers</strong> combine digital discovery, data-driven personalization, and online ordering with physical store footprints that serve simultaneously as showrooms, instant pickup points (BOPIS), local micro-fulfillment centers, and low-friction return hubs.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Omnichannel integration captures synergies across digital convenience and physical fulfillment, outperforming pure-play online models at scale.
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="qa-card">
+        <div class="qa-header">
+          <div class="qa-meta">
+            <span class="badge badge-indigo">[Inferred Core]</span>
+            <span class="badge badge-blue">Slide 41</span>
+          </div>
+        </div>
+        <div class="qa-question">Q11. How do engagement-driven social media algorithms create negative societal externalities in an e-commerce and information ecosystem?</div>
+        <div class="qa-answer">
+          Social platforms monetize user attention via targeted advertising, optimizing recommendation algorithms for high-arousal engagement (clicks, shares, outrage, and watch time) rather than epistemic truth. As documented in the August 2020 Avaaz report, Facebook's algorithm amplified health misinformation to <strong>3.8 billion views</strong> in a single year—nearly four times the reach of certified health authorities (WHO and CDC). Similarly, Wael Ghonim's reflections on the Arab Spring illustrate how social networks designed for viral sharing can polarize public discourse and undermine informed civic decision-making.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Exam Takeaway:</strong> Optimizing platform algorithms purely for engagement rewards sensationalism and misinformation over verified institutional authority, necessitating regulatory and ethical governance.
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    function switchTab(tabId, btnElement) {
+      // Hide all panels
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      // Deactivate all buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Activate selected panel and button
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btnElement.classList.add('active');
+
+      // Smooth scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
