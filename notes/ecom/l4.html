@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 4: Internet & E-Commerce Security — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 4: Internet and E-Commerce Security</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 4: Internet and E-Commerce Security</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • Reference: Laudon &amp; Traver Ch. 5</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. The 6 Dimensions of E-Commerce Security &amp; Concentric Defense</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Customer Perspective</th>
+                  <th>Merchant Perspective</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Integrity</strong></td>
+                  <td>Has transmitted/received data been altered?</td>
+                  <td>Has data been altered without authorization? Is input valid?</td>
+                </tr>
+                <tr>
+                  <td><strong>Nonrepudiation</strong></td>
+                  <td>Can a counterparty later deny taking an action?</td>
+                  <td>Can a customer deny placing an order?</td>
+                </tr>
+                <tr>
+                  <td><strong>Authenticity</strong></td>
+                  <td>Is the counterparty who they claim to be?</td>
+                  <td>What is the real identity of the customer?</td>
+                </tr>
+                <tr>
+                  <td><strong>Confidentiality</strong></td>
+                  <td>Can unauthorized parties read my messages?</td>
+                  <td>Is confidential data restricted to authorized viewers?</td>
+                </tr>
+                <tr>
+                  <td><strong>Privacy</strong></td>
+                  <td>Can I control how my personal info is used?</td>
+                  <td>Is collected personal data used within authorized bounds?</td>
+                </tr>
+                <tr>
+                  <td><strong>Availability</strong></td>
+                  <td>Can I access the site or app reliably?</td>
+                  <td>Is the site or app operational 24/7?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Concentric Defense Model (Fig. 5.1):</strong> Core <strong>DATA</strong> $\subset$ <em>Technology Solutions</em> $\subset$ <em>Organizational Policies &amp; Procedures</em> $\subset$ <em>Laws &amp; Industry Standards</em>.</li>
+            <li><strong>Core Trade-Offs:</strong> Security vs. Ease of Use (excessive friction hurts conversion/profitability; weak security risks collapse) &amp; Privacy vs. Law Enforcement / Criminal Misuse.</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. Cryptographic Primitives: Symmetric, Asymmetric, Hash &amp; Envelopes</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mechanism</th>
+                  <th>Keys Used &amp; Algorithms</th>
+                  <th>Security Properties &amp; Trade-Offs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Symmetric Key Encryption</strong></td>
+                  <td>Single shared secret key for encrypt &amp; decrypt. <code>DES</code> (56-bit, 64-bit block), <code>3DES</code>, <code>AES</code> (128/192/256-bit keys, 128-bit block).</td>
+                  <td>Computationally fast for bulk data, but requires a secure channel to exchange the secret key per session.</td>
+                </tr>
+                <tr>
+                  <td><strong>Public Key (Asymmetric)</strong></td>
+                  <td>Mathematically linked pair: <em>Public Key</em> ($K_{\text{pub}}$) + <em>Private Key</em> ($K_{\text{priv}}$). <code>RSA</code>, <code>ECC</code>.</td>
+                  <td>Eliminates key-distribution problem ($K_{\text{pub}}$ encrypts, $K_{\text{priv}}$ decrypts), but computationally slow for large files.</td>
+                </tr>
+                <tr>
+                  <td><strong>One-Way Hash Function</strong></td>
+                  <td>Keyless mathematical digest: <code>MD5</code>, <code>SHA-1</code> (and SHA-2/3). Produces fixed-length hash digest.</td>
+                  <td>Avalanche effect (tiny input change alters digest completely); computationally infeasible to invert. Ensures <strong>Integrity</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Digital Signature</strong></td>
+                  <td>Hash(Msg) + Message signed with <strong>Sender's Private Key</strong> ($K_{\text{priv, S}}$), encrypted with Recipient's Public Key ($K_{\text{pub, R}}$).</td>
+                  <td>Guarantees <strong>Authenticity</strong>, <strong>Message Integrity</strong>, and <strong>Nonrepudiation</strong> (in addition to Confidentiality).</td>
+                </tr>
+                <tr>
+                  <td><strong>Digital Envelope</strong></td>
+                  <td>Document encrypted with fast <strong>Symmetric Session Key</strong> ($K_{\text{sess}}$); $K_{\text{sess}}$ encrypted with <strong>Recipient's Public Key</strong> ($K_{\text{pub, R}}$).</td>
+                  <td>Combines high throughput of symmetric AES with secure key exchange of asymmetric RSA/ECC (foundation of SSL/TLS).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Quantitative Benchmarks, Crypto Math &amp; 2FA Factors</div>
+          <div class="formula-box">
+            <strong>Digital Envelope Cryptographic Flow:</strong>
+            $$C_{\text{doc}} = E_{K_{\text{sess}}}(M), \qquad C_{\text{key}} = E_{K_{\text{pub, R}}}(K_{\text{sess}})$$
+            $$\text{Receiver recovers: } K_{\text{sess}} = D_{K_{\text{priv, R}}}(C_{\text{key}}) \implies M = D_{K_{\text{sess}}}(C_{\text{doc}})$$
+          </div>
+          <div class="formula-box">
+            <strong>Jevons Number (1874 RSA Prime Factorization Intuition):</strong>
+            $$N = 8,616,460,799 = 89,681 \times 96,079$$
+            <em>Cryptographic Principle:</em> Multiplying two large primes is trivial ($O(n^2)$), whereas factoring their semiprime product is computationally hard.
+          </div>
+          <ul>
+            <li><strong>Global Cybercrime &amp; Spending Scale:</strong> Cybercrime losses grew from $\$455\text{B}\text{–}\$600\text{B}$ (2018) to $&gt;\$1\text{T}$ (2020) and $\sim\text{US}\$10\text{T}\text{–}\$10.5\text{T}$ in 2025 ($\approx 1/3$ of US $\$30\text{T}$ GDP); global cybersecurity spending exceeded $\$1.75\text{T}$ (2021–2025).</li>
+            <li><strong>3 Factors of User Authentication (2FA/MFA):</strong>
+              <ol>
+                <li><em>Something you know:</em> Password, PIN, OTP, security question.</li>
+                <li><em>Something you have:</em> Physical key, hardware token, magnetic/smartcard.</li>
+                <li><em>Something you are:</em> Biometrics (face, fingerprint, voice, retina, iris).</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. Threat Landscape: 3 Vulnerable Points &amp; Attack Taxonomy</div>
+          <ul>
+            <li><strong>3 Vulnerable Points in E-Commerce (Fig. 5.2):</strong> (1) <strong>Client</strong> (web beacons, spyware, malware), (2) <strong>Communications Pipeline</strong> (Wi-Fi sniffing, wiretaps, MitM), (3) <strong>Server</strong> (SQL injection, customer list hacks, DoS/DDoS).</li>
+            <li><strong>Malicious Code &amp; Unwanted Programs:</strong>
+              <ul>
+                <li><em>Virus vs. Worm:</em> A <strong>virus</strong> requires a host file/program and user interaction to spread; a <strong>worm</strong> is self-contained and self-replicates across networks automatically.</li>
+                <li><em>Other Malware:</em> Ransomware, Trojan horses, backdoors, bots/botnets; <em>Unwanted programs:</em> browser parasites, adware, spyware (keyloggers).</li>
+              </ul>
+            </li>
+            <li><strong>Deception, Network &amp; Insider Attacks:</strong>
+              <ul>
+                <li><em>Phishing &amp; Spear-Phishing:</em> Social engineering via spoofed emails/sites (e.g., fake Amazon alerts, fake IEEE/HKU Dean emails).</li>
+                <li><em>Spoofing &amp; Pharming:</em> Forging email/IP identity (spoofing) or hijacking DNS/URL resolution to redirect users to fake sites (pharming, typosquatting like <code>hbsc.com</code>).</li>
+                <li><em>DoS / DDoS &amp; Sniffing:</em> Flooding servers with botnet/IoT traffic; passive network eavesdropping / Man-in-the-Middle (MitM).</li>
+                <li><em>Insider Jobs:</em> Single largest financial threat—privileged employees exploiting weak internal access controls.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+          <div class="card-title">5. PKI, Channel Security (TLS/VPN/Wi-Fi) &amp; Network Perimeters</div>
+          <ul>
+            <li><strong>PKI &amp; Digital Certificates (Fig. 5.6):</strong> Trusted third-party <strong>Certification Authorities (CAs)</strong> issue signed X.509 certificates binding a subject's name, serial number, validity dates, and public key. <em>Limits:</em> Does not protect private key storage on endpoints, ineffective against insiders, and CAs are self-selecting/unregulated.</li>
+            <li><strong>SSL / TLS Handshake Sequence (Slide 47):</strong>
+              <ol>
+                <li>Browser requests secure session; server grants and negotiates Session ID &amp; cipher suite.</li>
+                <li>Server (and optionally client) exchanges Digital Certificates to verify identity.</li>
+                <li>Client generates a symmetric <strong>Session Key</strong>, encrypts it with the server's public key (Digital Envelope), and sends it to the server.</li>
+                <li>Server decrypts the session key with its private key; symmetric encrypted transmission begins.</li>
+              </ol>
+            </li>
+            <li><strong>Channel &amp; Perimeter Controls:</strong> <strong>VPN</strong> (encrypted remote tunnel, e.g., PPTP/IPsec), <strong>Wi-Fi Security</strong> (<code>WPA2</code>, <code>WPA3</code>), <strong>Firewalls</strong> (Packet Filters vs. Application Gateways), <strong>Proxy Servers</strong> (intermediary gateway hiding internal IPs), <strong>IDS / IPS</strong> (Intrusion Detection &amp; Prevention), OS patching, and daily-updated anti-virus.</li>
+          </ul>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card full-width">
+          <div class="card-title">6. IoT Security Challenges (Table 5.4) &amp; 5-Step E-Commerce Security Plan (Fig. 5.9)</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Core Components &amp; Strategic Implications</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>IoT Security Challenges (Table 5.4)</strong></td>
+                  <td>1. <strong>Massive Scale:</strong> Vast attack surface of interconnected sensors.<br>2. <strong>Homogeneity:</strong> Millions of identical devices amplify single-flaw impact.<br>3. <strong>Long Service Lives:</strong> Devices outlive vendor support, creating persistent vulnerabilities.<br>4. <strong>Non-Upgradeable Firmware:</strong> Devices lack OTA patching mechanisms.<br>5. <strong>Lack of Visibility:</strong> No UI/alerts when compromised.<br>6. <strong>Unobtrusive Embedding:</strong> Hidden sensors breach data silently without user awareness.</td>
+                </tr>
+                <tr>
+                  <td><strong>5-Step Security Plan (Fig. 5.9)</strong></td>
+                  <td><strong>Step 1:</strong> Perform a <em>Risk Assessment</em> (value of assets vs. probability/cost of loss) $\to$ <strong>Step 2:</strong> Develop a written <em>Security Policy</em> $\to$ <strong>Step 3:</strong> Develop an <em>Implementation Plan</em> (access controls, biometrics/2FA, authorization systems) $\to$ <strong>Step 4:</strong> Create a dedicated <em>Security Organization</em> $\to$ <strong>Step 5:</strong> Perform ongoing <em>Security Audits</em>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. The E-Commerce Security Environment, Breaches &amp; Six Core Dimensions</h2>
+          <span class="slide-pill">Slides 1–14</span>
+        </div>
+        <p>Cybercrime has scaled into a systemic macroeconomic threat: global losses estimated at $\$455\text{B}\text{–}\$600\text{B}$ in 2018 surpassed $\$1\text{T}$ by 2020 and reached approximately <strong>US$\$10\text{T}\text{–}\$10.5\text{T}$ in 2025</strong> (roughly one-third of US $\$30\text{T}$ GDP), fueled by underground dark-web marketplaces trading stolen credentials, credit cards, and zero-day exploits.</p>
+        <div class="sub-heading">Landmark Data Breaches &amp; Operational Root Causes</div>
+        <ul>
+          <li><strong>Yahoo (2013 &amp; 2014):</strong> Exposed all <strong>3 billion</strong> accounts in 2013 and 500 million in 2014—the largest breach by record count in history.</li>
+          <li><strong>Shanghai Police Database Leak (July 2022):</strong> Claimed theft of <strong>1 billion</strong> Chinese residents' records (23 TB of names, national IDs, addresses, and case files offered for 10 BTC / $\sim\$200,000$), traced to an ElasticSearch deployment whose access credentials were accidentally published by a developer on a public CSDN tech blog.</li>
+          <li><strong>Other Major Breaches:</strong> First American Corp (885M, 2019), Facebook (540M &amp; 267M, 2019), Marriott International (500M, 2018), and Apple iOS zero-click <strong>Pegasus spyware</strong> exploits (2021).</li>
+        </ul>
+        <div class="sub-heading">Six Dimensions of E-Commerce Security &amp; Architectural Tensions</div>
+        <p>Every e-commerce transaction must satisfy six core properties from both customer and merchant viewpoints: <strong>Integrity</strong> (unaltered data), <strong>Nonrepudiation</strong> (inability to deny a transaction), <strong>Authenticity</strong> (verified party identity), <strong>Confidentiality</strong> (encrypted secrecy), <strong>Privacy</strong> (user control over personal data usage), and <strong>Availability</strong> (continuous site uptime). Achieving holistic security requires aligning three concentric layers (Figure 5.1): <em>Technology Solutions</em>, <em>Organizational Policies &amp; Procedures</em>, and <em>Laws &amp; Industry Standards</em>—while balancing the classic trade-off between <strong>security friction and ease of use</strong> (since security always breaks at its weakest link).</p>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Security Threats Across Client, Pipeline &amp; Server Infrastructures</h2>
+          <span class="slide-pill">Slides 15–30</span>
+        </div>
+        <p>E-commerce vulnerabilities cluster around three critical points in a transaction lifecycle (Figure 5.2): the <strong>Client</strong>, the <strong>Communications Pipeline</strong>, and the <strong>Server</strong>.</p>
+        <ul>
+          <li><strong>Malicious Code &amp; Unwanted Programs:</strong> Includes <em>viruses</em> (require a host file and user activation), <em>worms</em> (self-contained programs that self-replicate across networks without user intervention), <em>ransomware</em>, <em>Trojan horses</em>, <em>backdoors</em>, and <em>botnets</em>, alongside unwanted <em>browser parasites</em>, <em>adware</em>, and keystroke-logging <em>spyware</em>.</li>
+          <li><strong>Phishing, Social Engineering &amp; Cybervandalism:</strong> Phishing uses deceptive emails and spoofed login pages (such as fake Amazon account verification warnings, romance scams costing HK victims HK$\$75.9\text{M}$ in Q1 2018, or targeted spear-phishing impersonating IEEE President Prof. Jose Moura and HKU Dean Prof. David Srolovitz) to harvest credentials or wire transfers. Attackers span ethical <em>white-hat / bug bounty hackers</em>, malicious <em>black-hat crackers</em>, <em>cybervandals</em>, and ideological <em>hacktivists</em> (e.g., WikiLeaks).</li>
+          <li><strong>Data Breaches, Credit Card Fraud, Spoofing &amp; Pharming:</strong> Stolen payment cards fuel identity theft; <em>spoofing</em> falsifies email/IP headers; <em>pharming</em> redirects legitimate URLs to malicious servers (including typosquatting domains like <code>hbsc.com</code>).</li>
+          <li><strong>DoS/DDoS, Sniffing &amp; Insider Threats:</strong> <em>DoS/DDoS attacks</em> overwhelm target servers using distributed botnets; <em>sniffing</em> intercepts unencrypted network packets or email traffic (Man-in-the-Middle); and <em>insider jobs</em> represent the single largest financial loss vector due to privileged employee access.</li>
+          <li><strong>Social Network, Mobile, Cloud &amp; IoT Vulnerabilities:</strong> Social networks propagate click-jacking and fake apps; mobile ecosystems blocked $24,000+$ malicious apps daily in 2024 and face zero-click OS flaws; cloud environments suffer from misconfigured storage and infrastructure scanning; and <strong>IoT devices (Table 5.4)</strong> introduce massive scale, device homogeneity, unpatchable firmware, long service lifespans, and zero user visibility.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. Cryptography, Digital Signatures, Digital Envelopes &amp; PKI</h2>
+          <span class="slide-pill">Slides 31–45</span>
+        </div>
+        <p>Cryptography transforms plaintext into unreadable ciphertext, directly solving four of the six security dimensions: <strong>Confidentiality, Integrity, Authenticity, and Nonrepudiation</strong>.</p>
+        <ul>
+          <li><strong>Symmetric Key Cryptography:</strong> Sender and receiver share one secret key. Evolved from legacy <code>DES</code> (56-bit key, 64-bit block) and <code>Triple DES</code> to <strong>AES (Advanced Encryption Standard, 2000)</strong> using 128-, 192-, or 256-bit keys on 128-bit blocks. Fast, but vulnerable during key distribution.</li>
+          <li><strong>Public Key (Asymmetric) Cryptography:</strong> Uses a mathematically linked key pair—a widely distributed <em>Public Key</em> and a secret <em>Private Key</em> (<code>RSA</code>, <code>ECC</code>)—relying on one-way trapdoor problems such as factoring large semiprimes (illustrated by William Jevons' 1874 number $8,616,460,799 = 89,681 \times 96,079$). Encrypting with the recipient's public key guarantees confidentiality, but alone does not prove sender authenticity or integrity.</li>
+          <li><strong>Hash Functions &amp; Digital Signatures:</strong> A one-way hash algorithm (<code>MD5</code>, <code>SHA-1</code>) compresses a message into a fixed-length <em>hash digest</em>. To create a <strong>Digital Signature</strong>, the sender hashes the message, encrypts the message and digest with the recipient's public key, and signs the bundle with the <em>sender's own private key</em>—proving sender identity (authenticity), nonrepudiation, and tamper-evidence (integrity).</li>
+          <li><strong>Digital Envelopes:</strong> Overcomes asymmetric slowness and symmetric key-exchange risk by encrypting the bulk document with a fast random <em>symmetric session key</em>, and encrypting only that short session key with the <em>recipient's public key</em>.</li>
+          <li><strong>Digital Certificates &amp; PKI:</strong> Trusted <strong>Certification Authorities (CAs)</strong> issue signed X.509 certificates binding an entity's identity to its public key. However, PKI cannot protect poorly stored private keys, stop malicious insiders, or compensate for the fact that CAs are self-selecting, unregulated organizations.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 4 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>4. Securing Communication Channels, Networks &amp; Endpoints</h2>
+          <span class="slide-pill">Slides 46–52</span>
+        </div>
+        <p>Cryptographic primitives are operationalized across network channels, perimeters, and host endpoints:</p>
+        <ul>
+          <li><strong>SSL / TLS Protocol Handshake:</strong> Establishes an encrypted client-server session (protecting both URLs and payloads) by negotiating cipher suites, exchanging CA-signed Digital Certificates, transmitting a client-generated symmetric session key inside a Digital Envelope, and switching to fast symmetric session encryption.</li>
+          <li><strong>VPNs &amp; Wireless Security:</strong> <strong>Virtual Private Networks (VPNs)</strong> create encrypted tunnels over the public Internet (e.g., PPTP/IPsec) for remote corporate access; Wi-Fi networks rely on <code>WPA2</code> and <code>WPA3</code> encryption.</li>
+          <li><strong>Firewalls, Proxy Servers &amp; IDS/IPS:</strong> <em>Firewalls</em> filter inbound/outbound traffic via <strong>Packet Filters</strong> (inspecting IP/TCP headers) or <strong>Application Gateways</strong> (inspecting application-layer payloads). <em>Proxy Servers</em> act as intermediaries handling all external Internet requests on behalf of internal clients, masking internal topology. <em>Intrusion Detection/Prevention Systems (IDS/IPS)</em> monitor traffic anomalies to alert or block active attacks.</li>
+          <li><strong>Server &amp; Client Hardening:</strong> Regular OS security patches and daily-updated <strong>anti-virus software</strong> provide essential endpoint defense against malware.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 5 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>5. Management Policies, Business Procedures &amp; E-Commerce Security Plan</h2>
+          <span class="slide-pill">Slides 53–57</span>
+        </div>
+        <p>Technology alone fails without organizational governance and legal enforcement (global cybersecurity spending surpassed $\$1.75\text{T}$ across 2021–2025). Every e-commerce enterprise must execute the <strong>Five-Step Security Plan (Figure 5.9)</strong>:</p>
+        <ol>
+          <li><strong>Step 1 — Perform a Risk Assessment:</strong> Inventory information assets, assign monetary values, and estimate breach probability and expected loss.</li>
+          <li><strong>Step 2 — Develop a Security Policy:</strong> Establish formal rules governing acceptable use, data classification, password hygiene, and incident response.</li>
+          <li><strong>Step 3 — Develop an Implementation Plan:</strong> Deploy technical and procedural controls including <em>access controls</em>, multi-factor <em>authentication procedures</em> (knowledge, possession, biometrics), and <em>authorization management systems</em>.</li>
+          <li><strong>Step 4 — Create a Security Organization:</strong> Train staff, enforce separation of duties, and educate users against social engineering (such as high-profile account takeovers like the 2020 Twitter Bitcoin scam).</li>
+          <li><strong>Step 5 — Perform a Security Audit:</strong> Conduct routine internal and external penetration tests, log reviews, and compliance audits.</li>
+        </ol>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 9</span>
+        </div>
+        <div class="qa-question">Q1. How can an organization achieve the highest degree of cybersecurity?</div>
+        <div class="qa-answer">
+          Achieving strong cybersecurity requires integrating three reinforcing layers (Figure 5.1): (1) <strong>New Technologies</strong> (encryption, TLS, firewalls, IDS/IPS, MFA), (2) <strong>Organizational Policies and Procedures</strong> (risk assessments, access controls, employee training, audits), and (3) <strong>Industry Standards and Government Laws</strong> (PCI-DSS, GDPR, PDPO, and active law enforcement)—while weighing security expenditure against potential financial loss and reinforcing the weakest link.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Cybersecurity is a socio-technical system—technology fails if organizational policies or human practices leave a weak link.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 17</span>
+        </div>
+        <div class="qa-question">Q2. What is the technical difference between a computer virus and a computer worm?</div>
+        <div class="qa-answer">
+          A <strong>computer virus</strong> attaches itself to a legitimate host program or file and requires human/user interaction (such as opening an infected attachment or running an executable) to activate and spread. By contrast, a <strong>computer worm</strong> is a standalone, self-contained program capable of scanning networks, exploiting vulnerabilities, and self-replicating across systems automatically without any user intervention.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Viruses need a host file and user action to spread; worms self-replicate autonomously over networks.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 38</span>
+        </div>
+        <div class="qa-question">Q3. Basic public-key encryption solves confidentiality—how are message integrity and nonrepudiation achieved?</div>
+        <div class="qa-answer">
+          Encrypting a message solely with the recipient's public key ensures only the recipient can read it (confidentiality), but anyone with that public key could have sent or altered it. To achieve <strong>integrity</strong> and <strong>nonrepudiation</strong>, the sender computes a one-way cryptographic <strong>hash digest</strong> of the message and encrypts the message + digest using the <strong>sender's own private key</strong> (creating a <em>Digital Signature</em>). Only the sender's public key can verify that signature, proving the sender authored it and that the message was not altered in transit.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Confidentiality encrypts with the <em>recipient's public key</em>; Digital Signatures sign with the <em>sender's private key</em>.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 41</span>
+        </div>
+        <div class="qa-question">Q4. Can we do better than pure symmetric or pure public-key encryption? How does a Digital Envelope work?</div>
+        <div class="qa-answer">
+          Yes—a <strong>Digital Envelope</strong> combines the strengths of both cryptosystems while eliminating their weaknesses. Symmetric encryption (AES) is fast but struggles with secure key exchange; asymmetric encryption (RSA/ECC) solves key exchange but is computationally slow for large documents. In a Digital Envelope, the sender encrypts the large message using a randomly generated <strong>symmetric session key</strong>, and then encrypts only that tiny symmetric session key using the <strong>recipient's public key</strong>.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Digital Envelopes use symmetric AES for bulk speed and asymmetric RSA/ECC for secure session-key delivery.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 37 &amp; 57</span>
+        </div>
+        <div class="qa-question">Q5. What is the William Jevons number (8,616,460,799), and how does it illustrate public-key cryptography?</div>
+        <div class="qa-answer">
+          In his 1874 book <em>The Principles of Science</em>, William Stanley Jevons challenged readers to find the two prime factors whose product equals $8,616,460,799$ (the answer is $89,681 \times 96,079$). This illustrates the mathematical trapdoor underlying <strong>RSA public-key cryptography</strong>: multiplying two large prime numbers together is computationally effortless, whereas factoring their product back into primes without the secret key is computationally intractable at modern 2048-bit key lengths.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> RSA security relies on the computational asymmetry between easy prime multiplication and hard semiprime factorization.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 13</span>
+        </div>
+        <div class="qa-question">Q6. How should an e-commerce merchant manage the tension between security and ease of use?</div>
+        <div class="qa-answer">
+          Every additional security check (complex passwords, CAPTCHAs, repeated 2FA prompts) increases checkout friction, page latency, and cart abandonment—directly reducing revenue. Conversely, inadequate security invites breaches, chargebacks, and catastrophic brand collapse. Merchants resolve this tension by calibrating controls via risk-based authentication (e.g., frictionless browsing with background TLS/WAF protection, escalating to 2FA/biometrics only at login, payment, or anomalous high-risk transactions).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Apply proportionate, risk-based security—keep browsing frictionless while hardening checkout and credential changes.
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 45</span>
+        </div>
+        <div class="qa-question">Q7. What are the structural limitations of encryption and Public Key Infrastructure (PKI)?</div>
+        <div class="qa-answer">
+          Encryption protects data in transit and at rest only if cryptographic keys remain uncompromised. PKI cannot protect private keys stored insecurely on user endpoints, cannot prevent authorized <strong>insiders</strong> from abusing legitimate database privileges, cannot guarantee that the merchant's own server has not been breached, and depends on <strong>Certification Authorities (CAs)</strong> that are unregulated, self-selecting organizations (if a CA is compromised, fraudulent certificates can enable Man-in-the-Middle attacks).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Cryptography cannot stop insider threats or endpoint key theft—perimeter, access-control, and audit layers remain mandatory.
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 47</span>
+        </div>
+        <div class="qa-question">Q8. Walk through the four phases of an SSL/TLS secure session establishment between a browser and merchant server.</div>
+        <div class="qa-answer">
+          <strong>Phase 1 (Negotiation):</strong> The client browser requests a secure session; the merchant server responds with a Session ID and mutually supported cipher algorithms. <strong>Phase 2 (Authentication):</strong> The server (and optionally client) transmits its CA-signed Digital Certificate to prove its identity and share its public key. <strong>Phase 3 (Key Exchange):</strong> The client generates a random symmetric session key, encrypts it with the server's public key (forming a Digital Envelope), and sends it to the server. <strong>Phase 4 (Encrypted Session):</strong> The server decrypts the session key using its private key, and both sides communicate using fast symmetric encryption.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> TLS uses certificates + asymmetric encryption for authentication/key exchange, then switches to symmetric encryption for speed.
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 49–50</span>
+        </div>
+        <div class="qa-question">Q9. How do Packet-Filtering Firewalls, Application Gateways, Proxy Servers, and IDS/IPS differ in protecting networks?</div>
+        <div class="qa-answer">
+          <strong>Packet-Filtering Firewalls</strong> inspect low-level IP addresses, ports, and protocol headers to allow or block packets rapidly. <strong>Application Gateways</strong> inspect deep application-layer message contents (e.g., HTTP/SQL payloads) for finer-grained policy enforcement. <strong>Proxy Servers</strong> act as full intermediaries between internal clients and the external Internet—terminating connections and hiding internal network IP addresses. Finally, <strong>IDS/IPS</strong> continuously monitor network traffic for attack signatures or behavioral anomalies, either alerting administrators (IDS) or actively blocking malicious flows (IPS).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Firewalls enforce access rules; Proxies mask internal hosts; IDS/IPS detect and block active intrusion patterns.
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 25, 29–30</span>
+        </div>
+        <div class="qa-question">Q10. Why do IoT devices and insider threats pose uniquely difficult security challenges compared to external hackers?</div>
+        <div class="qa-answer">
+          <strong>Insider threats</strong> bypass external perimeter defenses (firewalls, VPNs, external TLS) because employees already possess legitimate credentials and internal network privileges. <strong>IoT devices</strong> invert traditional IT security assumptions: billions of identical, low-cost sensors operate for years without firmware upgrade paths, lack user interfaces to display breach alerts, and sit unobtrusively in physical spaces—making them prime targets for persistent compromise and massive DDoS botnets.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Insiders already hold valid keys inside the perimeter, while IoT devices scale billions of unpatchable endpoints outside it.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
