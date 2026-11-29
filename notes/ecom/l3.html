@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 3: E-Commerce Presence, Website Design, Testing & Maintenance — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 3: E-Commerce Presence, Design, Testing &amp; Maintenance</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 3: E-Commerce Presence, Website Design, Testing &amp; Maintenance</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • Reference: Laudon &amp; Traver Ch. 4</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. Strategic Planning, SWOT/PESTLE &amp; Presence Map</div>
+          <ul>
+            <li><strong>Core Ideation Questions:</strong> What is the idea/mission? Where is the money (business &amp; revenue models)? Who/where is the target audience? What is the marketplace ballpark? Where is content sourced? How much will it cost (US/Europe &gt; HK &gt; Mainland China/India; rapidly lowered by GenAI coding tools)?</li>
+            <li><strong>Internal vs. Macro Environmental Scans:</strong>
+              <ul>
+                <li><strong>SWOT:</strong> <em>Strengths</em> (unique approach, personalization), <em>Weaknesses</em> (limited funds/tech expertise), <em>Opportunities</em> (unmet market needs), <em>Threats</em> (competitor imitation, low entry barriers, rapid tech change).</li>
+                <li><strong>PESTLE:</strong> <em>Political</em> (tax/trade laws, stability), <em>Economic</em> (GDP growth, inflation, interest rates, HH income), <em>Social</em> (demographics, lifestyle, cultural barriers), <em>Technological</em> (automation, R&amp;D, AI incentives), <em>Legal</em> (antitrust, copyright, data protection), <em>Environmental</em> (sustainability, recycling).</li>
+              </ul>
+            </li>
+            <li><strong>E-Commerce Presence Map (4 Channels):</strong>
+              <ol>
+                <li><strong>Website/App:</strong> Traditional, Mobile, Tablet $\to$ Search, Display, Affiliates, Sponsorships.</li>
+                <li><strong>Social Media:</strong> Facebook, X/Twitter, Pinterest, Instagram, Blogs $\to$ Conversation, Engagement, Sharing, Advice.</li>
+                <li><strong>E-mail:</strong> Internal &amp; Purchased lists $\to$ Newsletters, Updates, Sales.</li>
+                <li><strong>Offline Media:</strong> Print, TV, Radio $\to$ Education, Exposure, Branding.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. SDLC, System Architecture &amp; Hosting Choices</div>
+          <ul>
+            <li><strong>5-Stage Web SDLC &amp; Milestones:</strong>
+              <ol>
+                <li><strong>Systems Analysis / Planning:</strong> Business Objectives $\to$ System Functionalities $\to$ Information Requirements.</li>
+                <li><strong>Systems Design:</strong> <em>Logical Design</em> (Data Flow Diagrams, DB schemas) + <em>Physical Design</em> (servers, middleware, network links).</li>
+                <li><strong>Building the System:</strong> In-house build vs. Outsourcing; Self-hosting vs. Managed Hosting vs. <strong>Co-location</strong> (firm owns/leases server hardware housed in vendor's data center).</li>
+                <li><strong>Testing:</strong> Unit testing, System testing, Acceptance testing, <strong>A/B (split) testing</strong>, and <strong>Multivariate testing</strong>.</li>
+                <li><strong>Implementation &amp; Maintenance:</strong> Ongoing upkeep; annual maintenance cost typically equals initial build cost ($\text{Annual Upkeep} \approx 1.0 \times \text{Build Cost}$, e.g., $\$10\text{K}$ build $\implies \$10\text{K}/\text{yr}$ upkeep).</li>
+              </ol>
+            </li>
+            <li><strong>Two-Tier vs. Multi-Tier Architecture:</strong>
+              <ul>
+                <li><strong>Two-Tier:</strong> Web Server + Backend Database Server.</li>
+                <li><strong>Multi-Tier:</strong> Web Server Layer $\to$ Middle-Tier Layer (Application Servers, E-commerce suite, Ad/Mail servers) $\to$ Backend Layer (Databases + Legacy ERP/MRP/Finance/HR systems).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Website Optimization Triangle &amp; Performance SLAs</div>
+          <div class="formula-box">
+            <strong>Availability &amp; Lifecycle Cost Benchmarks:</strong>
+            $$\text{Target Continuous Availability} \ge 99\%+ \quad (24/7 \text{ delivery})$$
+            $$\text{Annual Maintenance Cost} \approx 100\% \text{ of Initial Development Cost}$$
+          </div>
+          <ul>
+            <li><strong>The 3 Pillars of Website Optimization (Figure 4.9):</strong>
+              <ol>
+                <li><strong>Page Delivery:</strong> Content Delivery Networks (CDNs), edge caching, sufficient network bandwidth.</li>
+                <li><strong>Page Generation:</strong> Fast server response time, device-based accelerators, efficient resource allocation, resource utilization thresholds, continuous performance monitoring.</li>
+                <li><strong>Page Content:</strong> Optimize/minify HTML, compress/optimize images, clean site architecture, efficient CSS/page styling.</li>
+              </ol>
+            </li>
+            <li><strong>Dynamic Page Generation Tools:</strong> <code>CGI</code>, <code>ASP</code>, <code>JSP</code>, <code>ODBC</code>, <code>JDBC</code> — enables CMS, lowers menu costs, supports online market segmentation, and enables cost-free price discrimination.</li>
+            <li><strong>3 Pillars of SEO:</strong> <em>Technical SEO</em> (site speed, mobile-friendliness, HTTPS, XML sitemaps), <em>On-Page SEO</em> (headings, title tags, meta descriptions, keywords), <em>Off-Page SEO</em> (authoritative backlinks, brand mentions, social signals).</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. Open-Source Stack &amp; 8 Site Design Success Factors</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer / Dimension</th>
+                  <th>Open-Source Tools / Design Standard</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Web &amp; DB Servers</strong></td>
+                  <td><strong>Apache</strong> (leading SMB web server); <strong>MySQL</strong> (leading open-source SQL database).</td>
+                </tr>
+                <tr>
+                  <td><strong>Cart &amp; Catalog</strong></td>
+                  <td>osCommerce, Zen Cart, AgoraCart, X-Cart, AspDotNetStorefront (+ bank merchant account).</td>
+                </tr>
+                <tr>
+                  <td><strong>Languages &amp; Frameworks</strong></td>
+                  <td>Server-side: <strong>PHP</strong>, Python, Perl, <strong>Ruby on Rails</strong>, <strong>Django</strong>. Client-side: <strong>JavaScript</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Analytics &amp; Site Mgmt</strong></td>
+                  <td>Google Analytics, Matomo, Open Web Analytics, Webtrends; link checkers &amp; orphan file detectors.</td>
+                </tr>
+                <tr>
+                  <td><strong>8 Design Factors (Table 4.9)</strong></td>
+                  <td>1. <strong>Functionality</strong> (fast, working pages) • 2. <strong>Informational</strong> (easy product/company links) • 3. <strong>Ease of use</strong> (foolproof navigation) • 4. <strong>Redundant navigation</strong> • 5. <strong>Ease of purchase</strong> (1–2 clicks) • 6. <strong>Multi-browser compatibility</strong> • 7. <strong>Simple graphics</strong> • 8. <strong>Legible text</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+          <div class="card-title">5. Personalization, Privacy Regulations &amp; No-Code Builders</div>
+          <ul>
+            <li><strong>Personalization vs. Customization:</strong>
+              <ul>
+                <li><strong>Personalization:</strong> Treating users dynamically based on personal preferences and prior site behavior (primarily powered by HTTP <strong>Cookies</strong>).</li>
+                <li><strong>Customization:</strong> Allowing users to actively configure/change the product or interface to fit their exact needs.</li>
+              </ul>
+            </li>
+            <li><strong>Information &amp; Data Protection Policies:</strong>
+              <ul>
+                <li><strong>Privacy Policy &amp; Accessibility Rules:</strong> Transparent disclosure of customer data handling + inclusive UI design for users with disabilities.</li>
+                <li><strong>Hong Kong PDPO / PCPD:</strong> Personal Data (Privacy) Ordinance (Cap. 486), enforced by the Privacy Commissioner for Personal Data (PCPD).</li>
+                <li><strong>EU GDPR (enforced May 25, 2018):</strong> Replaced Directive 95/46/EC; harmonizes EU digital single market data protection and grants individuals strict control over personal data.</li>
+              </ul>
+            </li>
+            <li><strong>No-Code / SaaS Website Builders:</strong> <strong>Wix</strong> (simple storefronts), <strong>Shopify</strong> (dedicated e-commerce stores), <strong>WordPress</strong> (CMS/blogging + WooCommerce plugins).</li>
+          </ul>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card full-width">
+          <div class="card-title">6. Mobile E-Commerce Architectures &amp; Platform Constraints</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>M-Commerce Approach</th>
+                  <th>Technical Stack &amp; Distribution</th>
+                  <th>Cost, Hardware Access &amp; Trade-Offs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mobile Website</strong></td>
+                  <td>Standard HTML/CSS resized for smaller screens; accessed via mobile browser URL.</td>
+                  <td><strong>Least expensive</strong>; limited access to native device hardware; requires network connection.</td>
+                </tr>
+                <tr>
+                  <td><strong>Responsive Web Design</strong></td>
+                  <td>Fluid CSS grids &amp; media queries adapting layout automatically across desktop, tablet, and phone.</td>
+                  <td>Single codebase; <strong>Mobile-First Design</strong> prioritizes constrained mobile viewports first.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mobile Web App</strong></td>
+                  <td>HTML5, CSS, JavaScript leveraging modern browser APIs; runs inside browser without App Store install.</td>
+                  <td>Low cost; cross-platform; avoids App Store fees, but lacks deep OS/offline capabilities.</td>
+                </tr>
+                <tr>
+                  <td><strong>Native App</strong></td>
+                  <td>Platform-specific code (Swift/iOS, Kotlin/Android, HarmonyOS); distributed via Apple App Store / Google Play.</td>
+                  <td><strong>Most expensive</strong> (separate codebases); full access to camera/GPS/sensors &amp; <strong>offline execution</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hybrid App / Mini-Program</strong></td>
+                  <td>HTML5/CSS/JS running inside a native container wrapper (e.g., <strong>WeChat Mini-Programs</strong>).</td>
+                  <td>Balances near-native container APIs with lightweight instant loading and cross-platform reuse.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. Envisioning an E-Commerce Presence: Strategy, SWOT/PESTLE &amp; Roadmap</h2>
+          <span class="slide-pill">Slides 1–10</span>
+        </div>
+        <p>Before writing code or selecting servers, managers must answer foundational strategic questions covering the core mission, business and revenue models ("where's the money?"), target audience demographics/consumption habits, marketplace sizing (illustrated by the Facebook case), content sourcing, and development budgeting.</p>
+        <div class="sub-heading">Strategic &amp; Macro-Environmental Analysis</div>
+        <ul>
+          <li><strong>SWOT Analysis:</strong> Evaluates internal <em>Strengths</em> (e.g., unique value proposition, superior personalization, growing customer base) and <em>Weaknesses</em> (e.g., limited capital, lack of prior online or web design experience) against external <em>Opportunities</em> (unmet market segments, related site expansion) and <em>Threats</em> (easy competitor replication, low barriers to entry, rapid technological obsolescence).</li>
+          <li><strong>PESTLE Analysis:</strong> Scans six macro dimensions—<strong>Political</strong> (tax/trade policies, stability), <strong>Economic</strong> (growth, inflation, interest rates, household income), <strong>Social</strong> (demographics, aging, lifestyle, cultural barriers), <strong>Technological</strong> (R&amp;D, automation, tech incentives), <strong>Legal</strong> (antitrust, copyright, data protection, labor), and <strong>Environmental</strong> (sustainability, climate, recycling).</li>
+          <li><strong>Development Cost Dynamics:</strong> Traditional engineering costs vary sharply by geography (highest in the US/Europe, moderate in Hong Kong, significantly lower in Mainland China and India), while modern <strong>Generative AI coding tools</strong> are compressing software development costs globally.</li>
+        </ul>
+        <div class="sub-heading">The E-Commerce Presence Map &amp; 6-Phase Timeline (Table 4.1)</div>
+        <p>An e-commerce presence extends beyond a standalone website across four coordinated platforms: <strong>Website/App</strong> (traditional, mobile, tablet), <strong>Social Media</strong> (Facebook, X/Twitter, Pinterest, Instagram, blogs), <strong>E-mail</strong> (internal and purchased lists), and <strong>Offline Media</strong> (print, TV, radio). Implementation follows six structured phases:</p>
+        <ol>
+          <li><strong>Phase 1 — Planning:</strong> Envision presence, determine personnel $\to$ <em>Milestone: Mission statement</em>.</li>
+          <li><strong>Phase 2 — Website Development:</strong> Acquire content, design site, arrange hosting $\to$ <em>Milestone: Website plan</em>.</li>
+          <li><strong>Phase 3 — Web Implementation:</strong> Develop keywords/metatags, execute SEO, identify sponsors $\to$ <em>Milestone: Functional website</em>.</li>
+          <li><strong>Phase 4 — Social Media Plan:</strong> Identify target social platforms and content strategy $\to$ <em>Milestone: Social media plan</em>.</li>
+          <li><strong>Phase 5 — Social Media Implementation:</strong> Launch Facebook, Instagram, TikTok, X/Twitter, Pinterest accounts $\to$ <em>Milestone: Functioning social media presence</em>.</li>
+          <li><strong>Phase 6 — Mobile Plan:</strong> Evaluate options for porting/adapting presence to mobile devices $\to$ <em>Milestone: Mobile plan</em>.</li>
+        </ol>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Systematic Development: The Web SDLC, Logical/Physical Design &amp; Testing</h2>
+          <span class="slide-pill">Slides 11–24</span>
+        </div>
+        <p>Building an e-commerce site requires aligning business objectives with six interlocking management factors: <strong>Management</strong>, <strong>Hardware Architecture</strong>, <strong>Software</strong>, <strong>Design</strong>, <strong>Telecommunications</strong>, and <strong>Human Resources</strong>—governed by the five-stage <strong>Systems Development Life Cycle (SDLC)</strong>.</p>
+        <ul>
+          <li><strong>Stage 1 — Systems Analysis / Planning:</strong> Translates <em>Business Objectives</em> (e.g., display goods, personalize experience, execute transactions, provide after-sale support, link suppliers) into concrete <em>System Functionalities</em> (digital catalog, customer tracking logs, shopping cart/payment gateway, sales/inventory DBs) and <em>Information Requirements</em>. Quality planning must address navigation, accessibility, scalability, reliability, maintainability, usability, compatibility/interoperability, security, and readability.</li>
+          <li><strong>Stage 2 — Systems Design:</strong>
+            <ul>
+              <li><em>Logical Design:</em> Maps data flow diagrams (DFDs), processing logic (verify login $\to$ display catalog $\to$ purchase $\to$ fulfill order), and core databases (Customer, Catalog, Order DBs).</li>
+              <li><em>Physical Design:</em> Specifies concrete hardware and software components (e.g., HP/Dell web servers with 5 TB storage, IBM WebSphere e-commerce suite, Oracle SQL database, ad/mail servers, and WAN connectivity).</li>
+            </ul>
+          </li>
+          <li><strong>Stage 3 — Building the System (In-House vs. Outsourcing):</strong> Firms decide whether to build custom software in-house or outsource to agencies, and whether to self-host, use managed 24/7 hosting, or use <strong>co-location</strong> (owning/leasing the physical server while housing it inside a specialized data center facility).</li>
+          <li><strong>Stage 4 — Testing:</strong> Encompasses <em>Unit Testing</em> (individual modules), <em>System Testing</em> (end-to-end integration), <em>Acceptance Testing</em> (verifying business objectives), <em>A/B (Split) Testing</em> (comparing two live page variants), and <em>Multivariate Testing</em> (testing multiple UI element combinations simultaneously).</li>
+          <li><strong>Stage 5 — Implementation, Maintenance &amp; Optimization:</strong> Ongoing maintenance is continuous because systems fail unpredictably; annual maintenance typically equals initial development cost (e.g., a $\$10,000$ site requires $\sim\$10,000$/year to maintain and benchmark).</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-title">SDLC Best Practices &amp; The Website Optimization Triangle</span>
+          High-performing sites engineer for <strong>99%+ continuous availability</strong>, scalability, and workload optimization across three pillars: <strong>Page Delivery</strong> (CDNs, edge caching, bandwidth), <strong>Page Generation</strong> (server response time, device accelerators, resource thresholds), and <strong>Page Content</strong> (minified HTML, compressed images, streamlined site architecture).
+        </div>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. Multi-Tier Architecture, Server Software, Dynamic Pages &amp; SEO</h2>
+          <span class="slide-pill">Slides 25–34</span>
+        </div>
+        <p>As traffic and transaction complexity scale, sites evolve from a <strong>Two-Tier Architecture</strong> (a web server handling HTTP requests paired directly with a database server) to a <strong>Multi-Tier Architecture</strong> separating the <em>Web Server Layer</em>, a <em>Middle-Tier Layer</em> (web application servers, e-commerce merchant servers, ad servers, mail servers), and a <em>Backend Layer</em> (databases and legacy corporate ERP, MRP, finance, and HR systems).</p>
+        <ul>
+          <li><strong>Web Application Servers (Middleware):</strong> Isolate complex business logic (shopping cart, order processing, catalog search) from front-end HTTP serving and back-end databases. Single-function tools have largely consolidated into integrated e-commerce suites.</li>
+          <li><strong>Dynamic Page Generation:</strong> Instead of serving static HTML files, servers assemble pages on the fly from backend databases using <code>CGI</code>, <code>ASP</code>, <code>JSP</code>, <code>ODBC</code>, and <code>JDBC</code>. Key economic advantages include <strong>lowering menu costs</strong> (instant price/catalog updates), enabling <strong>online market segmentation</strong>, executing <strong>cost-free price discrimination</strong>, and powering modern <strong>Content Management Systems (CMS)</strong>.</li>
+          <li><strong>Open-Source Software Ecosystem (Table 4.4):</strong> Anchored by <strong>Apache</strong> (web server), <strong>MySQL</strong> (relational database), <strong>PHP / Python / Perl / Ruby on Rails / Django</strong> (server-side frameworks), <strong>JavaScript</strong> (client-side UI), open-source shopping carts (osCommerce, Zen Cart, AgoraCart, X-Cart), and analytics suites (Google Analytics, Matomo, Open Web Analytics).</li>
+          <li><strong>Site Management &amp; Search Engine Optimization (SEO):</strong> Basic server tools verify link integrity and detect orphan files. Advanced <strong>SEO</strong> drives unpaid organic search rankings across three pillars: <em>Technical SEO</em> (speed, mobile readiness, HTTPS, XML sitemaps), <em>On-Page SEO</em> (semantic headings, title tags, meta descriptions, keyword alignment), and <em>Off-Page SEO</em> (authoritative backlinks, brand mentions, social signals).</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 4 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>4. Design Principles, Personalization &amp; Data Privacy Governance</h2>
+          <span class="slide-pill">Slides 35–38</span>
+        </div>
+        <p>Successful e-commerce interfaces balance aesthetic creativity (celebrated by industry benchmarks like the <em>Webby Awards</em>) with strict usability engineering defined by Laudon &amp; Traver's <strong>Eight Most Important Design Factors (Table 4.9)</strong>: Functionality, Informational clarity, Ease of use, Redundant navigation, Ease of purchase (1–2 clicks), Multi-browser functionality, Simple graphics, and Legible text.</p>
+        <ul>
+          <li><strong>Personalization vs. Customization:</strong> <strong>Personalization</strong> tailors content and recommendations automatically based on a user's profile and clickstream history (enabled primarily by browser <strong>Cookies</strong>), whereas <strong>Customization</strong> empowers the user to actively modify product features or page layouts.</li>
+          <li><strong>Information Policies &amp; Regulatory Compliance:</strong>
+            <ul>
+              <li><em>Privacy Policy &amp; Accessibility:</em> Publicly states data collection/sharing practices and ensures assistive accessibility for users with disabilities.</li>
+              <li><em>Hong Kong PCPD &amp; PDPO:</em> The <strong>Privacy Commissioner for Personal Data (PCPD)</strong> oversees compliance with Hong Kong's <strong>Personal Data (Privacy) Ordinance (Cap. 486)</strong>.</li>
+              <li><em>EU GDPR:</em> Enforced on <strong>25 May 2018</strong> (replacing Directive 95/46/EC), the General Data Protection Regulation harmonizes EU data protection law and grants individuals strict consent, access, and erasure rights over their personal data.</li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Chapter 5 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>5. Mobile E-Commerce Presence, Design Constraints &amp; No-Code Builders</h2>
+          <span class="slide-pill">Slides 39–49</span>
+        </div>
+        <p>Because mobile devices dominate consumer browsing and purchasing (illustrated by Amazon.co.uk's distinct desktop website, mobile website, and native mobile app, and Alibaba.com's 2000-to-2026 UI evolution), firms must deliberately select among five mobile presence architectures:</p>
+        <ul>
+          <li><strong>Mobile Website &amp; Responsive Web Design:</strong> Resizing/adapting web pages via CSS for mobile browsers is the least expensive route. <strong>Mobile-First Design</strong> designs for constrained smartphone viewports before scaling up to desktops.</li>
+          <li><strong>Mobile Web App:</strong> Built with HTML5, CSS, and JavaScript using browser APIs—requires no app store download.</li>
+          <li><strong>Native App:</strong> Coded natively for iOS, Android, or HarmonyOS; highest development cost, but unlocks full device hardware (camera, GPS, biometrics) and <strong>offline availability</strong>.</li>
+          <li><strong>Hybrid App / Super-App Mini-Programs:</strong> Web technologies wrapped inside a native container (e.g., <strong>WeChat Mini-Programs</strong>), combining instant access with native ecosystem integration.</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-title">Four Unique Mobile Platform Constraints (Table 4.13) &amp; Beginner Site Builders</span>
+          1. <strong>Hardware:</strong> Smaller CPUs, memory, and storage capacity.<br>
+          2. <strong>Connectivity:</strong> Variable wireless speeds and higher latency compared to wired desktops.<br>
+          3. <strong>Displays:</strong> Compact screens requiring simplified layouts and high sunlight contrast.<br>
+          4. <strong>Interface:</strong> Touchscreens excel at navigation/tapping but are cumbersome for heavy text/data entry.<br>
+          <em>Beginner No-Code Tools (Slide 49):</em> Non-programmers can launch stores rapidly using <strong>Wix</strong>, <strong>Shopify</strong>, or <strong>WordPress</strong>, while developers can study via W3Schools, MDN, Google Web Dev, or HKU's <em>ICOM6034 Website Engineering</em>.
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 3–5</span>
+        </div>
+        <div class="qa-question">Q1. What key questions must you answer when imagining and planning an e-commerce presence?</div>
+        <div class="qa-answer">
+          You must define: (1) <strong>What's the idea?</strong> (mission, target audience, intended market space); (2) <strong>Where's the money?</strong> (business model and revenue model); (3) <strong>Who and where is the target audience?</strong> (demographics, lifestyle, consumption patterns); (4) <strong>What is the marketplace ballpark?</strong> (market size, growth rate, structure); (5) <strong>Where's the content coming from?</strong> (original vs. curated/UGC); and (6) <strong>How much will it cost?</strong> (factoring regional engineering rates and Generative AI coding productivity).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Align value proposition, monetization model, target demographics, and realistic build/maintenance budgets before selecting technology.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 13–14</span>
+        </div>
+        <div class="qa-question">Q2. What are the two most important management challenges in building an e-commerce site, and what are the five steps of the Web SDLC?</div>
+        <div class="qa-answer">
+          The two primary management challenges are: (1) <strong>developing a clear understanding of business objectives</strong>, and (2) <strong>knowing how to choose the right technology</strong> to achieve those objectives. The five steps of the Systems Development Life Cycle (SDLC) are: <strong>1. Systems Analysis/Planning</strong>, <strong>2. Systems Design</strong>, <strong>3. Building the System</strong>, <strong>4. Testing</strong>, and <strong>5. Implementation &amp; Service Delivery</strong>.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Business objectives must always drive technology selection—never build around technology without defined system functionalities.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 30</span>
+        </div>
+        <div class="qa-question">Q3. What is Search Engine Optimization (SEO), and what are its three core pillars?</div>
+        <div class="qa-answer">
+          <strong>SEO</strong> is the practice of improving a website to increase its visibility and rank higher in unpaid, organic search results across search engines (Google, Bing) and AI-assisted search tools. Its three core pillars are: (1) <strong>Technical SEO</strong> (optimizing backend site speed, mobile-friendliness, HTTPS security, and XML sitemaps for crawler indexing); (2) <strong>On-Page SEO</strong> (optimizing headings, title tags, meta descriptions, and keyword-aligned content); and (3) <strong>Off-Page SEO</strong> (building external authority via high-quality backlinks, brand mentions, and social signals).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Effective organic discovery requires clean technical crawlability, relevant on-page metadata, and authoritative off-page backlinks.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 43</span>
+        </div>
+        <div class="qa-question">Q4. How has Alibaba.com's e-commerce presence evolved between 2000 and 2026?</div>
+        <div class="qa-answer">
+          In February 2000, Alibaba.com operated as a dense, text-heavy B2B directory cluttered with static category links, plain HTML tables, and manual bulletin-board trade leads. By August 2026, the platform transformed into a clean, visually driven, AI-integrated global marketplace featuring multimodal/AI search modes, high-resolution product cards, instant MOQ/pricing transparency, verified supplier badges, and personalized recommendations.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Modern B2B/B2C storefronts replace static link directories with AI-assisted discovery, rich visual merchandising, and streamlined UI.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 46</span>
+        </div>
+        <div class="qa-question">Q5. What is Responsive Web Design?</div>
+        <div class="qa-answer">
+          <strong>Responsive Web Design (RWD)</strong> is a web development approach using fluid CSS grids, flexible images, and media queries so a single website automatically detects the visitor's screen size and orientation—dynamically adapting its layout and navigation across desktop monitors, tablets, and smartphones without maintaining separate URLs.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Responsive design delivers a unified cross-device user experience from one codebase, avoiding duplicate mobile URL maintenance.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 47</span>
+        </div>
+        <div class="qa-question">Q6. Why is "A Plan is NOT a Strategy" relevant to developing an e-commerce presence?</div>
+        <div class="qa-answer">
+          As highlighted by Harvard Business School's Prof. Roger Martin, a <em>plan</em> is merely a list of budgeted activities and timelines (such as launching a website, setting up servers, or posting on social media), which gives an illusion of control without guaranteeing competitive advantage. A <em>strategy</em> is an integrated set of choices that positions the business to win uniquely with target customers—such as choosing a distinct value proposition, proprietary personalization, or differentiated customer experience that competitors cannot easily copy.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Checking off an SDLC timeline is operational planning; winning customers through differentiated value is strategy.
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 21–24</span>
+        </div>
+        <div class="qa-question">Q7. How do Co-location, Managed Hosting, and Self-Hosting differ in cost and operational control?</div>
+        <div class="qa-answer">
+          With <strong>Self-Hosting</strong>, the firm buys servers, leases high-speed telecommunications lines, and employs in-house IT staff—yielding maximum control but high CapEx and operational burden. With <strong>Managed Hosting</strong>, a third-party vendor owns the servers and guarantees 24/7 uptime for a monthly fee, minimizing IT overhead. With <strong>Co-location</strong>, the firm purchases or leases its own web server hardware (retaining full software and configuration control) but houses the physical machine inside a vendor's secure, climate-controlled, high-bandwidth data center.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Co-location offers a middle ground: you control the server hardware/software while outsourcing facility power, cooling, and network reliability.
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 26–28</span>
+        </div>
+        <div class="qa-question">Q8. Why do growing e-commerce enterprises migrate from a Two-Tier to a Multi-Tier Architecture?</div>
+        <div class="qa-answer">
+          A <strong>Two-Tier Architecture</strong> combines HTTP presentation and business logic on a single web server tier talking directly to a database server, creating performance bottlenecks and tight coupling as traffic grows. A <strong>Multi-Tier Architecture</strong> isolates dedicated <em>Middle-Tier Application Servers</em> (handling catalog search, shopping carts, payment processing, and personalization) between front-end web servers and back-end databases/legacy ERP systems—improving scalability, security isolation, fault tolerance, and independent maintenance.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Separating presentation, middle-tier business logic, and backend databases allows each layer to scale independently under peak traffic.
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 32</span>
+        </div>
+        <div class="qa-question">Q9. How does Dynamic Page Generation lower menu costs and enable cost-free price discrimination?</div>
+        <div class="qa-answer">
+          Static HTML sites incur high "menu costs" because every price or inventory update requires manually editing and re-uploading HTML pages. <strong>Dynamic Page Generation</strong> (via CGI, ASP, JSP, ODBC/JDBC) pulls product data and pricing directly from a database at request time—allowing merchants to update prices globally in milliseconds, segment visitors by geography/referral source/cookie history, and display tailored pricing or promotions at near-zero marginal cost.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Database-driven dynamic pages eliminate manual HTML editing costs and unlock real-time personalization and segmented pricing.
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 39–41</span>
+        </div>
+        <div class="qa-question">Q10. When should a business choose a Mobile Website, Hybrid Mini-Program, or Native App?</div>
+        <div class="qa-answer">
+          Choose a <strong>Responsive Mobile Website / Web App</strong> when budget is constrained, rapid cross-platform reach via search/links is top priority, and hardware access isn't critical. Choose a <strong>Hybrid App / WeChat Mini-Program</strong> when targeting ecosystems where users prefer instant access without App Store downloads while still utilizing container identity and payment APIs. Choose a <strong>Native App</strong> when high-frequency loyal customers require maximum UI responsiveness, offline functionality, push notifications, or deep hardware integration (camera AR, NFC, GPS).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Mobile websites maximize reach at lowest cost; native apps maximize performance and hardware integration at highest cost.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
