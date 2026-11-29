@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 2: Internet & E-Commerce Infrastructure — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .chapter-block ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 2: Internet &amp; E-Commerce Infrastructure</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 2: Internet and E-Commerce Infrastructure</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • Reference: Laudon &amp; Traver Ch. 3 &amp; ICOM6012</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. Core Definitions, Stack Boundaries &amp; Key Concepts</div>
+          <ul>
+            <li><strong>Internet vs. Web:</strong> The <em>Internet</em> is the global interconnected network of networks using TCP/IP; the <em>World Wide Web (WWW)</em> is a software service running atop the Internet using HTTP/HTML/URLs.</li>
+            <li><strong>Three Foundational Pillars:</strong>
+              <ol>
+                <li><strong>Packet Switching:</strong> Slicing digital messages into discrete packets routed dynamically across independent paths and reassembled at the destination.</li>
+                <li><strong>TCP/IP Protocol Suite:</strong> Open international standard decoupling physical transmission from application logic.</li>
+                <li><strong>Client/Server Computing:</strong> Clients request resources; centralized/edge servers host files, databases, and applications.</li>
+              </ol>
+            </li>
+            <li><strong>The Hourglass Model (4-Layer Architecture):</strong>
+              <ul>
+                <li><strong>Layer 4 (Applications):</strong> Web browsers, Email clients, Media players, Image servers, Remote login.</li>
+                <li><strong>Layer 3 (Middleware Services):</strong> Storage repositories, Security, Authentication/Identity management, File systems.</li>
+                <li><strong>Layer 2 (Transport &amp; Representation — The Narrow Waist):</strong> <code>IPv4/IPv6</code> and <code>TCP</code> (universal interoperability core).</li>
+                <li><strong>Layer 1 (Network Technology Substrates):</strong> Coaxial cable, Fiber optic, LANs, Wireless, Satellite, DSL.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. TCP/IP Protocol Suite &amp; Transport Comparison</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Protocol</th>
+                  <th>TCP/IP Layer</th>
+                  <th>Core Function &amp; E-Commerce Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>HTTP / HTTPS</strong></td>
+                  <td>Application</td>
+                  <td>Transfers hypertext web assets; HTTPS adds TLS encryption for checkout &amp; credentials.</td>
+                </tr>
+                <tr>
+                  <td><strong>SMTP / POP3 / IMAP</strong></td>
+                  <td>Application</td>
+                  <td>E-mail routing (SMTP) and retrieval (POP3/IMAP) for transactional receipts &amp; alerts.</td>
+                </tr>
+                <tr>
+                  <td><strong>BGP</strong></td>
+                  <td>Application</td>
+                  <td>Border Gateway Protocol exchanges inter-domain routing tables between Autonomous Systems.</td>
+                </tr>
+                <tr>
+                  <td><strong>TCP</strong></td>
+                  <td>Host-to-Host Transport</td>
+                  <td>Connection-oriented, reliable ordered delivery, packet assembly/reassembly, error recovery.</td>
+                </tr>
+                <tr>
+                  <td><strong>UDP</strong></td>
+                  <td>Host-to-Host Transport</td>
+                  <td>Connectionless, low-overhead datagrams without error correction; ideal for live video/VoIP.</td>
+                </tr>
+                <tr>
+                  <td><strong>QUIC</strong></td>
+                  <td>Host-to-Host Transport</td>
+                  <td>Multiplexed, encrypted transport built atop UDP; eliminates TCP Head-of-Line blocking.</td>
+                </tr>
+                <tr>
+                  <td><strong>IP (IPv4 / IPv6)</strong></td>
+                  <td>Internet</td>
+                  <td>Logical host addressing and best-effort packet routing across interconnected networks.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ethernet / ATM</strong></td>
+                  <td>Network Interface</td>
+                  <td>Places frames onto and receives frames from the local physical link medium.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Quantitative Specs, Addressing &amp; Scale Metrics</div>
+          <div class="formula-box">
+            <strong>IPv4 Address Space (32-bit):</strong>
+            $$N_{\text{IPv4}} = 2^{32} = 4,294,967,296 \approx 4 \times 10^9 \text{ addresses}$$
+            <em>Format:</em> Dotted-decimal quad (e.g., <code>201.61.186.227</code> — Class C: first 3 octets = Network ID, last octet = Host ID).
+          </div>
+          <div class="formula-box">
+            <strong>IPv6 Address Space (128-bit):</strong>
+            $$N_{\text{IPv6}} = 2^{128} \approx 3.4 \times 10^{38} \text{ addresses}$$
+            <em>Scale Benchmark:</em> Exceeds estimated grains of sand on Earth ($\sim 10^{20}$) by a factor of $\sim 3.4 \times 10^{18}$.
+          </div>
+          <ul>
+            <li><strong>Global Undersea Fiber Backbone (2025):</strong> $275$ total submarine cables spanning $751,338\text{ km}$ ($14$ new cables / $60,950\text{ km}$ added in 2025).</li>
+            <li><strong>5G Mobile Throughput:</strong> Peak speeds reaching $\ge 10\text{ Gbps}$ via high-frequency spectrum, small cells, and distributed antenna systems (DAS).</li>
+            <li><strong>Global Mobile &amp; Internet Adoption (2025):</strong> $7.3\text{B}$ smartphone users ($88\%$ of world population); $6.0\text{B}$ Internet users ($72\%$); $460\text{M}$ tablet users.</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. Wireless Standards &amp; Network Infrastructure Hierarchy</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Standard / Tier</th>
+                  <th>Technical Spec / Role</th>
+                  <th>Key Innovation / Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Wi-Fi 3 / 4 / 5 / 6</strong></td>
+                  <td>IEEE <code>802.11a/g</code>, <code>11n</code>, <code>11ac</code>, <code>11ax</code></td>
+                  <td>OFDM $\to$ MIMO $\to$ MU-MIMO (concurrent multi-device spatial streams).</td>
+                </tr>
+                <tr>
+                  <td><strong>Wi-Fi 7</strong></td>
+                  <td>IEEE <code>802.11be</code></td>
+                  <td><strong>MLO</strong> (Multi-Link Operation), <strong>4K-QAM</strong> modulation, <strong>320 MHz</strong> channel width.</td>
+                </tr>
+                <tr>
+                  <td><strong>WiMax / Bluetooth / IoT</strong></td>
+                  <td><code>802.16</code> / BLE / Zigbee / LoRaWAN</td>
+                  <td>MAN broadband (WiMax); $\le 30\text{ ft}$ PAN (Bluetooth); low-power sensor mesh (Zigbee/LoRaWAN).</td>
+                </tr>
+                <tr>
+                  <td><strong>Tier 1 ISPs &amp; IXPs</strong></td>
+                  <td>Global fiber transit &amp; peering hubs</td>
+                  <td>Peer at IXPs (e.g., <strong>HKIX</strong>, Equinix HK, AMS-IX HK); sell transit to Tier 2 ISPs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tier 3 Retail ISPs</strong></td>
+                  <td>Last-mile residential/SME access</td>
+                  <td>DSL, Cable, Fiber, Satellite (Starlink, Beidou), 5G Home Broadband (HKT, HKBN, SmarTone).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+          <div class="card-title">5. Cloud Computing Service Models &amp; Naming Systems</div>
+          <ul>
+            <li><strong>DNS vs. DHCP:</strong>
+              <ul>
+                <li><strong>DNS (Domain Name System):</strong> Translates human-readable domain names (<code>www.ecom-icom.hku.hk</code>) into numeric IP addresses.</li>
+                <li><strong>DHCP (Dynamic Host Configuration Protocol):</strong> Automatically leases IP addresses, subnet masks, and gateway parameters to devices joining a network.</li>
+              </ul>
+            </li>
+            <li><strong>Cloud Delivery Models:</strong>
+              <ul>
+                <li><strong>IaaS (Infrastructure as a Service):</strong> Virtualized servers, storage, and networking on pay-as-you-go basis (highest control).</li>
+                <li><strong>PaaS (Platform as a Service):</strong> Managed runtime, OS, and middleware for app development and deployment.</li>
+                <li><strong>SaaS (Software as a Service):</strong> Ready-to-use web applications over the Internet (lowest infrastructure control; raises vendor lock-in &amp; data security trade-offs).</li>
+              </ul>
+            </li>
+            <li><strong>Deployment Topologies:</strong> Public, Private, and Hybrid Clouds.</li>
+          </ul>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card full-width">
+          <div class="card-title">6. Web Evolution (Web 1.0 $\to$ Web 3.0), Browsers &amp; AI Agents</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Key Architecture &amp; Industry Benchmarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Web Foundation (1989–1995)</strong></td>
+                  <td>Tim Berners-Lee (CERN) invented HTML, HTTP, web server, and browser (1989–91) $\to$ Mosaic GUI browser (1993) $\to$ Netscape Navigator (1994) $\to$ MS Internet Explorer (1995).</td>
+                </tr>
+                <tr>
+                  <td><strong>Markup Languages</strong></td>
+                  <td><strong>HTML / HTML5:</strong> Fixed pre-defined tags governing page structure/presentation alongside <strong>CSS</strong> &amp; <strong>JavaScript</strong>. <strong>XML:</strong> User-defined tags designed to describe and transport structured data.</td>
+                </tr>
+                <tr>
+                  <td><strong>Browser Share (June 2026)</strong></td>
+                  <td>Google Chrome: <strong>70.23%</strong> | Apple Safari: <strong>15.16%</strong> | Microsoft Edge: <strong>5.17%</strong> | Mozilla Firefox: <strong>2.95%</strong> | Opera: <strong>1.7%</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Web 2.0 vs. Web 3.0</strong></td>
+                  <td><strong>Web 2.0:</strong> User-generated social networks, blogs (no HTML needed), wikis (Wikipedia), streaming media. <strong>Web 3.0:</strong> Conceptual blockchain-based decentralized web owned by creators/users; faces throughput/scalability limits and hidden centralization bottlenecks.</td>
+                </tr>
+                <tr>
+                  <td><strong>Search &amp; AI Agents</strong></td>
+                  <td>Traditional keyword indexing &amp; PageRank (Google, Bing, Baidu) face disruption from conversational LLM Agents (ChatGPT, Baidu Ernie, Alibaba Tongyi Qianwen, Tencent Xiaowei, Huawei Wenxin, Siri, Alexa, Xiao Ai) and <strong>WeChat Mini-Programs</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. Internet Foundations, Evolution &amp; Packet Switching</h2>
+          <span class="slide-pill">Slides 1–8</span>
+        </div>
+        <p>The Internet is a global network of thousands of interconnected networks linking businesses, universities, governments, and individuals, whereas the <strong>World Wide Web (Web)</strong> is one of its most popular application-layer services providing access to billions/trillions of hyperlinked pages.</p>
+        <div class="sub-heading">Three Historical Phases of Internet Evolution</div>
+        <ul>
+          <li><strong>Innovation Phase (1961–1974):</strong> Creation of foundational building blocks (packet switching theory by Leonard Kleinrock, ARPANET, TCP/IP concepts).</li>
+          <li><strong>Institutionalization Phase (1975–1995):</strong> Large public institutions (DoD, NSF) provided funding, backbone expansion, and academic/government legitimization.</li>
+          <li><strong>Commercialization Phase (1995–Present):</strong> Private corporations took over backbone operations, local ISP access, and commercial e-commerce deployment.</li>
+        </ul>
+        <div class="sub-heading">Packet Switching Mechanics (Sender vs. Receiver)</div>
+        <ul>
+          <li><strong>Sender-Side Actions:</strong> Digitizes the application message into binary bits, slices the bitstream into discrete chunks (packets), and prepends a protocol header containing destination IP address, sequence offset, total packet count, and control metadata.</li>
+          <li><strong>Network Core Actions:</strong> Special-purpose computers called <strong>routers</strong> interconnect constituent networks and execute routing algorithms to forward individual packets along the best dynamically available path.</li>
+          <li><strong>Receiver-Side Actions:</strong> Collects incoming packets—which may arrive out of order across varying network paths—inspects header sequence metadata, and reassembles them into the original intact message.</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-title">Architectural Rationale: Why Packet Switching Replaced Circuit Switching</span>
+          Traditional telephone circuit switching reserves a dedicated end-to-end physical circuit for the entire call duration, wasting capacity during silent intervals. Packet switching statistically multiplexes bursty digital traffic across shared trunks, making it far less expensive, resilient to single-link failures, and highly scalable.
+        </div>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. TCP/IP Protocol Suite, IP Addressing &amp; Naming Systems</h2>
+          <span class="slide-pill">Slides 9–17</span>
+        </div>
+        <p>The global interoperability of the Internet stems from its adherence to an open international standard: the <strong>TCP/IP Protocol Suite</strong>, organized into four functional layers.</p>
+        <ul>
+          <li><strong>Network Interface Layer:</strong> Interfaces directly with physical hardware to place frames onto and receive frames from the network medium (Ethernet, Token Ring, Frame Relay, ATM).</li>
+          <li><strong>Internet Layer:</strong> Handles logical host addressing, packet encapsulation, and multi-hop routing via the <strong>Internet Protocol (IP)</strong>.</li>
+          <li><strong>Host-to-Host Transport Layer:</strong> Provides end-to-end process communication:
+            <ul>
+              <li><strong>TCP (Transmission Control Protocol):</strong> Establishes logical connections, manages packet segmentation/reassembly, and guarantees reliable, ordered delivery via acknowledgments and retransmissions.</li>
+              <li><strong>UDP (User Datagram Protocol):</strong> Lightweight connectionless alternative omitting error-checking/retransmission overhead to minimize latency for real-time media (VoIP, live streaming).</li>
+              <li><strong>QUIC:</strong> Modern transport protocol running over UDP that integrates TLS encryption and stream multiplexing to eliminate TCP's Head-of-Line (HoL) blocking.</li>
+            </ul>
+          </li>
+          <li><strong>Application Layer:</strong> User-facing and control protocols including <code>HTTP</code>, <code>FTP</code>, <code>SMTP</code>, <code>Telnet</code>, and inter-domain routing protocol <code>BGP</code>.</li>
+        </ul>
+
+        <div class="sub-heading">IPv4 vs. IPv6 Addressing &amp; Network Configuration</div>
+        <p><strong>IPv4</strong> uses a 32-bit address written as four decimal octets separated by periods (e.g., <code>201.61.186.227</code>). In legacy Class C addressing, the first three octets identify the network and the final octet identifies the specific host, yielding only $2^{32} \approx 4\text{ billion}$ addresses. <strong>IPv6</strong> expands addresses to 128 bits ($2^{128} \approx 3.4 \times 10^{38}$), providing ample address space for billions of IoT devices.</p>
+        <ul>
+          <li><strong>Domain Name &amp; DNS:</strong> Translates human-friendly domain names (<code>https://www.ecom-icom.hku.hk</code>) into routable numeric IP addresses via distributed hierarchical name servers.</li>
+          <li><strong>URL (Uniform Resource Locator):</strong> Complete web resource address specifying scheme (<code>https://</code>), domain/host, and resource path.</li>
+          <li><strong>DHCP (Dynamic Host Configuration Protocol):</strong> Dynamically assigns IP addresses, subnet masks, default gateways, and DNS server addresses to client devices upon joining a local network.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. Client/Server, Cloud Computing &amp; The Hourglass Architecture</h2>
+          <span class="slide-pill">Slides 18–23</span>
+        </div>
+        <p><strong>Client/Server Computing</strong> separates user-facing client devices (smartphones, laptops, tablets) from centralized or edge server computers that manage shared databases, file storage, and business logic. <strong>Edge Computing</strong> pushes computation and caching closer to the client to minimize round-trip latency.</p>
+        <div class="sub-heading">Cloud Computing Delivery &amp; Deployment Models</div>
+        <ul>
+          <li><strong>IaaS (Infrastructure as a Service):</strong> On-demand virtualized compute, storage, and networking resources.</li>
+          <li><strong>PaaS (Platform as a Service):</strong> Managed OS, runtime, and database environments for building and deploying web apps without managing underlying hardware.</li>
+          <li><strong>SaaS (Software as a Service):</strong> Turnkey software applications delivered via browser/API over the Internet.</li>
+          <li><strong>Deployment Models:</strong> <em>Public Cloud</em> (shared multi-tenant provider infrastructure), <em>Private Cloud</em> (single-organization dedicated infrastructure), and <em>Hybrid Cloud</em> (orchestrated combination of both).</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-title">Cloud Governance &amp; Security Trade-off</span>
+          While cloud computing radically slashes capital expenditure (CapEx) on hardware, software, and IT maintenance, it shifts operational control and data custody to third-party cloud providers—creating security, compliance, and availability risks (illustrated in lecture by early enterprise mobile security debates such as President Obama's reliance on RIM BlackBerry).
+        </div>
+        <div class="sub-heading">The Hourglass Model of Internet Communication</div>
+        <p>Unlike fragmented physical electrical plugs worldwide (Types A through N), the Internet achieved exponential growth without disruption because its 4-layer architecture forms an <strong>hourglass</strong>:</p>
+        <ul>
+          <li><strong>Wide Bottom (Layer 1 — Network Technology Substrates):</strong> Diverse physical media (coaxial, fiber optic, LANs, wireless, satellite, DSL).</li>
+          <li><strong>Narrow Waist (Layer 2 — Transport Services &amp; Representation Standards):</strong> Universal <code>IPv4/IPv6</code> and <code>TCP</code> spanning every physical link and every application.</li>
+          <li><strong>Upper Middle (Layer 3 — Middleware Services):</strong> Shared security, authentication/identity management, storage repositories, and file systems.</li>
+          <li><strong>Wide Top (Layer 4 — Applications):</strong> Unlimited innovation in web browsers, e-mail, media players, and remote login tools without needing to modify physical links.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 4 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>4. Physical Network Hierarchy, Wireless Access &amp; Current Limitations</h2>
+          <span class="slide-pill">Slides 24–40</span>
+        </div>
+        <p>The physical topology of the Internet is organized hierarchically from transoceanic fiber trunks down to local campus and residential networks:</p>
+        <ul>
+          <li><strong>Internet Backbone &amp; Tier 1 ISPs:</strong> Built on high-capacity fiber-optic cables (hundreds of glass strands transmitting modulated light pulses for high bandwidth, low weight, minimal electromagnetic interference, and strong physical security). Tier 1 transit ISPs interconnect globally via undersea cables ($275$ cables totaling $751,338\text{ km}$ as of 2025) and satellite links.</li>
+          <li><strong>Internet Exchange Points (IXPs):</strong> Regional physical peering hubs (historically NAPs/MAEs) where Tier 1 and Tier 2 ISPs exchange traffic directly ("peering"). Major Hong Kong IXPs include <strong>HKIX</strong>, <strong>EQIX-HK</strong>, <strong>AMS-IX Hong Kong</strong>, <strong>BBIX Hong Kong</strong>, and <strong>AIX</strong>.</li>
+          <li><strong>Tier 2 &amp; Tier 3 ISPs:</strong> Tier 2 regional providers purchase transit from Tier 1 networks and sell access to Tier 3 retail ISPs (e.g., Comcast, AT&amp;T, Verizon in the US; HKT/PCCW, Hutchison Telecom, HK Broadband, and 5G home broadband operator SmarTone in HK).</li>
+          <li><strong>Campus/Corporate Area Networks (CANs):</strong> Organizational LANs (e.g., HKU, CLP, Cyberport, Microsoft) leasing direct high-speed lines from regional/national carriers.</li>
+        </ul>
+        <div class="sub-heading">Wireless Access Technologies &amp; Hardware Roles</div>
+        <ul>
+          <li><strong>Cellular Mobile Wireless (4G / 5G):</strong> 5G achieves peak speeds $\ge 10\text{ Gbps}$ using high-frequency spectrum, dense small cells, and distributed antenna systems.</li>
+          <li><strong>WLAN (IEEE 802.11 Wi-Fi Evolution):</strong> Progressed from 3rd Gen (<code>802.11a/g</code> with OFDM) $\to$ 4th Gen (<code>802.11n</code> with MIMO) $\to$ 5th/6th Gen (<code>802.11ac/ax</code> with MU-MIMO) $\to$ 7th Gen (<code>802.11be</code> introducing <strong>Multi-Link Operation (MLO)</strong>, <strong>4K-QAM</strong>, and <strong>320 MHz</strong> wide channels).</li>
+          <li><strong>Specialized Wireless:</strong> <code>WiMax (802.16)</code> for metropolitan MANs; <code>Bluetooth / BLE</code> for $\le 30\text{ ft}$ low-power PANs; <code>Zigbee</code> and <code>LoRaWAN</code> for low-power IoT sensor networks.</li>
+          <li><strong>Local Hardware Distinction:</strong> <em>Modem</em> modulates/demodulates ISP analog/optical signals to digital; <em>Router</em> forwards packets across IP subnets; <em>Switch</em> forwards Ethernet frames within a local LAN via MAC addresses; <em>Access Point (AP)</em> bridges wireless Wi-Fi clients onto the wired LAN.</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-title">Four Structural Limitations of the Current Internet &amp; Internet Governance</span>
+          1. <strong>Bandwidth Limitations:</strong> Congestion and slow performance during peak usage hours.<br>
+          2. <strong>Quality of Service (QoS) Limitations:</strong> High latency and jitter degrading interactive voice/video.<br>
+          3. <strong>Network Architecture Limitations:</strong> Identical content requests are processed and transmitted individually rather than natively multicast/cached at the network layer.<br>
+          4. <strong>Wired Last-Mile Costs:</strong> Reliance on legacy copper and expensive fiber-optic trenching.<br>
+          <em>Governance:</em> Managed via multi-stakeholder bodies including <strong>ICANN</strong> (domain names/IP allocation), <strong>IETF</strong> (protocol standards/RFCs), <strong>W3C</strong> (Web standards), <strong>IAB</strong>, <strong>ISOC</strong>, <strong>IRTF</strong>, <strong>IESG</strong>, <strong>IGF</strong>, and <strong>NOGs</strong>.
+        </div>
+      </article>
+
+      <!-- Chapter 5 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>5. The World Wide Web, Web 2.0/3.0 &amp; AI Agentic Platforms</h2>
+          <span class="slide-pill">Slides 41–54</span>
+        </div>
+        <p>Invented at CERN by <strong>Tim Berners-Lee (1989–1991)</strong> through four core components—HTML, HTTP, the first web server, and the first browser—the Web reached mass adoption via the <strong>Mosaic GUI browser (1993)</strong>, <strong>Netscape Navigator (1994)</strong>, and <strong>Microsoft Internet Explorer (1995)</strong>.</p>
+        <ul>
+          <li><strong>Markup Languages:</strong> <strong>HTML / HTML5</strong> uses standardized tags to structure web pages alongside <strong>CSS</strong> (styling) and <strong>JavaScript</strong> (client-side interactivity). <strong>XML</strong> uses custom user-defined tags to encapsulate and exchange structured data.</li>
+          <li><strong>Web Servers vs. Web Clients:</strong> Web server software handles HTTP requests, TLS security, file transfers, database queries, and site management; web clients (browsers) issue HTTP requests and render HTML/CSS/JS. As of June 2026, browser market share is led by <strong>Chrome (70.23%)</strong> and <strong>Safari (15.16%)</strong>, followed by <strong>Edge (5.17%)</strong>, <strong>Firefox (2.95%)</strong>, and <strong>Opera (1.7%)</strong>.</li>
+          <li><strong>E-Commerce Web Services Ecosystem:</strong>
+            <ul>
+              <li><em>Communication:</em> E-mail, instant messaging, VoIP, and video conferencing (Zoom, Teams, FaceTime, WhatsApp, WeChat).</li>
+              <li><em>Search &amp; AI Disruption:</em> Traditional keyword/PageRank engines (Google, Bing, Baidu) are being challenged by multilingual LLM chatbots and autonomous AI Agents (ChatGPT, Baidu Ernie, Alibaba Tongyi Qianwen, Tencent Xiaowei, Huawei Wenxin) alongside voice assistants (Siri, Alexa, Google Assistant, Xiaomi Xiao Ai).</li>
+              <li><em>Media &amp; Web 2.0:</em> Chunked adaptive streaming, podcasts, social networks, blogs, and collaborative wikis (Wikipedia).</li>
+              <li><em>Web 3.0 &amp; Mobile Super-Apps:</em> Web3 envisions decentralized blockchain ownership controlled by creators/users, though critics highlight severe throughput bottlenecks and reliance on centralized infrastructure. Meanwhile, mobile apps (iOS, Android, HarmonyOS) and embedded ecosystems like <strong>WeChat Mini-Programs</strong> dominate mobile commerce.</li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 2</span>
+        </div>
+        <div class="qa-question">Q1. How does the Internet work as an interconnected infrastructure?</div>
+        <div class="qa-answer">
+          The Internet operates as a global network of networks linking businesses, educational institutions, government agencies, and individuals via standardized TCP/IP protocols. Digital data is segmented into packets, addressed with IP headers, routed dynamically across fiber-optic backbones and regional Internet Exchange Points (IXPs) by routers, and reassembled at the destination host.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> The Internet is the underlying packet-switched physical and protocol network, whereas the World Wide Web is an application-layer service running on top of it.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 16</span>
+        </div>
+        <div class="qa-question">Q2. What is the difference between DHCP and DNS?</div>
+        <div class="qa-answer">
+          <strong>DHCP (Dynamic Host Configuration Protocol)</strong> operates locally when a device joins a network to automatically lease a dynamic IP address, subnet mask, default gateway, and DNS server address. <strong>DNS (Domain Name System)</strong> operates as a distributed directory service that translates human-readable domain names (e.g., <code>www.ecom-icom.hku.hk</code>) into their corresponding numeric IP addresses so packets can be routed across the Internet.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> DHCP gives your device its own IP address on a local network; DNS finds the IP address of the remote server you want to visit.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 16</span>
+        </div>
+        <div class="qa-question">Q3. What are the key differences between http:// and https://?</div>
+        <div class="qa-answer">
+          <code>http://</code> (Hypertext Transfer Protocol) transmits web requests and responses in plaintext over TCP port 80, exposing sensitive e-commerce data (passwords, credit cards, session cookies) to eavesdropping and tampering. <code>https://</code> (HTTP Secure) wraps HTTP traffic inside <strong>TLS (Transport Layer Security)</strong> over TCP port 443, providing end-to-end encryption, data integrity verification, and server authentication via digital X.509 certificates.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> HTTPS = HTTP + TLS, ensuring confidentiality, integrity, and server authenticity—mandatory for all modern e-commerce storefronts.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 20</span>
+        </div>
+        <div class="qa-question">Q4. What are the primary cloud computing service and deployment models?</div>
+        <div class="qa-answer">
+          The three primary service (delivery) models define the division of IT management responsibility: <strong>IaaS</strong> (virtualized compute, storage, and networking on a pay-as-you-go basis), <strong>PaaS</strong> (managed runtime and deployment environment for application developers), and <strong>SaaS</strong> (ready-to-use software applications delivered over the Internet). The three deployment frameworks are <strong>Public Cloud</strong> (multi-tenant third-party cloud), <strong>Private Cloud</strong> (dedicated single-organization cloud), and <strong>Hybrid Cloud</strong> (integrated public and private infrastructure).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Moving from IaaS $\to$ PaaS $\to$ SaaS trades away infrastructure control in exchange for lower operational overhead and faster deployment.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 33</span>
+        </div>
+        <div class="qa-question">Q5. What are the distinct roles of a Modem, Router, Switch, and Access Point?</div>
+        <div class="qa-answer">
+          A <strong>Modem</strong> translates ISP physical line signals (coaxial, DSL, fiber) into digital Ethernet frames. A <strong>Router</strong> connects distinct IP networks (such as a home/office LAN and the WAN) and routes IP packets between them. A <strong>Switch</strong> interconnects multiple wired devices within the same LAN, forwarding Ethernet frames using MAC addresses. A <strong>Wireless Access Point (AP)</strong> bridges Wi-Fi wireless client devices onto the wired local network.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Modem = WAN signal translation; Router = inter-network IP routing; Switch = intra-LAN wired switching; Access Point = Wi-Fi wireless bridge.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 41</span>
+        </div>
+        <div class="qa-question">Q6. Who governs the Internet and monitors its technical standards and operations?</div>
+        <div class="qa-answer">
+          No single government or corporation owns the Internet; instead, governance is distributed across specialized bodies: <strong>ICANN</strong> (coordinates domain names and IP address allocation), <strong>IETF</strong> (develops core Internet protocol standards/RFCs), <strong>W3C</strong> (develops World Wide Web standards like HTML/CSS), <strong>IAB</strong> (architectural oversight), <strong>ISOC</strong> (policy and education), <strong>IRTF</strong> (long-term research), <strong>IESG</strong> (technical management of IETF), <strong>IGF</strong> (UN multi-stakeholder policy dialogue), and <strong>NOGs</strong> (regional Network Operators Groups).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> ICANN manages names and numbers; IETF standardizes Internet protocols; W3C standardizes Web technologies.
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 44</span>
+        </div>
+        <div class="qa-question">Q7. What are the key differences between legacy HTML and HTML5, and how do HTML, CSS, JavaScript, and XML differ?</div>
+        <div class="qa-answer">
+          <strong>HTML</strong> defines webpage structure using a fixed set of markup tags, <strong>CSS</strong> controls visual styling and responsive layout, and <strong>JavaScript</strong> adds client-side dynamic interactivity. <strong>HTML5</strong> modernized HTML by introducing native audio/video playback, <code>&lt;canvas&gt;</code> graphics, semantic elements, and local storage without proprietary plugins (such as Flash). By contrast, <strong>XML</strong> uses customizable, user-defined tags designed to describe and exchange structured data rather than render visual layouts.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> HTML5 structures modern multimedia web pages natively; XML structures custom machine-readable data payloads.
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 49</span>
+        </div>
+        <div class="qa-question">Q8. Can traditional search engines like Google Search survive the rise of Generative AI?</div>
+        <div class="qa-answer">
+          Traditional search engines rank lists of blue links via keyword indexing and PageRank, monetizing through search engine marketing (SEM) ads. Conversational AI chatbots and autonomous agents (ChatGPT, Baidu Ernie, Alibaba Tongyi Qianwen, Tencent Xiaowei, Huawei Wenxin) synthesize direct answers and execute multi-step tasks in natural language, threatening search ad click-through rates while forcing search providers to integrate AI Overviews and agentic workflows.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> AI agents shift user behavior from "searching links" to "delegating tasks," reshaping e-commerce discovery and advertising models.
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 23</span>
+        </div>
+        <div class="qa-question">Q9. Why does the Hourglass Model explain the Internet's ability to scale exponentially without disruption?</div>
+        <div class="qa-answer">
+          The Hourglass Model isolates innovation at the top (Layer 4 Applications) and bottom (Layer 1 Physical Substrates) by converging on a minimal, universal standard at the narrow waist (Layer 2: <code>IPv4/IPv6</code> and <code>TCP</code>). New physical links (such as 5G or Wi-Fi 7) and new applications (such as video streaming or AI agents) can be deployed independently without requiring modifications to the rest of the protocol stack.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Decoupling layers around the narrow TCP/IP waist prevents compatibility fragmentation (unlike global electrical plug standards).
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 9–10</span>
+        </div>
+        <div class="qa-question">Q10. When should an e-commerce platform choose TCP, UDP, or QUIC at the Transport Layer?</div>
+        <div class="qa-answer">
+          <strong>TCP</strong> is required when byte-exact reliability and ordered delivery are mandatory (e.g., checkout transactions, order databases, file transfers). <strong>UDP</strong> is preferred for real-time interactive media (live commerce streams, VoIP support) where low latency outweighs occasional packet loss. <strong>QUIC</strong> (running over UDP with built-in TLS 1.3) is optimal for modern mobile web storefronts because it eliminates TCP's Head-of-Line blocking and accelerates connection establishment across fluctuating cellular/Wi-Fi networks.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> TCP guarantees reliability; UDP minimizes delay; QUIC delivers multiplexed, encrypted low-latency web transport over UDP.
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 25–27</span>
+        </div>
+        <div class="qa-question">Q11. How do Peering and Transit differ across Tier 1, Tier 2, and Tier 3 ISPs at an IXP?</div>
+        <div class="qa-answer">
+          <strong>Peering</strong> is the reciprocal, typically settlement-free exchange of traffic between networks of comparable scale (such as Tier 1 ISPs or regional Tier 2 networks) at physical <strong>Internet Exchange Points (IXPs)</strong> like HKIX. <strong>Transit</strong> is a commercial customer-provider relationship where a downstream network (e.g., a Tier 3 retail ISP or campus network) pays an upstream provider (Tier 2 or Tier 1) to carry its traffic to the rest of the global Internet.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Peers exchange traffic directly with each other at IXPs; transit customers pay upstream ISPs for full global routing reachability.
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 52</span>
+        </div>
+        <div class="qa-question">Q12. What is the core architectural promise of Web 3.0, and what are its primary technical critiques?</div>
+        <div class="qa-answer">
+          <strong>Web 3.0</strong> envisions a decentralized web built on public blockchains where data, digital identity, and monetization are controlled directly by creators and users rather than centralized Big Tech platforms. However, critics point out that current blockchain consensus mechanisms lack the throughput and low latency required to process global web-scale traffic, often forcing Web3 apps to rely on centralized RPC nodes, cloud hosting, and indexing APIs—undermining true decentralization.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Web3 targets decentralized user ownership via blockchain, but faces severe scalability limits and hidden infrastructure centralization.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
