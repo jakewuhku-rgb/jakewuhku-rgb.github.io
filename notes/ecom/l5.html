@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 5: Mobile Technology — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 5: Mobile Technology</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 5: Mobile Technology</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • Cellular Multiplexing, 1G–6G, QR/NFC/GNSS &amp; LEO Satellite Constellations</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. Channel Multiplexing (FDMA/TDMA/CDMA), Cells &amp; Handover</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scheme</th>
+                  <th>Channel Separation</th>
+                  <th>Conversation Analogy (UW)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>FDMA</strong> (Frequency Division)</td>
+                  <td>Splits spectrum into distinct frequency bands per call.</td>
+                  <td>Everyone talks in a <em>different room</em> so voices do not interfere.</td>
+                </tr>
+                <tr>
+                  <td><strong>TDMA</strong> (Time Division)</td>
+                  <td>Splits one frequency channel into sequential time slots.</td>
+                  <td>People in the <em>same room take turns</em> talking rapidly one at a time.</td>
+                </tr>
+                <tr>
+                  <td><strong>CDMA</strong> (Code Division)</td>
+                  <td>Transmits simultaneously over shared spectrum using unique orthogonal spreading codes.</td>
+                  <td>Everyone speaks a <em>different language</em> at the same time in the same room; receivers filter by language.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Cellular Hierarchy (Slide 4):</strong> <em>Macrocells</em> (wide outdoor area, fast-moving vehicles) $\to$ <em>Microcells</em> (urban streets/hotspots, slow-moving subscribers) $\to$ <em>Picocells</em> (dense in-building coverage, e.g., London Underground Tube stations).</li>
+            <li><strong>Cell Handover Condition (Slide 5):</strong> Overlapping band width $d_{x\text{-}y}$ between adjacent cells $A$ and $B$ (bounded by the <em>Handover Threshold Contour</em> and <em>Minimum Performance Contour</em>) must satisfy:
+              $$d_{x\text{-}y} \ge v_{\max} \cdot t_{\text{handover, max}}$$
+              so the fastest vehicle completes handover before signal drops below minimum performance; at triple-cell boundary <em>curvilinear triangle $z$</em>, the mobile has a choice of 3 cells.</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. Cellular Evolution Matrix: 1G $\to$ 5G $\to$ 6G</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>1G–3G Legacy</th>
+                  <th>4G (2010s)</th>
+                  <th>5G (2020s)</th>
+                  <th>6G (Vision)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Peak Download</strong></td>
+                  <td>1G: $2\text{ Kbps}$<br>2G: $384\text{ Kbps}$<br>3G: $56\text{ Mbps}$</td>
+                  <td>$1\text{ Gbps}$</td>
+                  <td>$10\text{–}20\text{ Gbps}$</td>
+                  <td>$&gt; 100\text{ Gbps}$</td>
+                </tr>
+                <tr>
+                  <td><strong>User Exp. Rate</strong></td>
+                  <td>Kbps to low Mbps</td>
+                  <td>Tens of Mbps</td>
+                  <td>$1\text{ Gbps}$</td>
+                  <td>$&gt; 10\text{ Gbps}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Latency (Delay)</strong></td>
+                  <td>2G: $629\text{ ms}$<br>3G: $212\text{ ms}$</td>
+                  <td>$60\text{–}98\text{ ms}$</td>
+                  <td>$&lt; 1\text{–}5\text{ ms}$</td>
+                  <td>$&lt; 1\text{ ms}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Base Stations / Channels</strong></td>
+                  <td>Large macro towers</td>
+                  <td>Cell towers; $20\text{ MHz}$ OFDM</td>
+                  <td>Small cells; $100\text{–}800\text{ MHz}$ OFDM</td>
+                  <td>Sub-THz / AI-native ubiquitous cells</td>
+                </tr>
+                <tr>
+                  <td><strong>Connection / Traffic Density</strong></td>
+                  <td>Low voice/data density</td>
+                  <td>$200\text{–}400$ users/cell</td>
+                  <td>$100\times$ 4G ($1\text{M}/\text{km}^2$, $10\text{ Tb/s/km}^2$)</td>
+                  <td>$&gt; 10\text{M}/\text{km}^2$, $&gt; 100\text{ Tb/s/km}^2$</td>
+                </tr>
+                <tr>
+                  <td><strong>Mobility, Reliability &amp; Positioning</strong></td>
+                  <td>Basic voice handover</td>
+                  <td>Standard road mobility</td>
+                  <td>$350\text{ km/h}$; $99.9\%$; Meter-level; $-120\text{ dBm}$</td>
+                  <td>$&gt; 1000\text{ km/h}$; $&gt; 99.999\%$; <strong>Centimeter-level</strong>; $&lt; -130\text{ dBm}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Proximity, Identification &amp; Geolocation Technologies</div>
+          <ul>
+            <li><strong>QR Code (Quick Response Code):</strong> Standardized under <code>ISO/IEC 18004:2006</code> (and 2022 revisions); patented yet licensed free of charge; originally invented for automotive/industrial tracking before becoming ubiquitous in mobile payments and Alibaba's <em>New Retail</em> O2O workflows.
+              <ul>
+                <li><em>Structural Elements (Version 4 = $29\times 29$ modules; Version 7 shown):</em> (1) Version info, (2) Format info, (3) Data &amp; Reed-Solomon error correction keys, (4) Required patterns (<em>Position</em>, <em>Alignment</em>, <em>Timing</em>), (5) <em>Quiet zone</em> border.</li>
+              </ul>
+            </li>
+            <li><strong>NFC &amp; RFID:</strong> <em>Near Field Communication</em> &amp; <em>Radio Frequency Identification</em>. High accuracy for contactless payments &amp; smart tags (+), ultra-low sticker cost (+), but lacks universal device support (-), limited to $\approx 20\text{ cm}$ ($7.9\text{ in}$) range (-), and consumes high battery power (-).</li>
+            <li><strong>GNSS — GPS (US) &amp; BeiDou / BDS (China, 北斗):</strong> Enables geo-location and geo-fencing (+), widely available (+), but fails indoors (-), drains battery rapidly (-), and raises continuous location-tracking privacy concerns (+/-).</li>
+            <li><strong>3 Obstacles to Ambient Awareness (Slide 18):</strong> (1) <em>Mobile device power</em> (battery rationing against power-hungry GNSS/radio calls), (2) <em>Privacy fears</em> over continuous tracking vs. perceived user benefit, (3) <em>Network constraints</em> (bandwidth, congestion, processing speed).</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. Satellite Orbits (GEO / MEO / LEO) &amp; Starlink Link Architecture</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Orbit Regime</th>
+                  <th>Altitude</th>
+                  <th>Latency</th>
+                  <th>Primary Applications</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>GEO</strong> (Geostationary)</td>
+                  <td>$35,800\text{ km}$</td>
+                  <td>Medium ($\sim 500+\text{ ms}$)</td>
+                  <td>Satellite TV broadcast, fixed regional relay.</td>
+                </tr>
+                <tr>
+                  <td><strong>MEO</strong> (Medium Earth Orbit)</td>
+                  <td>$5,000\text{–}12,000\text{ km}$</td>
+                  <td>Low</td>
+                  <td>Global navigation constellations (GPS, BeiDou).</td>
+                </tr>
+                <tr>
+                  <td><strong>LEO</strong> (Low Earth Orbit)</td>
+                  <td>$500\text{–}1,500\text{ km}$</td>
+                  <td><strong>Very Low</strong> ($\sim 20\text{–}40\text{ ms}$)</td>
+                  <td>Broadband Internet, data, voice, navigation (<strong>Starlink, Qianfan, Guo Wang, Kuiper, OneWeb</strong>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Starlink RF Link Architecture (Slide 22):</strong> Operates across <code>Ku</code>, <code>Ka</code>, and <code>V</code> bands using RF filters and electrically steered phased-array user dishes:
+              <ul>
+                <li><em>User Terminal $\leftrightarrow$ LEO Satellite:</em> Forward downlink (SC-TDM) $10.7\text{–}12.7\text{ GHz}$; Reverse uplink (SC-FDMA) $14.0\text{–}14.5\text{ GHz}$.</li>
+                <li><em>LEO Satellite $\leftrightarrow$ Ground Station (Fiber to Cloud):</em> Forward uplink (SC-TDM) $27.5\text{–}30.0\text{ GHz}$; Reverse downlink (SC-FDMA) $17.8\text{–}19.3\text{ GHz}$.</li>
+              </ul>
+            </li>
+            <li><strong>5G Convergence Role:</strong> Complements terrestrial DSL, fiber, and cellular towers by providing long-range broadband coverage without physical trenching constraints (disaster rescue, remote/maritime/aviation, emergency resilience).</li>
+          </ul>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+          <div class="card-title">5. Starlink Economics, Generations &amp; Global Space Stats</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Starlink Gen</th>
+                  <th>Mass</th>
+                  <th>Capacity / Sat</th>
+                  <th>Launch Batch</th>
+                  <th>Total / Launch</th>
+                  <th>Cost / Mbps</th>
+                  <th>Direct-to-Cell</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>V1.5</strong> (Launched)</td>
+                  <td>$306\text{ kg}$</td>
+                  <td>$15\text{ Gbps}$</td>
+                  <td>$60$ / Falcon 9</td>
+                  <td>$0.9\text{ Tbps}$</td>
+                  <td>$\$53/\text{Mbps}$</td>
+                  <td>No</td>
+                </tr>
+                <tr>
+                  <td><strong>V2 mini</strong> (Launched)</td>
+                  <td>$800\text{ kg}$</td>
+                  <td>$60\text{ Gbps}$</td>
+                  <td>$21$ / Falcon 9</td>
+                  <td>$1.3\text{ Tbps}$</td>
+                  <td>$\$35/\text{Mbps}$</td>
+                  <td>Yes (select)</td>
+                </tr>
+                <tr>
+                  <td><strong>V2 Starship</strong> (Filed)</td>
+                  <td>$2,000\text{ kg}$</td>
+                  <td>$170\text{ Gbps}$</td>
+                  <td>$50$ / Starship</td>
+                  <td>$8.5\text{ Tbps}$</td>
+                  <td><strong>$\$9/\text{Mbps}$</strong></td>
+                  <td><strong>Yes</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Starlink Growth &amp; Pricing (2025–2026):</strong> Grew from $1\text{M}$ subscribers (Dec 2022) $\to$ $5\text{M}$ (Feb 2025) $\to$ $7\text{M}$ (Aug 2025); $10,302$ active satellites by Apr 2026 ($15,000$ FCC-approved; up to $42,000$ filed). UK Service Plans (Sept 2026): <em>Residential</em> $£40\text{–}£80/\text{mo}$; <em>Roam</em> $£55\text{ (100GB)}$ or $£100/\text{mo (Unlimited)}$.</li>
+            <li><strong>Global Satellite Landscape (2025):</strong> US leads with $8,530$ satellites, followed by Russia ($1,559$), China ($906$), UK ($763$), Japan ($203$), India ($136$), France ($100+$). Operational satellites (~$11,700$ by Sept 2025) are dominated by Communications ($63\%$) and Earth Observation ($22.1\%$).</li>
+          </ul>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card full-width">
+          <div class="card-title">6. Competing Mega-Constellations (2026 Comparison)</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Constellation</th>
+                  <th>Operator / Country</th>
+                  <th>Active Satellites (Apr 2026)</th>
+                  <th>Planned Constellation Size</th>
+                  <th>Strategic Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Starlink</strong></td>
+                  <td>SpaceX (USA)</td>
+                  <td>$10,302$ ($8,483$ in Sept 2025)</td>
+                  <td>$15,000$ approved (up to $42,000$ filed)</td>
+                  <td>Global consumer/enterprise broadband, Roam, direct-to-mobile.</td>
+                </tr>
+                <tr>
+                  <td><strong>Qianfan (千帆 / G60)</strong></td>
+                  <td>SSST (China)</td>
+                  <td>$127$ ($90$ in Sept 2025)</td>
+                  <td>$15,000$</td>
+                  <td>Commercial LEO broadband mega-constellation rivaling Starlink.</td>
+                </tr>
+                <tr>
+                  <td><strong>Xingwang / Guo Wang (国网)</strong></td>
+                  <td>CSNC / China SatNet (China)</td>
+                  <td>$186$</td>
+                  <td>$13,000$</td>
+                  <td>National sovereign LEO internet infrastructure (Belt &amp; Road / Africa coverage).</td>
+                </tr>
+                <tr>
+                  <td><strong>Project Kuiper</strong></td>
+                  <td>Amazon (USA)</td>
+                  <td>$239$</td>
+                  <td>$3,236$</td>
+                  <td>AWS cloud-integrated global consumer and enterprise connectivity.</td>
+                </tr>
+                <tr>
+                  <td><strong>OneWeb</strong></td>
+                  <td>Eutelsat (UK / Europe)</td>
+                  <td>$654$ (Phase 1 completed)</td>
+                  <td>$654+$</td>
+                  <td>Enterprise, aviation, maritime, and government backhaul connectivity.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. Cellular Radio Principles: Multiplexing, Cell Topology &amp; Handover</h2>
+          <span class="slide-pill">Slides 1–5</span>
+        </div>
+        <p>Mobile wireless networks enable multiple simultaneous subscribers to share limited radio frequency (RF) spectrum without mutual interference through three foundational channel-access methods:</p>
+        <ul>
+          <li><strong>FDMA (Frequency Division Multiple Access):</strong> Divides total bandwidth into separate non-overlapping frequency channels—analogous to assigning every conversation to a separate physical room.</li>
+          <li><strong>TDMA (Time Division Multiple Access):</strong> Allows multiple users to share a single frequency channel by dividing time into rapid recurring time slots—analogous to people in the same room taking turns speaking quickly.</li>
+          <li><strong>CDMA (Code Division Multiple Access):</strong> Allows all users to transmit simultaneously across the entire frequency band at the same time by encoding each call with a unique orthogonal spreading code—analogous to everyone speaking a different language in the same room while the receiver filters out every language except the intended one.</li>
+        </ul>
+        <div class="sub-heading">Geographic Cell Layout &amp; Handover Engineering</div>
+        <p>Radio coverage is tessellated into overlapping cells scaled to subscriber density and velocity: large <strong>macrocells</strong> serve fast-moving vehicles across wide areas, medium <strong>microcells</strong> serve slower urban pedestrians, and tiny <strong>picocells</strong> deliver high-capacity in-building coverage (such as underground subway stations).</p>
+        <p>As a mobile user moves from Cell $A$ to Cell $B$, the network executes a <strong>cell handover</strong> within the overlap zone bounded by the <em>Handover Threshold Contour</em> and the <em>Minimum Performance Contour</em>. The physical width of this overlap band ($x\text{-}y$) must be wide enough for the fastest-moving vehicle to complete signaling handover before dropping out of Cell $A$'s coverage. At the triple intersection of three cells (<em>curvilinear triangle $z$</em>), the handset can select among three candidate base stations.</p>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Evolution of Mobile Generations: 1G through 5G and 6G Vision</h2>
+          <span class="slide-pill">Slides 6–10</span>
+        </div>
+        <p>Mobile cellular standards have evolved roughly once per decade from analog voice to ultra-dense, AI-native wireless fabrics:</p>
+        <ul>
+          <li><strong>1G (1980s) &amp; 2G (1990s):</strong> Analog voice at $\sim 2\text{ Kbps}$ (1G) transitioned to digital voice/SMS at $384\text{ Kbps}$ with $629\text{ ms}$ latency (2G).</li>
+          <li><strong>3G (2000s) &amp; 4G (2010s):</strong> Mobile broadband emerged in 3G ($56\text{ Mbps}$, $212\text{ ms}$ latency) and matured in 4G LTE ($1\text{ Gbps}$ peak download, $60\text{–}98\text{ ms}$ latency, $20\text{ MHz}$ OFDM channels, $200\text{–}400$ users per macro cell tower).</li>
+          <li><strong>5G (2020s):</strong> Delivers $10\text{–}20\text{ Gbps}$ peak download speeds ($1\text{ Gbps}$ user experience), $&lt; 1\text{–}5\text{ ms}$ latency, wide $100\text{–}800\text{ MHz}$ OFDM channels, dense <strong>small-cell</strong> deployments supporting $100\times$ higher connection density ($1\text{ million devices}/\text{km}^2$), and specialized underground deployments (e.g., London Underground Piccadilly line rollout).</li>
+          <li><strong>6G Vision (2030s):</strong> Targets $&gt; 100\text{ Gbps}$ peak rates ($&gt; 10\text{ Gbps}$ user experience), $&gt; 100\text{ Tb/s/km}^2$ traffic density, $&gt; 10\text{ million devices}/\text{km}^2$, sub-millisecond ($&lt; 1\text{ ms}$) delay, extreme mobility ($&gt; 1000\text{ km/h}$), $&gt; 99.999\%$ reliability, $&gt; 10\times$ energy efficiency over 5G, and <strong>centimeter-level positioning precision</strong> (versus meter-level in 5G).</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. Enabling M-Commerce Technologies: QR Codes, NFC/RFID, GNSS &amp; Ambient Awareness</h2>
+          <span class="slide-pill">Slides 11–18</span>
+        </div>
+        <p>Beyond cellular connectivity, mobile commerce relies on short-range identification and satellite positioning sensors:</p>
+        <ul>
+          <li><strong>QR Codes (<code>ISO/IEC 18004</code>):</strong> Two-dimensional matrix barcodes originally designed for industrial component tracking that became the backbone of mobile payments and Alibaba's <em>New Retail</em> O2O ecosystem because they are patent-free to use and instantly readable by any smartphone camera. A QR matrix encodes version/format metadata, data and Reed-Solomon error-correction keys, position/alignment/timing patterns, and a surrounding quiet zone.</li>
+          <li><strong>NFC &amp; RFID:</strong> Enable high-accuracy tap-to-pay transactions and ultra-cheap inventory tags, constrained by a $\sim 20\text{ cm}$ ($7.9\text{ in}$) read range, incomplete hardware support across older devices, and power draw.</li>
+          <li><strong>GPS &amp; BeiDou (BDS / 北斗):</strong> Global Navigation Satellite Systems (with China's completed BeiDou-3 constellation rivaling US GPS) power location-based services, geo-location, and geo-fencing, though signals cannot penetrate indoor structures and drain device batteries.</li>
+        </ul>
+        <div class="callout warn">
+          <span class="callout-title">Three Obstacles to Ambient Awareness (Slide 18)</span>
+          1. <strong>Mobile Device Power:</strong> Continuous GPS/BDS polling and cellular data calls rapidly deplete batteries, forcing users to ration power.<br>
+          2. <strong>Privacy Concerns:</strong> Users resist continuous location tracking unless clear tangible value outweighs privacy loss.<br>
+          3. <strong>Network Constraints:</strong> Wireless bandwidth limits, peak congestion, and edge processing latency constrain real-time context awareness.
+        </div>
+      </article>
+
+      <!-- Chapter 4 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>4. Satellite Orbits, Starlink Engineering &amp; LEO Mega-Constellation Race</h2>
+          <span class="slide-pill">Slides 19–36</span>
+        </div>
+        <p>Satellite communications complement terrestrial fiber, DSL, and 5G networks by providing borderless connectivity over oceans, rural regions, disaster zones, and conflict areas (such as Starlink's critical role in Ukraine).</p>
+        <ul>
+          <li><strong>Orbital Regimes (GEO vs. MEO vs. LEO):</strong> <em>GEO satellites</em> orbit at $35,800\text{ km}$ (stationary relative to Earth, medium latency, used for satellite TV); <em>MEO satellites</em> orbit at $5,000\text{–}12,000\text{ km}$ (low latency, used for GPS/BDS); <em>LEO satellites</em> orbit at $500\text{–}1,500\text{ km}$, achieving <strong>very low latency</strong> suitable for interactive Internet, voice, and mobile backhaul.</li>
+          <li><strong>Starlink End-to-End Link Architecture:</strong> Electrically steered phased-array user dishes communicate with overhead LEO satellites via <code>Ku/Ka/V</code> bands ($10.7\text{–}12.7\text{ GHz}$ SC-TDM downlink; $14.0\text{–}14.5\text{ GHz}$ SC-FDMA uplink), while satellites relay traffic to fiber-connected ground stations ($27.5\text{–}30\text{ GHz}$ uplink; $17.8\text{–}19.3\text{ GHz}$ downlink).</li>
+          <li><strong>Starlink Scale, Unit Economics &amp; Rivals:</strong> Launched in 2019, Starlink scaled to $10,302$ active satellites and $7\text{M}+$ subscribers across $60+$ countries by 2025–2026. Transitioning from Starlink V1.5 ($15\text{ Gbps}/\text{sat}$, $\$53/\text{Mbps}$) to V2 mini ($60\text{ Gbps}/\text{sat}$, $\$35/\text{Mbps}$) and Starship-launched V2 ($170\text{ Gbps}/\text{sat}$, $\$9/\text{Mbps}$ with direct-to-mobile support) slashes bandwidth unit costs by over $80\%$. Meanwhile, major rivals are scaling rapidly—including China's <strong>Qianfan (千帆, 15,000 planned)</strong> and <strong>Guo Wang / Xingwang (国网, 13,000 planned)</strong>, Amazon's <strong>Project Kuiper (3,236 planned)</strong>, and Eutelsat's <strong>OneWeb (654 completed)</strong>—driving annual global satellite launches to nearly $2,900$ objects/year and creating visible satellite trails in astronomical night-sky observations.</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 3</span>
+        </div>
+        <div class="qa-question">Q1. How do FDMA, TDMA, and CDMA prevent interference among mobile phone calls?</div>
+        <div class="qa-answer">
+          <strong>FDMA (Frequency Division Multiple Access)</strong> assigns each call its own dedicated frequency band (like speaking in separate rooms). <strong>TDMA (Time Division Multiple Access)</strong> divides a single frequency channel into rapid, sequential time slots so users take turns transmitting (like taking turns talking fast in one room). <strong>CDMA (Code Division Multiple Access)</strong> lets all users transmit simultaneously across the entire frequency spectrum by encoding each signal with a unique orthogonal code (like speaking different languages in the same room so receivers filter out all other languages).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> FDMA separates by frequency, TDMA separates by time slot, and CDMA separates by unique orthogonal spreading codes.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 8</span>
+        </div>
+        <div class="qa-question">Q2. What are the key technical differences between 4G and 5G networks?</div>
+        <div class="qa-answer">
+          <strong>4G</strong> uses macro cell towers with $20\text{ MHz}$ OFDM channels, delivering up to $1\text{ Gbps}$ download speeds, $60\text{–}98\text{ ms}$ latency, and $200\text{–}400$ users per cell. <strong>5G</strong> deploys dense <strong>small cells</strong> with wide $100\text{–}800\text{ MHz}$ OFDM channels, achieving $10\text{–}20\text{ Gbps}$ peak download speeds, sub-$5\text{ ms}$ ($&lt;1\text{ ms}$ theoretical) latency, and $100\times$ greater connection density ($1\text{ million devices}/\text{km}^2$).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> 5G achieves $10\text{–}20\times$ higher throughput, $100\times$ device density, and sub-$5\text{ ms}$ latency via small cells and wide $100\text{–}800\text{ MHz}$ channels.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 10</span>
+        </div>
+        <div class="qa-question">Q3. How will 6G capabilities advance beyond 5G across speed, latency, mobility, and positioning?</div>
+        <div class="qa-answer">
+          Compared to 5G, <strong>6G</strong> targets peak data rates exceeding $100\text{ Gbps}$ (vs. $10\text{–}20\text{ Gbps}$ in 5G), user experience rates $&gt; 10\text{ Gbps}$ (vs. $1\text{ Gbps}$), connection density $&gt; 10\text{ million}/\text{km}^2$ ($10\times$ 5G), sub-millisecond delay ($&lt; 1\text{ ms}$), mobility above $1,000\text{ km/h}$ (vs. $350\text{ km/h}$), $&gt; 99.999\%$ reliability, $&gt; 10\times$ energy efficiency, and <strong>centimeter-level positioning precision</strong> (improving upon 5G's meter-level accuracy).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> 6G pushes wireless into $&gt;100\text{ Gbps}$ speeds, $&gt;1,000\text{ km/h}$ aerial/high-speed mobility, and centimeter-level spatial sensing.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 11</span>
+        </div>
+        <div class="qa-question">Q4. QR Codes were originally designed for industrial manufacturing—how did they become ubiquitous in mobile commerce?</div>
+        <div class="qa-answer">
+          Originally invented as a 2D barcode for tracking automotive parts, the <strong>QR Code</strong> (standardized as <code>ISO/IEC 18004</code>) was released under a <strong>patent-free license</strong>. As smartphones integrated high-resolution cameras and ubiquitous mobile data, merchants and super-apps (such as Alipay and WeChat) adopted QR codes as a zero-hardware-cost bridge linking physical storefronts, restaurant tables, and transit gates directly to digital payments and O2O apps.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Open royalty-free standardization + ubiquitous smartphone cameras turned an industrial barcode into the universal O2O payment interface.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 18</span>
+        </div>
+        <div class="qa-question">Q5. What are the three primary obstacles to ambient awareness in mobile applications, and does continuous location tracking always provide a net benefit?</div>
+        <div class="qa-answer">
+          The three main obstacles are: (1) <strong>Mobile device power</strong> (GPS/BDS and continuous background network polling drain battery rapidly, causing users to disable radios); (2) <strong>Privacy concerns</strong> (users object to pervasive surveillance unless clear personalized value outweighs privacy risk); and (3) <strong>Network limitations</strong> (wireless bandwidth caps, congestion, and processing latency). Continuous tracking only delivers a positive cost-benefit when contextual relevance directly solves an immediate user task (e.g., turn-by-turn navigation or ride-hailing).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Ambient mobile services must balance battery drain, network overhead, and user privacy against clear, immediate utility.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 21</span>
+        </div>
+        <div class="qa-question">Q6. How does Starlink complement terrestrial 5G, fiber, and DSL networks?</div>
+        <div class="qa-answer">
+          Terrestrial DSL, fiber-optic cables, and cellular towers require costly physical trenching and dense ground infrastructure, leaving rural, mountainous, maritime, and disaster-struck areas unserved. <strong>Starlink's LEO satellite constellation</strong> provides long-range, borderless broadband coverage without terrestrial physical constraints—complementing 5G convergence for remote connectivity, emergency disaster warning/rescue, and direct-to-cell fallback.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> LEO satellites extend broadband and 5G reach into unserved remote, maritime, and disaster zones without ground fiber trenching.
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 4–5</span>
+        </div>
+        <div class="qa-question">Q7. Why must cell overlap distance $x\text{-}y$ be engineered around vehicle speed and handover latency, and what happens in curvilinear triangle $z$?</div>
+        <div class="qa-answer">
+          During a cell handover, the handset must measure pilot signal strengths, coordinate with the base station controller, and switch channels while inside the overlap zone where both cells exceed the <em>Minimum Performance Contour</em>. If a fast-moving vehicle traverses distance $x\text{-}y$ faster than the handover signaling duration ($d_{x\text{-}y} &lt; v_{\max} \cdot t_{\text{handover}}$), the call drops. In the central <strong>curvilinear triangle $z$</strong> where three circular cells overlap, the mobile terminal can select among <strong>three candidate cells</strong> based on signal quality and load.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Cell overlap width must exceed $\text{Max Vehicle Speed} \times \text{Max Handover Time}$ to prevent dropped calls on highways and high-speed rail.
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 13–16</span>
+        </div>
+        <div class="qa-question">Q8. Compare QR Codes, NFC/RFID, and GPS/BeiDou across range, indoor capability, hardware cost, and e-commerce use cases.</div>
+        <div class="qa-answer">
+          <strong>QR Codes</strong> work indoors and outdoors at near-zero print cost via any smartphone camera, ideal for merchant-presented or customer-presented payments and O2O menus. <strong>NFC/RFID</strong> operates within $\sim 20\text{ cm}$ via radio coupling, offering instant tap-to-pay convenience and item-level supply-chain tracking, though requiring dedicated NFC/RFID chips and battery power. <strong>GPS/BeiDou (BDS)</strong> provides global outdoor meter-level positioning for delivery logistics, ride-hailing, and geo-fenced ads, but fails indoors and consumes high battery power.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> QR = zero-cost optical O2O; NFC/RFID = $20\text{ cm}$ tap payments &amp; inventory tags; GPS/BDS = global outdoor geo-fencing.
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 19–20, 22</span>
+        </div>
+        <div class="qa-question">Q9. Why did SpaceX choose Low Earth Orbit (LEO) at $500\text{–}1,500\text{ km}$ instead of Geostationary Orbit (GEO) at $35,800\text{ km}$ for Starlink?</div>
+        <div class="qa-answer">
+          Signal propagation delay scales directly with orbital altitude ($t = 2d/c$). A round-trip to a <strong>GEO satellite</strong> at $35,800\text{ km}$ incurs $\sim 500+\text{ ms}$ of physical latency, degrading real-time web browsing, VoIP, video calls, and cloud apps. Placing <strong>LEO satellites</strong> $25\times$ to $70\times$ closer ($500\text{–}1,500\text{ km}$) cuts latency to $\sim 20\text{–}40\text{ ms}$ and reduces path loss, though it requires thousands of fast-moving satellites and electrically steered phased-array dishes to maintain continuous coverage.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> LEO sacrifices single-satellite footprint (requiring mega-constellations) to achieve fiber-like low latency and high throughput.
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 27–36</span>
+        </div>
+        <div class="qa-question">Q10. What strategic and geopolitical factors are driving China's Qianfan (千帆) and Guo Wang (国网) LEO constellations alongside Starlink?</div>
+        <div class="qa-answer">
+          Starlink's rapid scale ($10,302$ active satellites by Apr 2026), dramatic bandwidth cost reduction ($\$53/\text{Mbps}$ on V1.5 down to $\$9/\text{Mbps}$ on Starship V2), and demonstrated strategic utility in conflicts like Ukraine have made LEO mega-constellations vital digital infrastructure. In response, China is deploying commercial <strong>Qianfan (15,000 satellites)</strong> and national <strong>Guo Wang / Xingwang (13,000 satellites)</strong> to secure orbital/spectrum slots, ensure sovereign communications resilience, and extend Digital Silk Road broadband coverage across developing markets such as Africa.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> LEO mega-constellations have become strategic global infrastructure—combining low-cost broadband economics with sovereign digital sovereignty.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
