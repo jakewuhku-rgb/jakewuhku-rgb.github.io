@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 8: NFT, IoT, VR/AR and Metaverse — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 8: NFT, IoT, VR/AR and Metaverse</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 8: NFT, IoT, VR/AR and Metaverse</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–2027) • Prof. Paul Cheung (HKU) • Non-Fungible Tokens, Three IoT Worlds &amp; Demographics, VR/AR/MR Continuum &amp; Metaverse Outlook</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. Non-Fungible Tokens (NFTs): Core Mechanics &amp; Market Cases</div>
+          <ul>
+            <li><strong>Fungible vs. Non-Fungible:</strong> <em>Fungible</em> assets ($\$10$ banknote, $1\text{ BTC}$, $1\text{ ETH}$) are mutually interchangeable on a $1:1$ basis without losing value. <em>Non-Fungible Tokens (NFTs)</em> are unique cryptographic tokens stored on a public blockchain acting as immutable certificates of ownership/authenticity for specific digital or physical items.</li>
+            <li><strong>Five Architectural Pillars of NFTs (Slide 5):</strong>
+              <ol>
+                <li><strong>Blockchain Technology:</strong> Distributed ledger recording and verifying ownership transfers.</li>
+                <li><strong>Unique Identifier &amp; Metadata:</strong> Immutable on-chain token ID distinguishing each token from every other token.</li>
+                <li><strong>Proof of Ownership:</strong> Transparent, publicly verifiable digital certificate of authenticity.</li>
+                <li><strong>Non-Interchangeability:</strong> Cannot be swapped $1:1$ like identical currency units.</li>
+                <li><strong>Minting:</strong> Converting a digital file/asset into a crypto collectible recorded on-chain.</li>
+              </ol>
+            </li>
+            <li><strong>Landmark NFT Valuation &amp; Volatility Cases:</strong>
+              <ul>
+                <li><em>Physical Celebrity Memorabilia Benchmark:</em> Michael Jackson's May 16, 1983 Motown 25th Anniversary Moonwalk glove sold for $€297,000$.</li>
+                <li><em>CryptoKitties (2017, Ethereum):</em> Early viral NFT game where a single digital cat sold for $\text{US}\$170,000$.</li>
+                <li><em>Beeple (Mike Winkelmann):</em> <code>Everydays — The First 5000 Days</code> ($21,069 \times 21,069\text{ px}$, $316,939,910\text{ bytes}$) sold at Christie's in March 2021 for <strong>$\$69\text{ million}$</strong> (project continued to $7,075$ consecutive days by Sept 2026); <code>Crossroads</code> sold for $\text{US}\$6.6\text{M}$ (Feb 2021).</li>
+                <li><em>Mad Dog Jones — "Replicator" (2021):</em> Dynamic NFT generating new child NFTs every $28\text{ days}$, yielding $180\text{–}220$ distinct resaleable NFTs.</li>
+                <li><em>Speculative Collapse Case:</em> Crypto entrepreneur Sina Estavi bought Jack Dorsey's first tweet NFT (<code>just setting up my twttr</code>) for <strong>$\$2.9\text{M}$</strong> (March 2021), but top resale bid plunged to <strong>$\$6,800$</strong> by April 2022 ($-99.77\%$ loss).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. Internet of Things (IoT): Three "Worlds" &amp; Strategic Sectors</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>IoT "World"</th>
+                  <th>Core Mechanism</th>
+                  <th>Data Access &amp; Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Tagging World</strong></td>
+                  <td>Identifying physical objects via attached identifiers (e.g., <code>RFID</code> tags, barcodes).</td>
+                  <td>Looks up object metadata from a database or Web using its ID (e.g., parcel tracking).</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Sensor World</strong></td>
+                  <td>Sensing external physical properties of things via external sensors.</td>
+                  <td><em>"Second-hand" access</em> to external properties (temperature, motion, parking occupancy).</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Embedded Systems World</strong></td>
+                  <td>Reading data from smart objects equipped with onboard compute &amp; storage.</td>
+                  <td><em>"First-hand" access</em> to internal device state (industrial machines, smart appliances, vehicles).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Six Strategic IoT Application Domains (Slide 14):</strong>
+              <ol>
+                <li><strong>Transport:</strong> Connected cars &amp; smart traffic (in San Francisco, $20\text{–}30\%$ of urban traffic congestion comes from drivers searching for parking).</li>
+                <li><strong>Healthcare &amp; Aging Demographics (Population 65+, World Bank 2018):</strong> Japan ($28\%$), EU ($20\%$), UK ($18\%$), Hong Kong ($17\%$), US ($16\%$), China ($11\%$), World ($9\%$), India ($6\%$) $\implies$ drives remote patient monitoring &amp; eldercare IoT.</li>
+                <li><strong>Energy</strong> (smart grids), <strong>Agriculture</strong> (precision farming), <strong>Buildings</strong> (HVAC/lighting automation), and <strong>Smart Cities</strong>.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Extended Reality Continuum: VR vs. AR vs. MR</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Virtual Reality (VR)</th>
+                  <th>Augmented Reality (AR)</th>
+                  <th>Mixed Reality (MR)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Environment</strong></td>
+                  <td>100% synthetic digital world replacing physical view.</td>
+                  <td>Real-world physical view with digital graphics/text layered on top.</td>
+                  <td>Real-world physical view with spatially anchored, interactive digital objects.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hardware &amp; Tracking</strong></td>
+                  <td>Enclosed headset with $360^\circ$ head-tracking display.</td>
+                  <td>Smartphones/laptops (no headset needed) or AR glasses (HoloLens).</td>
+                  <td>Spatial-computing headsets with hand/eye/environment depth sensors.</td>
+                </tr>
+                <tr>
+                  <td><strong>User Interaction</strong></td>
+                  <td>Immersed inside virtual scene.</td>
+                  <td>Passive visual overlay onto real scene.</td>
+                  <td><strong>Direct physical/gesture interaction</strong> with augmented virtual objects.</td>
+                </tr>
+                <tr>
+                  <td><strong>Examples</strong></td>
+                  <td>VR gaming, virtual property tours, flight simulators.</td>
+                  <td><em>Pok&eacute;mon GO</em>, Hangzhou Asian Games (Oct 2023), <em>Google Translate</em> camera overlay.</td>
+                  <td>Interactive 3D product fitting, collaborative engineering design.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. The Metaverse: Definitions, Gartner Timeline &amp; Commercial Reality</div>
+          <ul>
+            <li><strong>Three Definitions of Metaverse (Slide 18):</strong>
+              <ul>
+                <li><em>Science Fiction:</em> Hypothetical single, universal, immersive iteration of the Internet enabled by VR/AR headsets.</li>
+                <li><em>Colloquial Usage:</em> Network of 3D virtual worlds focused on social and economic connection.</li>
+                <li><em>Scientific Research (Ritterbusch &amp; Teichmann, IEEE Access 2023):</em> A 3D online environment where users represented by <strong>avatars</strong> interact in virtual spaces decoupled from the physical world.</li>
+              </ul>
+            </li>
+            <li><strong>Hype vs. Reality Assessment (Slide 20):</strong>
+              <ul>
+                <li><strong>Gartner Horizon:</strong> Projected to take <strong>$&gt; 10\text{ years}$</strong> to reach the mature "Plateau of Productivity"—meaning commercial timelines remain uncertain and susceptible to dot-com style investment hype (akin to early-2000s portals like <code>Tom.com</code>).</li>
+                <li><strong>Hardware Form-Factor Bottleneck:</strong> Bulky VR goggles/headgear are mass-market non-starters; mainstream consumer adoption hinges on lightweight, socially acceptable <strong>smart glasses</strong> (e.g., Apple Glasses, Google Glasses).</li>
+                <li><strong>Targeted Vertical Niches (Not a Universal Internet Replacement):</strong> Most viable in specialized B2C/B2B domains requiring spatial visualization—<strong>real estate</strong>, <strong>virtual try-on/fitting retail</strong>, <strong>furniture placement</strong>, and <strong>education/training</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. Non-Fungible Tokens (NFTs): Digital Scarcity, Minting &amp; Market Bubbles</h2>
+          <span class="slide-pill">Slides 1–11</span>
+        </div>
+        <p>Collectors have long paid premiums for unique physical artifacts—such as Michael Jackson's crystal-studded glove from the May 16, 1983 Motown 25th Anniversary Moonwalk performance, which fetched <strong>€297,000</strong>. <strong>Non-Fungible Tokens (NFTs)</strong> extend verifiable uniqueness and provenance to digital assets by recording an immutable unique identifier and ownership certificate on a public blockchain.</p>
+        <div class="sub-heading">How NFTs Operate &amp; Landmark Valuation Cases</div>
+        <p>Unlike <em>fungible</em> tokens (such as Bitcoin or a $\$10$ bill, where any unit is interchangeable with another), each NFT is minted with unique on-chain metadata proving authenticity and chain of custody. Early milestones included Ethereum-based <strong>CryptoKitties (2017)</strong> selling for up to $\text{US}\$170,000$, followed by the 2021 boom: digital artist <strong>Beeple</strong> sold <code>Everydays — The First 5000 Days</code> for <strong>$\$69\text{ million}$</strong> at Christie's (March 2021) and <code>Crossroads</code> for $\text{US}\$6.6\text{M}$ (February 2021), while Mad Dog Jones' programmable <code>Replicator</code> generated a new NFT every 28 days (up to 180–220 tokens).</p>
+        <div class="callout warn">
+          <span class="callout-title">Liquidity &amp; Speculative Risk Lesson (Jack Dorsey's First Tweet)</span>
+          Because each NFT is non-fungible, price discovery depends entirely on thin secondary collector demand. When crypto entrepreneur Sina Estavi paid <strong>$\$2.9\text{ million}$</strong> in March 2021 for the NFT of Twitter CEO Jack Dorsey's first tweet, his attempt to resell it in April 2022 attracted a highest bid of just <strong>$\$6,800$</strong>—illustrating extreme illiquidity and speculative bubble risk.
+        </div>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Internet of Things (IoT): Tagging, Sensor &amp; Embedded Worlds</h2>
+          <span class="slide-pill">Slides 12–15</span>
+        </div>
+        <p>Inspired by ambient awareness in nature, the <strong>Internet of Things (IoT)</strong> connects physical objects to digital networks across three progressive architectural layers ("worlds"):</p>
+        <ul>
+          <li><strong>Tagging World (Identification):</strong> Attaches passive or active identifiers (such as RFID tags) to physical goods so backend databases or web services can look up item metadata automatically.</li>
+          <li><strong>Sensor World (External Sensing):</strong> Captures <em>"second-hand"</em> observations of an object's external environment (temperature, vibration, proximity, parking space occupancy) using external sensors.</li>
+          <li><strong>Embedded Systems World (Internal Reading):</strong> Extracts <em>"first-hand"</em> telemetry directly from smart machines, vehicles, and home appliances equipped with onboard microprocessors and memory.</li>
+        </ul>
+        <div class="sub-heading">Strategic IoT Sectors &amp; Demographic Drivers</div>
+        <p>IoT creates high-value e-commerce and public infrastructure applications across <strong>Transport</strong> (reducing the $20\text{–}30\%$ of San Francisco traffic caused by drivers circling for parking), <strong>Energy</strong>, <strong>Agriculture</strong>, <strong>Smart Buildings</strong>, <strong>Smart Cities</strong>, and <strong>Healthcare</strong>—where rapidly aging populations ($65+$ share reaching $28\%$ in Japan, $20\%$ in the EU, $18\%$ in the UK, $17\%$ in Hong Kong, and $16\%$ in the US) rely on connected medical wearables and ambient home monitoring.</p>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. VR, AR, MR and the Metaverse: Hype vs. Commercial Reality</h2>
+          <span class="slide-pill">Slides 16–20</span>
+        </div>
+        <p>Immersive interfaces span a reality-virtuality continuum:</p>
+        <ul>
+          <li><strong>Virtual Reality (VR):</strong> Uses head-tracked enclosed headsets to immerse the user in a full $360^\circ$ synthetic digital environment.</li>
+          <li><strong>Augmented Reality (AR):</strong> Overlays digital imagery or text onto the user's real-world view via smartphone cameras (<em>Pok&eacute;mon GO</em>, <em>Google Translate</em> live camera, Hangzhou Asian Games in Oct 2023) or transparent headsets (Microsoft HoloLens).</li>
+          <li><strong>Mixed Reality (MR):</strong> Extends AR by anchoring virtual objects in 3D physical space so users can directly manipulate and interact with them.</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-title">Metaverse Commercial Outlook: Evolution Over Revolution</span>
+          Defined in research as a 3D online environment where users interact via <strong>avatars</strong> decoupled from the physical world, the Metaverse faces a <strong>$&gt; 10$-year Gartner timeline</strong> to reach mature productivity. Rather than replacing the entire 2D Internet or requiring bulky VR goggles, practical adoption will evolve from AR/VR through lightweight <strong>smart glasses</strong> in high-value vertical niches—specifically <strong>real estate walkthroughs</strong>, <strong>virtual fitting and furniture placement</strong>, and <strong>immersive education</strong>.
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 2–5</span>
+        </div>
+        <div class="qa-question">Q1. What is a Non-Fungible Token (NFT), and how does it turn unique digital or physical objects into tradeable assets?</div>
+        <div class="qa-answer">
+          An <strong>NFT (Non-Fungible Token)</strong> is a unique, non-interchangeable digital token recorded on a public blockchain that serves as an immutable certificate of ownership and authenticity for a specific asset (such as digital art, music, in-game items, or physical memorabilia). Through <strong>minting</strong>, the asset's metadata and unique identifier are written to a distributed ledger so any buyer or seller can transparently verify provenance and transfer ownership without a centralized auction house registry.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> "Fungible" means interchangeable (like Bitcoin or dollar bills); an NFT is a unique, non-interchangeable blockchain certificate of authenticity.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 13</span>
+        </div>
+        <div class="qa-question">Q2. What are the three "IoT worlds," and how do they differ in how data is acquired from physical objects?</div>
+        <div class="qa-answer">
+          The three IoT worlds are: (1) <strong>Tagging World</strong>—attaching identifiers like RFID tags to physical objects so their records can be retrieved from a database or the Web; (2) <strong>Sensor World</strong>—obtaining <em>"second-hand"</em> access to an object's external physical properties via external sensors; and (3) <strong>Embedded Systems World</strong>—obtaining <em>"first-hand"</em> access to internal data generated by smart machines or appliances equipped with onboard processors and storage.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Tagging identifies objects (RFID); Sensors measure external properties second-hand; Embedded Systems read internal telemetry first-hand.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 16–17</span>
+        </div>
+        <div class="qa-question">Q3. What are the key differences among Virtual Reality (VR), Augmented Reality (AR), and Mixed Reality (MR)?</div>
+        <div class="qa-answer">
+          <strong>Virtual Reality (VR)</strong> completely replaces the physical environment with a $360^\circ$ synthetic digital world viewed through a head-tracked enclosed headset. <strong>Augmented Reality (AR)</strong> keeps the real physical world visible while layering digital graphics or text on top via smartphones or AR glasses (e.g., <em>Pok&eacute;mon GO</em>, <em>Google Translate</em>). <strong>Mixed Reality (MR)</strong> advances AR by allowing users to directly interact with and manipulate augmented virtual objects anchored within the physical scene.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> VR = 100% virtual immersion; AR = digital overlay on real world; MR = interactive digital objects fused with the real world.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 18 &amp; 20</span>
+        </div>
+        <div class="qa-question">Q4. Is the Metaverse hype or reality, and what conditions are required for mainstream commercial adoption?</div>
+        <div class="qa-answer">
+          According to Gartner, the Metaverse will take <strong>more than 10 years</strong> to reach mature productivity, making near-term universal adoption largely investment hype (similar to early dot-com portals). Heavy VR goggles are a mass-market non-starter; sustainable commercial growth depends on lightweight, everyday <strong>smart glasses</strong> (such as Apple Glasses or Google Glasses) and focused vertical use cases—such as <strong>real estate</strong>, <strong>retail fitting/furniture visualization</strong>, and <strong>education</strong>—rather than replacing the entire Web.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> The Metaverse will evolve gradually via lightweight smart glasses in spatial retail, real estate, and education—not replace the entire Internet overnight.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 5–11</span>
+        </div>
+        <div class="qa-question">Q5. Why can an NFT's blockchain ownership record be technically immutable while its market resale value collapses by over 99%?</div>
+        <div class="qa-answer">
+          Blockchain cryptography guarantees <strong>technical provenance and scarcity</strong> (proving that Sina Estavi's wallet owns the unique token linked to Jack Dorsey's first tweet), but it cannot manufacture <strong>intrinsic utility or sustained buyer demand</strong>. When speculative hype subsides in thin collector markets, the absence of cash flows or broad utility can cause secondary bids to collapse (from $\$2.9\text{M}$ down to $\$6,800$) even though the underlying smart contract remains intact.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Blockchain verifies digital scarcity and authenticity, but economic value still depends on real-world utility and market liquidity.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 14</span>
+        </div>
+        <div class="qa-question">Q6. How do urban congestion metrics and global aging demographics justify strategic IoT investments in Smart Cities and Healthcare?</div>
+        <div class="qa-answer">
+          In major cities like San Francisco, $20\text{–}30\%$ of traffic congestion stems purely from drivers searching for open parking spaces—making IoT parking sensors and connected-vehicle routing high-ROI urban investments. Simultaneously, populations aged $65+$ have reached $28\%$ in Japan, $20\%$ in the EU, $18\%$ in the UK, and $17\%$ in Hong Kong, creating acute caregiver shortages that continuous IoT remote health monitoring and smart-home safety sensors help address at scale.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> IoT delivers measurable economic ROI where physical bottlenecks (urban parking/traffic) and demographic shifts (aging populations) strain legacy infrastructure.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

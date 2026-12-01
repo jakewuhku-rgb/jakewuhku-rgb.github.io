@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 6: Electronic Payment Systems — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 6: Electronic Payment Systems</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 6: Electronic Payment Systems (Introduction)</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • Stakeholder Priorities, Credit Card Clearing, Mobile Wallets, Virtual Banks, FPS &amp; Blockchain Currency</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. Value Transfer &amp; Stakeholder Priorities Matrix</div>
+          <p style="margin-bottom: 8px;"><strong>Core Principle:</strong> E-commerce transfers four forms of value—<em>Resources, Information, Payments, and Entertainment</em>—with <strong>payments</strong> being the primary target of theft because it directly represents money.</p>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stakeholder</th>
+                  <th>Primary Payment System Priorities</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Consumers</strong></td>
+                  <td>Low-risk, low-cost, <strong>refutable</strong> (ability to dispute/chargeback fraud), convenience, reliability.</td>
+                </tr>
+                <tr>
+                  <td><strong>Merchants</strong></td>
+                  <td>Low-risk, low-cost, <strong>irrefutable</strong> (nonrepudiation / final settlement), secure, reliable.</td>
+                </tr>
+                <tr>
+                  <td><strong>Financial Intermediaries</strong></td>
+                  <td>Secure, low-risk, maximizing profit (transaction fees, interchange, float/lending).</td>
+                </tr>
+                <tr>
+                  <td><strong>Government Regulators</strong></td>
+                  <td>Systemic security, public trust, protecting participants, enforcing AML/KYC reporting.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. Online Credit Card Transaction Flow (6 Steps)</div>
+          <ol>
+            <li><strong>Purchase Initiation:</strong> Consumer submits order and card credentials on merchant checkout page.</li>
+            <li><strong>Channel Encryption:</strong> <code>SSL / TLS</code> establishes an encrypted tunnel between consumer browser and merchant server.</li>
+            <li><strong>Clearinghouse Request:</strong> Merchant software transmits encrypted payment authorization request over a secure line to the <strong>Clearinghouse</strong>.</li>
+            <li><strong>Issuer Verification:</strong> Clearinghouse verifies account validity and available credit/balance with the <strong>Consumer's Card-Issuing Bank</strong>.</li>
+            <li><strong>Interbank Settlement:</strong> Issuing bank approves and credits the <strong>Merchant Bank</strong> account.</li>
+            <li><strong>Consumer Billing:</strong> Consumer's card-issuing bank issues a monthly statement debiting the purchase amount.</li>
+          </ol>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Mobile Payment Taxonomy &amp; Global Cashless Growth (PwC)</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mobile Wallet Category</th>
+                  <th>Enabling Tech &amp; Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>QR Code Wallet Apps</strong></td>
+                  <td>Optical 2D barcode scan: <strong>Alipay</strong>, <strong>WeChat Pay</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Universal Proximity Wallets</strong></td>
+                  <td><code>NFC</code> / transit smartcard emulation: <strong>Octopus</strong>, <strong>Apple Pay</strong>, <strong>Google Pay</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Branded Store Proximity Wallets</strong></td>
+                  <td>Merchant-specific closed-loop app: <strong>Starbucks</strong> app.</td>
+                </tr>
+                <tr>
+                  <td><strong>P2P Mobile Payment Apps</strong></td>
+                  <td>Person-to-person instant transfer: <strong>PayMe</strong> (HSBC), <strong>WeChat Pay</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <strong>Global Cashless Transaction Volume Projections (PwC Strategy&amp;):</strong>
+            $$\text{2020: } 1,035\text{B} \xrightarrow{+82\%} \text{2025: } 1,882\text{B} \xrightarrow{+61\%} \text{2030: } 3,026\text{B txns}$$
+            <em>Regional Leader (Asia-Pacific):</em> $494\text{B}$ (2020) $\to$ $1,032\text{B}$ (2025) $\to$ $1,818\text{B}$ (2030, $\approx 60\%$ of global volume).
+          </div>
+          <ul>
+            <li><strong>PwC Payments 2025 Industry Benchmarks:</strong> $90\%$ of banks' useful customer data comes from payments; $89\%$ expect continued e-commerce shift; $86\%$ see traditional providers partnering with fintechs; $42\%$ forecast rapid cross-border, cross-currency instant &amp; B2B growth.</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. Virtual Banks, HK FPS &amp; Next-Gen Digital Currencies</div>
+          <ul>
+            <li><strong>Virtual / Neobanks (Branchless Digital Banking):</strong>
+              <ul>
+                <li><strong>Monzo (UK):</strong> App-first current account, instant spending notifications, pots, Monzo Flex, FSCS-protected digital banking.</li>
+                <li><strong>WeLab Bank (Hong Kong):</strong> Ranked #1 in inaugural <em>HK Corporate Innovation Index (2022)</em> by CUHK APIB; $\sim 50\text{M}$ registered users, $\$7\text{B}+$ loans originated, $700+$ enterprise clients, analyzes $2,500+$ risk variables per second.</li>
+              </ul>
+            </li>
+            <li><strong>HKMA &amp; HKICL Faster Payment System (FPS / 轉數快):</strong> Real-time interbank clearing infrastructure operated by Hong Kong Interbank Clearing Limited (HKICL) under the Hong Kong Monetary Authority (HKMA), enabling instant 24/7 HKD/RMB transfers via mobile number, email, FPS ID, or QR code.</li>
+            <li><strong>What Next — Native Digital Currencies &amp; Blockchain:</strong> Legacy payment rails (e.g., credit cards) were built for physical commerce and suffer magnified fraud/identity-theft risks online; future internet-native financial rails leverage <strong>cybercurrencies / digital currencies</strong> underpinned by <strong>blockchain</strong> technology.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. E-Commerce Value Transfer, Stakeholder Tensions &amp; Credit Card Clearing</h2>
+          <span class="slide-pill">Slides 1–5</span>
+        </div>
+        <p>By definition, e-commerce involves the digital transfer of value—spanning <strong>resources, information, payments, and entertainment</strong>—alongside foundational monetary concepts (money supply). Because payments directly represent money, they attract the highest threat of theft and fraud, requiring high trust and robust security.</p>
+        <div class="sub-heading">Conflicting Priorities Across Four Payment Stakeholders</div>
+        <ul>
+          <li><strong>Consumers vs. Merchants (The Refutability Tension):</strong> Consumers want low-risk, low-cost, convenient, reliable payments that are <strong>refutable</strong> (allowing chargebacks and fraud disputes). Merchants equally demand low-risk, low-cost, secure, reliable settlement, but want transactions to be <strong>irrefutable</strong> so buyers cannot falsely repudiate completed orders.</li>
+          <li><strong>Financial Intermediaries vs. Government Regulators:</strong> Banks, card networks, and payment processors prioritize security, low risk, and <strong>profit maximization</strong>, whereas regulators (such as central banks and monetary authorities) enforce systemic stability, consumer protection, public trust, and regulatory reporting.</li>
+        </ul>
+        <div class="sub-heading">How an Online Credit Card Transaction Works</div>
+        <p>When a consumer initiates an online purchase (Step 1), <strong>SSL/TLS</strong> encrypts the communication link to the merchant server (Step 2). The merchant's payment software forwards the transaction over a secure line to a <strong>Clearinghouse</strong> (Step 3), which verifies the cardholder's account status and available credit limit with the <strong>Consumer's Card-Issuing Bank</strong> (Step 4). Once authorized, the issuing bank credits the <strong>Merchant Bank</strong> account (Step 5) and bills the consumer on their monthly credit card statement (Step 6).</p>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Mobile Payment Ecosystems &amp; Global Cashless Trajectory</h2>
+          <span class="slide-pill">Slides 6–9</span>
+        </div>
+        <p>Smartphones have become universal payment terminals across Asia and Europe while rapidly expanding in North America, powered by <strong>Near Field Communication (NFC)</strong> and <strong>QR codes</strong> across four distinct wallet architectures:</p>
+        <ul>
+          <li><strong>QR Code-Based Wallets:</strong> Dominant in Mainland China and cross-border Asian retail (e.g., <em>Alipay</em>, <em>WeChat Pay</em>).</li>
+          <li><strong>Universal Proximity Mobile Wallets:</strong> Tap-to-pay wallets supporting multiple payment cards and transit passes (e.g., Hong Kong's <em>Octopus</em>, <em>Apple Pay</em>, <em>Google Pay</em>).</li>
+          <li><strong>Branded Store Proximity Wallets:</strong> Closed-loop loyalty and payment apps tied to a single retailer (e.g., <em>Starbucks</em>).</li>
+          <li><strong>Peer-to-Peer (P2P) Mobile Payment Apps:</strong> Social and instant person-to-person transfer tools (e.g., HSBC's <em>PayMe</em>, <em>WeChat Pay</em>).</li>
+        </ul>
+        <div class="callout">
+          <span class="callout-title">PwC Global Cashless Payments Outlook (2020–2030)</span>
+          Global cashless transaction volume is projected to nearly triple from <strong>1,035 billion</strong> in 2020 to <strong>1,882 billion</strong> in 2025 ($+82\%$ growth) and <strong>3,026 billion</strong> by 2030 ($+61\%$ growth). <strong>Asia-Pacific</strong> leads worldwide volume ($494\text{B} \to 1,032\text{B} \to 1,818\text{B}$), while <strong>US/Canada</strong> and <strong>Europe</strong> lead in per-capita cashless transaction frequency (approaching $\sim 900$ and $\sim 630$ transactions per capita/year by 2030). Furthermore, $90\%$ of banks' actionable customer intelligence originates from payment data, driving $86\%$ of incumbent providers to partner with fintechs.
+        </div>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. Virtual Banks, Real-Time Clearing (FPS) &amp; Blockchain Digital Currencies</h2>
+          <span class="slide-pill">Slides 10–13</span>
+        </div>
+        <p>Fintech innovation is reshaping core banking and interbank settlement infrastructure:</p>
+        <ul>
+          <li><strong>Virtual Banks (Neobanks):</strong> Operate entirely via mobile apps without physical branches, offering instant onboarding, real-time expense analytics, and automated credit underwriting. Examples include UK challenger bank <strong>Monzo</strong> and Hong Kong's <strong>WeLab Bank</strong> (ranked #1 in the 2022 HK Corporate Innovation Index, serving $\sim 50\text{M}$ registered users and originating $\$7\text{B}+$ in loans by analyzing $2,500+$ data variables per second).</li>
+          <li><strong>HKMA &amp; HKICL Faster Payment System (FPS):</strong> Operated by Hong Kong Interbank Clearing Limited (HKICL) under the HKMA, FPS connects banks and stored-value facility (SVF) e-wallets on a single 24/7 real-time settlement rail supporting instant HKD and RMB transfers via phone numbers, emails, or standardized QR codes.</li>
+          <li><strong>Future Evolution — Blockchain &amp; Digital Currencies:</strong> Retrofitting legacy physical-world payment instruments (like credit cards) onto the open Internet magnifies card-not-present theft and chargeback friction. Next-generation e-commerce increasingly looks toward internet-native <strong>cybercurrencies and digital currencies</strong> built on <strong>blockchain</strong> distributed ledgers.</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 13</span>
+        </div>
+        <div class="qa-question">Q1. What comes next after legacy credit card and mobile payment systems in e-commerce?</div>
+        <div class="qa-answer">
+          Traditional payment instruments (such as credit cards) were engineered for physical point-of-sale commerce; exporting them to the open Internet magnifies security vulnerabilities like credential and card theft. The next evolutionary phase focuses on payment and financial rails natively designed for the digital world—specifically <strong>cybercurrencies and digital currencies</strong> powered by <strong>blockchain</strong> technology.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Legacy card rails suffer structural online fraud risks, motivating internet-native digital currencies built on blockchain.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 3</span>
+        </div>
+        <div class="qa-question">Q2. Why is there an inherent conflict between Consumers and Merchants regarding transaction "refutability"?</div>
+        <div class="qa-answer">
+          <strong>Consumers</strong> prioritize <em>refutable</em> payments—meaning they want the legal and technical ability to dispute unauthorized charges, defective goods, or non-delivery via chargebacks. Conversely, <strong>Merchants</strong> prioritize <em>irrefutable</em> payments (nonrepudiation)—meaning once goods or digital services are delivered, the buyer cannot falsely deny placing the order or reverse payment after shipping costs are sunk.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Payment systems must balance consumer chargeback protection (refutability) against merchant settlement finality (irrefutability).
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 4</span>
+        </div>
+        <div class="qa-question">Q3. What role does the Clearinghouse play in an online credit card transaction, and why does SSL/TLS not protect stored card numbers on merchant servers?</div>
+        <div class="qa-answer">
+          The <strong>Clearinghouse</strong> acts as the financial network intermediary between the merchant's payment software and the <strong>Consumer's Card-Issuing Bank</strong>, routing authorization requests to verify account validity and credit balance before settlement occurs between the issuing bank and merchant bank. While <strong>SSL/TLS</strong> encrypts card data in transit across the Internet (Step 2), once the merchant server decrypts the order, storing raw card numbers in merchant databases creates a high-value honeypot—driving modern adoption of tokenization and mobile wallets.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> SSL/TLS only secures data in transit; clearinghouses bridge merchants and issuing banks to verify funds and settle payments.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 5, 10–12</span>
+        </div>
+        <div class="qa-question">Q4. How do QR-code wallets (Alipay/WeChat Pay), NFC proximity wallets (Octopus/Apple Pay), and Hong Kong's FPS complement each other in modern m-commerce?</div>
+        <div class="qa-answer">
+          <strong>QR-code wallets</strong> require zero specialized POS hardware—enabling micro-merchants and P2P transfers to accept payments instantly via smartphone cameras. <strong>NFC universal wallets</strong> (Octopus, Apple Pay, Google Pay) provide sub-second tap-to-pay convenience ideal for high-throughput transit gates and retail checkouts. Underpinning Hong Kong's ecosystem, the <strong>HKMA/HKICL Faster Payment System (FPS)</strong> acts as the unified real-time interbank settlement backbone connecting traditional banks, virtual banks (like WeLab Bank), and e-wallets (like PayMe, AlipayHK, WeChat Pay HK) 24/7.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> QR and NFC serve as front-end customer payment interfaces, while real-time rails like HK's FPS unify interbank and e-wallet clearing underneath.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 7–9</span>
+        </div>
+        <div class="qa-question">Q5. What explains the divergence between Asia-Pacific's total cashless transaction volume and North America/Europe's cashless transactions per capita?</div>
+        <div class="qa-answer">
+          <strong>Asia-Pacific</strong> dominates absolute global cashless volume ($1,032\text{B}$ in 2025 $\to$ $1,818\text{B}$ in 2030) due to its massive population base and mobile-first QR wallet leapfrogging (bypassing legacy credit card infrastructure). Meanwhile, <strong>US/Canada and Europe</strong> exhibit higher per-capita cashless transaction counts ($\sim 680\text{–}900$ and $\sim 450\text{–}630$ per person/year) because mature card-acceptance infrastructure has long digitized even small everyday micropayments across their populations.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Asia-Pacific leads total global cashless volume through mobile-wallet scale, while North America and Europe lead in per-capita card/digital frequency.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

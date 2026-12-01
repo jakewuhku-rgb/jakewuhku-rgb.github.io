@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 7: Blockchain &amp; Cryptocurrencies — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 7: Blockchain &amp; Cryptocurrencies</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 7: Blockchain and Cryptocurrencies</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • Forms of Money, Distributed Ledgers, Bitcoin, Ethereum, CBDCs, Stablecoins (HK Cap. 656) &amp; Crypto Fraud</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. Evolution of Money Taxonomy &amp; Berentsen-Sch&auml;r Cube</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Form of Money</th>
+                  <th>Representation &amp; Custody</th>
+                  <th>Intermediary &amp; Key Risk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Token Money</strong></td>
+                  <td>Physical object (banknotes, coins, HKD bills).</td>
+                  <td>No intermediary needed to spend; if physical token is lost, value is lost; requires faith in issuer.</td>
+                </tr>
+                <tr>
+                  <td><strong>Notational Money</strong></td>
+                  <td>Ledger/database entry (bank deposit account).</td>
+                  <td>Cannot be physically lost; requires bank/clearinghouse intermediary &amp; trust in ledger maintainer.</td>
+                </tr>
+                <tr>
+                  <td><strong>Hybrid Money</strong></td>
+                  <td>Both physical token &amp; ledger account (checks, gift cards, stored-value cards).</td>
+                  <td>Can be lost AND requires intermediary clearing + issuer trust.</td>
+                </tr>
+                <tr>
+                  <td><strong>Digital Money</strong></td>
+                  <td>String of bytes stored locally on a device (PC/phone).</td>
+                  <td>Device failure destroys value; device intrusion allows theft $\implies$ requires backups.</td>
+                </tr>
+                <tr>
+                  <td><strong>Virtual / Cybercurrency</strong></td>
+                  <td>Internet-native decentralized ledger entry (<strong>Bitcoin, Ethereum, Stablecoins</strong>).</td>
+                  <td>No central issuer or intermediary; solves double-spending via cryptographic <strong>Blockchain</strong> consensus.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Control Structure of Currencies (Berentsen &amp; Sch&auml;r 3D Cube, Slide 43):</strong> Classifies money across 3 axes—<em>Transaction Handling</em> (Centralized vs. Decentralized), <em>Money Creation</em> (Monopoly vs. Competitive), and <em>Representation</em> (Physical vs. Virtual). <strong>Bitcoin</strong> = Decentralized + Competitive + Virtual; <strong>CBDC</strong> = Centralized/Hybrid + Monopoly + Virtual; <strong>Cash</strong> = Decentralized + Monopoly + Physical.</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. Four Blockchain Topologies &amp; Cryptographic Foundations</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Advantages</th>
+                  <th>Disadvantages</th>
+                  <th>Primary Use Cases</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Public</strong> (Permissionless)</td>
+                  <td>Independence, Transparency, Trust</td>
+                  <td>Performance, Scalability, Security</td>
+                  <td>Cryptocurrency (BTC/ETH), Document validation</td>
+                </tr>
+                <tr>
+                  <td><strong>Private</strong> (Permissioned)</td>
+                  <td>Access control, Performance</td>
+                  <td>Trust, Auditability</td>
+                  <td>Internal Supply Chain, Asset ownership</td>
+                </tr>
+                <tr>
+                  <td><strong>Hybrid</strong></td>
+                  <td>Access control, Performance, Scalability</td>
+                  <td>Transparency, Upgrading</td>
+                  <td>Medical records, Real estate</td>
+                </tr>
+                <tr>
+                  <td><strong>Consortium</strong></td>
+                  <td>Access control, Scalability, Security</td>
+                  <td>Transparency</td>
+                  <td>Interbank Banking, Research, Supply chain</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Core Cryptographic Primitives (Slide 16):</strong>
+              <ol>
+                <li><strong>One-Way Cryptographic Hash (<code>SHA-256</code>):</strong> Produces deterministic 256-bit digest; unique per input, computationally irreversible (pre-image resistant), and fast to compute.</li>
+                <li><strong>Asymmetric Public-Private Key Encryption:</strong> Elliptic Curve Cryptography (ECC) key pairs; a 44-character Bitcoin address ($62^{44} \approx 7 \times 10^{78}$ possibilities) provides security comparable to a <strong>7,000-bit RSA key</strong>.</li>
+                <li><strong>Digital Signatures:</strong> Proves ownership and prevents double-spending across an immutable chain of ownership (analogous to timestamped Land Registry deeds).</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Quantitative Specs: Bitcoin vs. Ethereum &amp; Energy Footprint</div>
+          <div class="formula-box">
+            <strong>Bitcoin Supply Cap &amp; Divisibility Math:</strong>
+            $$\text{Max Supply} = 21,000,000\text{ BTC} \quad (95.627\% \text{ mined by Sept 2026: } 20.08\text{M BTC})$$
+            $$1\text{ Satoshi} = 10^{-8}\text{ BTC} = \frac{1}{100,000,000}\text{ BTC}$$
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric (Sept 2026 Snapshot)</th>
+                  <th>Bitcoin (BTC)</th>
+                  <th>Ethereum (ETH)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Creator &amp; Launch</strong></td>
+                  <td>Satoshi Nakamoto (2008 paper / 2009)</td>
+                  <td>Vitalik Buterin &amp; Joe Lubin (2014 / 2015)</td>
+                </tr>
+                <tr>
+                  <td><strong>Consensus Mechanism</strong></td>
+                  <td>Proof-of-Work (PoW) mining</td>
+                  <td><strong>Proof-of-Stake (PoS)</strong> since <em>The Merge</em> (15 Sept 2022)</td>
+                </tr>
+                <tr>
+                  <td><strong>Average Block Time</strong></td>
+                  <td>$\sim 10\text{ min}$ ($11\text{m } 20\text{s}$ snapshot)</td>
+                  <td>$12.1\text{ seconds}$</td>
+                </tr>
+                <tr>
+                  <td><strong>Throughput &amp; Ledger Size</strong></td>
+                  <td>$\sim 4.6\text{ TPS}$ (vs. Visa $1,700\text{ TPS}$); $767\text{ GB}$ chain</td>
+                  <td>Supports Smart Contracts, DeFi, NFTs, DAOs</td>
+                </tr>
+                <tr>
+                  <td><strong>Market Cap &amp; Price</strong></td>
+                  <td>$\$1.58\text{T}$ ($\sim \$78,618/\text{BTC}$)</td>
+                  <td>$\$356.3\text{B}$ ($\sim \$2,488/\text{ETH}$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>PoW Energy &amp; Carbon Benchmarks:</strong> $1\text{ BTC}$ transaction consumes $\sim 703\text{ kWh}$ (vs. $148\text{ kWh}$ for $100,000$ Visa transactions) and emits carbon equivalent to $1,685,235$ Visa transactions or $126,728$ hours of YouTube; BTC mining is $\sim 15\times$ more carbon-intensive per dollar than gold mining ($191\text{ t}$ vs. $13\text{ t }\text{CO}_2$), consuming $\sim 96\text{–}102\text{ TWh/yr}$ (exceeding Belgium, Philippines, or Kazakhstan).</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. Stablecoins, HK Ordinance (Cap. 656) &amp; CBDCs</div>
+          <ul>
+            <li><strong>4 Categories of Stablecoins (Slide 45):</strong>
+              <ol>
+                <li><strong>Fiat-Collateralized:</strong> 1:1 reserve backing in USD/EUR held by custodian (<code>USDT</code>, <code>USDC</code>, <code>EURC</code>; $\sim 99\%$ of stablecoin market cap is USD-pegged).</li>
+                <li><strong>Commodity-Backed:</strong> Pegged to physical assets like gold (<code>PAXG</code>, Tether Gold).</li>
+                <li><strong>Crypto-Collateralized:</strong> Over-collateralized via smart contracts locking volatile crypto (<code>DAI</code>).</li>
+                <li><strong>Algorithmic:</strong> Unbacked supply-elasticity algorithms; prone to death spirals and banned in most jurisdictions after the <strong>Terra LUNA/UST ($\$50\text{B}$, May 2022)</strong> collapse.</li>
+              </ol>
+            </li>
+            <li><strong>Hong Kong Stablecoins Ordinance (Cap. 656 — Effective 1 Aug 2025):</strong>
+              <ul>
+                <li><strong>HKMA Licensing:</strong> Mandatory license to issue fiat-referenced "specified stablecoins."</li>
+                <li><strong>100% High-Quality Liquid Reserves:</strong> Reserves must equal $100\%$ of circulating stablecoins in safe, liquid assets.</li>
+                <li><strong>Strict AML/CFT:</strong> Mandatory customer due diligence (CDD) and ongoing illicit-activity monitoring.</li>
+              </ul>
+            </li>
+            <li><strong>Central Bank Digital Currencies (CBDCs):</strong> Sovereign digital fiat (e.g., China's <strong>e-RMB / Digital Yuan</strong>) offering direct central-bank liabilities, domestic policy control, and potential geopolitical challenge to USD dominance and Hong Kong's USD peg.</li>
+          </ul>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card full-width">
+          <div class="card-title">5. Major Crypto Scams, Hacks &amp; Laundering Case Studies</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Case / Incident</th>
+                  <th>Scale / Loss</th>
+                  <th>Mechanism &amp; Regulatory Lesson</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OneCoin (2014)</strong></td>
+                  <td>$\$4\text{ Billion}$</td>
+                  <td>Fake "Bitcoin killer" with no actual blockchain—a pure multi-level marketing (MLM) Ponzi scheme led by Dr. Ruja Ignatova.</td>
+                </tr>
+                <tr>
+                  <td><strong>Thodex (2021)</strong></td>
+                  <td>$\$2\text{ Billion}$ ($100\text{k}+$ victims)</td>
+                  <td>Turkish exchange founder Faruk Fatih &Ouml;zer halted withdrawals under fake "maintenance" and absconded with investor funds.</td>
+                </tr>
+                <tr>
+                  <td><strong>Terra LUNA/UST &amp; FTX (2022)</strong></td>
+                  <td>$\sim \$50\text{B}$ (Terra)<br>$\sim \$8.9\text{B}$ (FTX)</td>
+                  <td>Algorithmic stablecoin de-peg collapse (Terra) and centralized exchange customer fund misappropriation (FTX / Sam Bankman-Fried).</td>
+                </tr>
+                <tr>
+                  <td><strong>Major Exchange / Bridge Hacks</strong></td>
+                  <td>Mt. Gox ($850\text{k BTC}$), Ronin ($\$602\text{M}$), Poly Network ($\$600\text{M}$), Coincheck ($\$530\text{M}$)</td>
+                  <td>Irreversible on-chain transfers + private key/bridge smart-contract exploits ("bank robbery" with no chargeback recourse).</td>
+                </tr>
+                <tr>
+                  <td><strong>JPEX Scandal (HK, 2023–2025)</strong></td>
+                  <td>$\text{HK}\$1.6\text{B}$ ($2,700+$ victims)</td>
+                  <td>Unlicensed trading platform flagged by HK SFC; aggressive KOL/OTC marketing promising "low-risk, high-return" yields; 80 arrested, 16 ring leaders indicted Nov 2025.</td>
+                </tr>
+                <tr>
+                  <td><strong>Zhimin Qian / Yadi Zhang BTC Seizure (UK, 2025)</strong></td>
+                  <td>$61,000\text{ BTC}$ ($&gt; £5\text{ Billion}$)</td>
+                  <td>Proceeds from 2014–2017 fraud in China ($128,000$ victims) laundered into Bitcoin and seized by UK police in Hampstead—world's largest crypto seizure.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. Evolution of Money &amp; How Blockchain Solves Digital Trust</h2>
+          <span class="slide-pill">Slides 1–16</span>
+        </div>
+        <p>Understanding cryptocurrencies begins with classifying how value is represented and transferred: <strong>Token Money</strong> (physical banknotes/coins requiring no intermediary but vulnerable to physical loss), <strong>Notational Money</strong> (bank account ledger entries requiring trusted intermediaries), <strong>Hybrid Money</strong> (checks and stored-value cards combining tokens and ledgers), and <strong>Digital Money</strong> (local data strings vulnerable to device crash or hacking). <strong>Virtual / Cybercurrency</strong> creates an internet-native medium of exchange without physical tokens or central banks by solving two fundamental questions: <em>how to verify ownership</em> and <em>how to prevent double-spending</em>.</p>
+        <div class="sub-heading">The Land Registry Analogy &amp; Blockchain Architecture</div>
+        <p>Just as property ownership is proven through a chronological "chain of title" deeds recorded and timestamped in a Land Registry to prevent double-selling, a <strong>Blockchain</strong> maintains an append-only, cryptographically linked chain of digitally signed transaction blocks distributed across a peer-to-peer network. Depending on governance needs, enterprises deploy <strong>Public (permissionless)</strong>, <strong>Private (permissioned)</strong>, <strong>Hybrid</strong>, or <strong>Consortium</strong> blockchains—delivering ten core business benefits: decentralized trust, real-time data sharing, immutable security, lower reconciliation/audit costs, faster settlement without intermediaries, supply-chain traceability, tamper-proof immutability, user data control via smart contracts, asset tokenization (NFTs), and process innovation.</p>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Bitcoin &amp; Ethereum: Mechanics, Scalability &amp; Environmental Limits</h2>
+          <span class="slide-pill">Slides 17–39</span>
+        </div>
+        <p>Invented in 2008 by <strong>Satoshi Nakamoto</strong> in the wake of the global financial crisis, <strong>Bitcoin</strong> separates the open-source <em>protocol</em> ("Bitcoin") from the unit of account ("bitcoin"). Users transact pseudo-anonymously via 25–44 character public addresses derived from Elliptic Curve public keys (offering security equivalent to 7,000-bit RSA). Bitcoin caps total supply at <strong>21 million BTC</strong> (divisible down to $1\text{ Satoshi} = 10^{-8}\text{ BTC}$), with $20.08\text{M BTC}$ ($95.627\%$) already mined by September 2026.</p>
+        <p>Launched in 2015 by <strong>Vitalik Buterin</strong> and Joe Lubin, <strong>Ethereum (ETH)</strong> generalized blockchain beyond simple currency transfers into a programmable virtual machine powering <strong>Smart Contracts, DeFi, NFTs, and DAOs</strong>. Following its July 2016 hard fork (creating Ethereum Classic), Ethereum executed <strong>The Merge on 15 September 2022</strong>, transitioning from energy-intensive Proof-of-Work (PoW) to <strong>Proof-of-Stake (PoS)</strong>.</p>
+        <div class="callout warn">
+          <span class="callout-title">Four Structural Challenges Limiting Bitcoin as Everyday E-Commerce Currency</span>
+          1. <strong>Extreme Price Volatility:</strong> Rapid swings (e.g., dropping over $\$10,000$ within minutes during the 10 October 2025 tariff shock, failing its "digital gold" stability test) undermine unit-of-account pricing.<br>
+          2. <strong>Throughput &amp; Latency Bottlenecks:</strong> Fixed $\sim 10$-minute block times cap Bitcoin at $\sim 4.6\text{ TPS}$ compared to Visa's $1,700\text{ TPS}$, while full ledger size reached $767\text{ GB}$ by September 2026.<br>
+          3. <strong>Massive PoW Energy &amp; Carbon Footprint:</strong> Consuming $\sim 96\text{–}102\text{ TWh/year}$ ($703\text{ kWh}$ per transaction) makes micropayments in Satoshis economically and environmentally impractical.<br>
+          4. <strong>Irreversibility &amp; Key-Loss Vulnerability:</strong> Transactions cannot be reversed without payee cooperation, leaving users exposed to wallet malware and exchange hacks.
+        </div>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. CBDCs, Stablecoins, Hong Kong Regulation (Cap. 656) &amp; Fraud Cases</h2>
+          <span class="slide-pill">Slides 40–57</span>
+        </div>
+        <p>To capture blockchain settlement efficiency without extreme crypto volatility, two regulated digital currency paradigms have emerged:</p>
+        <ul>
+          <li><strong>Central Bank Digital Currencies (CBDCs):</strong> Sovereign digital cash issued directly by central banks (e.g., China's <strong>e-RMB / Digital Yuan</strong>), positioned in the Berentsen-Sch&auml;r taxonomy as a virtual central-bank liability that strengthens monetary transmission and challenges cross-border USD dominance.</li>
+          <li><strong>Stablecoins:</strong> Programmable tokens pegged to external reserves—categorized into <em>fiat-collateralized</em> (USDT, USDC, EURC; $\sim 99\%$ USD-pegged), <em>commodity-backed</em> (PAXG), <em>crypto-collateralized</em> (DAI), and unstable <em>algorithmic</em> tokens (largely banned after Terra LUNA/UST's $\$50\text{B}$ collapse). Under <strong>Hong Kong's Stablecoins Ordinance (Cap. 656, effective 1 August 2025)</strong>, issuers must obtain an HKMA license, hold <strong>100% high-quality liquid reserves</strong>, and enforce strict AML/CFT controls.</li>
+          <li><strong>Crypto Scams, Hacks &amp; Enforcement:</strong> Unregulated markets have produced massive frauds and heists—including <strong>OneCoin ($\$4\text{B}$ MLM scam)</strong>, <strong>Thodex ($\$2\text{B}$)</strong>, <strong>FTX ($\$8.9\text{B}$)</strong>, exchange hacks (Mt. Gox, Ronin, Poly Network), Hong Kong's unlicensed <strong>JPEX scandal (HK$\$1.6\text{B}$, $2,700+$ victims, 16 ring leaders indicted Nov 2025)</strong>, and the UK's record seizure of <strong>61,000 BTC ($&gt; £5\text{B}$)</strong> laundered by Zhimin Qian.</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 7</span>
+        </div>
+        <div class="qa-question">Q1. How can "virtual money" exist without a physical token, central ledger, or government issuer—and how does it prevent double-spending?</div>
+        <div class="qa-answer">
+          Virtual money (cybercurrency) replaces a central bank or single registry with a <strong>distributed, cryptographically chained public ledger (Blockchain)</strong>. Ownership is proven via asymmetric public-private key digital signatures, value is minted algorithmically under transparent consensus rules (e.g., Bitcoin's 21M cap), and every transaction is broadcast, timestamped, and verified by network nodes—rejecting any attempt to spend the same UTXO/coin twice.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Blockchain replaces centralized institutional trust with distributed consensus, cryptographic hashes, and digital signatures.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 20</span>
+        </div>
+        <div class="qa-question">Q2. How do you acquire Bitcoin, and what are its supply cap and divisibility limits?</div>
+        <div class="qa-answer">
+          Users can obtain Bitcoin by: (1) accepting BTC as payment for selling goods or services, (2) receiving wages/salary in BTC, (3) purchasing via a cryptocurrency exchange or Bitcoin ATM, or (4) earning block rewards through <strong>Bitcoin mining</strong>. The protocol enforces a hard supply ceiling of <strong>21 million BTC</strong> ($2 \times 50 \times 210,000$ across halving epochs), and each bitcoin is divisible to 8 decimal places—down to $1/100,000,000\text{ BTC}$ (<strong>1 Satoshi</strong>).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Bitcoin combines fixed digital scarcity ($21\text{M}$ cap) with extreme divisibility ($1\text{ Satoshi} = 10^{-8}\text{ BTC}$).
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 29–30</span>
+        </div>
+        <div class="qa-question">Q3. How does Ethereum differ from Bitcoin, and what was "The Merge" on 15 September 2022?</div>
+        <div class="qa-answer">
+          While Bitcoin focuses primarily on decentralized peer-to-peer digital currency, <strong>Ethereum</strong> is a programmable blockchain platform supporting <strong>Smart Contracts, Decentralized Finance (DeFi), NFTs, and DAOs</strong>. During <strong>The Merge</strong> on 15 September 2022, Ethereum merged its execution layer with the Beacon Chain to transition consensus from energy-intensive <strong>Proof-of-Work (PoW)</strong> mining to <strong>Proof-of-Stake (PoS)</strong> validation, drastically reducing energy consumption.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Ethereum extends blockchain to Turing-complete smart contracts and eliminated PoW energy waste via its 2022 Proof-of-Stake Merge.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 45–49</span>
+        </div>
+        <div class="qa-question">Q4. What are the four types of Stablecoins, and what are the core requirements of Hong Kong's Stablecoins Ordinance (Cap. 656)?</div>
+        <div class="qa-answer">
+          The four stablecoin designs are: (1) <strong>Fiat-collateralized</strong> (1:1 fiat reserve backing, e.g., USDT, USDC), (2) <strong>Commodity-backed</strong> (pegged to gold/commodities, e.g., PAXG), (3) <strong>Crypto-collateralized</strong> (over-collateralized on-chain via smart contracts, e.g., DAI), and (4) <strong>Algorithmic</strong> (unbacked supply algorithms, largely banned after Terra's collapse). Under <strong>HK Cap. 656 (effective 1 Aug 2025)</strong>, issuers of fiat-referenced stablecoins must obtain an <strong>HKMA license</strong>, maintain <strong>100% reserve backing in high-quality liquid assets</strong>, and enforce strict <strong>AML/CFT</strong> customer due diligence.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> HK Cap. 656 mandates HKMA licensing, 100% liquid reserve backing, and full AML/CFT compliance to prevent Terra/JPEX-style failures.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 3–6</span>
+        </div>
+        <div class="qa-question">Q5. Compare Token Money, Notational Money, Hybrid Money, and Digital Money on intermediary reliance and loss risk.</div>
+        <div class="qa-answer">
+          <strong>Token money</strong> (cash) requires no intermediary to spend, but losing the physical token permanently destroys the value. <strong>Notational money</strong> (bank balances) cannot be physically lost, but requires a bank or clearinghouse intermediary to transfer. <strong>Hybrid money</strong> (checks, stored-value cards) suffers both constraints—requiring an intermediary while remaining vulnerable to physical loss. <strong>Digital money</strong> (value stored as local bytes on a device) requires device backups because hardware failure or malware intrusion destroys or steals the funds.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Every traditional money form trades off custodial loss risk against reliance on centralized financial intermediaries.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slide 12</span>
+        </div>
+        <div class="qa-question">Q6. When should an enterprise choose a Public, Private, Hybrid, or Consortium blockchain?</div>
+        <div class="qa-answer">
+          Choose a <strong>Public (permissionless)</strong> blockchain when open participation, censorship resistance, and public transparency outweigh throughput limits (e.g., cryptocurrencies). Choose a <strong>Private (permissioned)</strong> blockchain for single-enterprise internal supply-chain or asset tracking requiring strict access control and high speed. Choose a <strong>Hybrid</strong> blockchain when sensitive records (medical, real estate) require private access control alongside selective public verification. Choose a <strong>Consortium</strong> blockchain when multiple known institutions (e.g., interbank clearing or multi-party logistics) share governance, scalability, and security.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Enterprise blockchains trade full permissionless openness for speed, access control, and regulatory auditability.
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 32–39</span>
+        </div>
+        <div class="qa-question">Q7. Why has Bitcoin struggled to function as a mainstream retail e-commerce payment currency despite its technological breakthroughs?</div>
+        <div class="qa-answer">
+          First, <strong>extreme price volatility</strong> (such as plunging $&gt;\$10,000$ in minutes on 10 Oct 2025) makes pricing goods in BTC risky for both merchants and consumers. Second, <strong>scalability limits</strong> ($\sim 4.6\text{ TPS}$ and $\sim 10$-minute block confirmation times vs. Visa's $1,700\text{ TPS}$) prevent instant checkout. Third, <strong>Proof-of-Work energy costs</strong> ($703\text{ kWh}$ per transaction) make small Satoshi micropayments economically inefficient. Fourth, <strong>transaction irreversibility</strong> removes consumer chargeback protection.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Volatility, $4.6\text{ TPS}$ throughput, $703\text{ kWh}/\text{txn}$ energy cost, and lack of chargebacks limit Bitcoin as retail money—motivating Stablecoins and CBDCs.
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 50–56</span>
+        </div>
+        <div class="qa-question">Q8. What common failure patterns link OneCoin, Thodex, FTX, and Hong Kong's JPEX scandal?</div>
+        <div class="qa-answer">
+          None of these disasters resulted from breaking SHA-256 or elliptic-curve cryptography; instead, all stemmed from <strong>centralized human fraud, regulatory evasion, and off-chain custody abuse</strong>. OneCoin had no blockchain at all (an MLM Ponzi); Thodex and FTX were centralized platforms that commingled or stole customer deposits; and JPEX operated as an unlicensed exchange in Hong Kong using aggressive KOL/OTC marketing to lure over $2,700$ victims with fake "low-risk, high-return" promises before freezing withdrawals.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Most major crypto losses occur at centralized, unlicensed human intermediaries rather than within the underlying blockchain cryptography.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

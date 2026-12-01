@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 10: Technology Trends &amp; Course Review — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 10: Technology Trends &amp; Course Review</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 10: Technology Trends and Course Review</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • Gartner Hype Cycles (AI 2025 &amp; Agentic AI 2026), Top 10 Strategic Tech Trends 2026 &amp; Full Course Synthesis</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. Gartner Hype Cycle: 5 Phases &amp; Adoption Benchmarks</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phase</th>
+                  <th>Market &amp; Product Characteristics</th>
+                  <th>Adoption Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Innovation Trigger</strong></td>
+                  <td>R&amp;D breakthroughs, early startups, first VC funding rounds; no usable commercial products yet.</td>
+                  <td>$&lt; 1\%$ (R&amp;D / proof-of-concept)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Peak of Inflated Expectations</strong></td>
+                  <td>Early adopters investigate; 1st-gen products (high price, heavy customization); supplier proliferation &amp; mass media hype.</td>
+                  <td>Early adopters only</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Trough of Disillusionment</strong></td>
+                  <td>Negative press begins; supplier consolidation &amp; failures; 2nd/3rd VC rounds focus on surviving viable vendors.</td>
+                  <td>$&lt; 5\%$ full adoption</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Slope of Enlightenment</strong></td>
+                  <td>2nd- and 3rd-generation out-of-the-box product suites emerge; enterprise methodologies &amp; best practices solidify.</td>
+                  <td>$5\% \to 20\%$</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Plateau of Productivity</strong></td>
+                  <td>Mainstream high-growth commercial adoption; clear ROI and proven operational standards.</td>
+                  <td><strong>$20\% \text{ to } 30\%$</strong> of potential audience</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Gartner AI Hype Cycle (June 2025):</strong>
+              <ul>
+                <li><em>Innovation Trigger:</em> Quantum AI ($&gt;10\text{ yrs}$), AI-Native Software Engineering, AI Governance Platforms, Embodied AI, World Models, FinOps for AI, AGI ($&gt;10\text{ yrs}$).</li>
+                <li><em>At the Peak:</em> <strong>AI Agents</strong>, <strong>AI-Ready Data</strong>, Sovereign AI, Multimodal AI, AI TRiSM, AI Engineering, Responsible AI.</li>
+                <li><em>Sliding into Trough:</em> ModelOps, Foundation Models, Synthetic Data, Edge AI, <strong>Generative AI</strong>.</li>
+                <li><em>Climbing the Slope:</em> Cloud AI Services, Knowledge Graphs, Model Distillation.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. Gartner Agentic AI Hype Cycle (2026) &amp; Key Positions</div>
+          <ul>
+            <li><strong>Agentic AI Hype Cycle Placement (Sept 2026):</strong>
+              <ul>
+                <li><em>Innovation Trigger:</em> Computer Use for AI Agents, Guardian Agent, Agentic Commerce, Agentic Browser, Agent Marketplace, AI Agent Communication Protocols, Context Graphs, Domain-Specific AI Agents, Agentic AI Governance.</li>
+                <li><em>Peak of Inflated Expectations:</em> <strong>AI Coding Agents</strong>, <strong>Multiagent Systems</strong>, Agentic Analytics, <strong>Model Context Protocol (MCP)</strong>, <strong>Agentic AI</strong>, Machine Customers.</li>
+              </ul>
+            </li>
+            <li><strong>Gartner's 3 Key Positions on AI (2025) &amp; Agentic AI (2026):</strong>
+              <ol>
+                <li><strong>Failure Rate &amp; Agent-Washing:</strong> Over <strong>$70\%$</strong> of enterprise agentic AI initiatives will fail by 2029 due to <em>"agent washing"</em> (rebranding legacy RPA/automation tools as AI agents) and neglecting use-case optimization, risk tolerance, compliance, and auditability.</li>
+                <li><strong>Adoption &amp; Semi-Autonomous Reality:</strong> Only <strong>$17\%$</strong> of organizations have deployed AI agents ($42\%$ plan within 12 months; $22\%$ in the following year). Fully autonomous agents are not ready for most enterprise workflows—<strong>semi-autonomous deployments</strong> with human oversight are required.</li>
+                <li><strong>AI-Ready Data &amp; Workforce Chaos:</strong> Speed amplifies underlying fragility without AI-ready data and AI engineering. Starting in 2028–2029, AI will create more jobs than it eliminates, while significantly transforming <strong>$&gt; 32\text{ million}$</strong> roles annually.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Gartner Top 10 Strategic Technology Trends (2026)</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Archetype</th>
+                  <th>Strategic Trends (#1–#10)</th>
+                  <th>Horizon &amp; Core Objective</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>The Architect</strong><br><em>(Digital Foundations)</em></td>
+                  <td>1. <strong>AI-Native Development Platforms</strong> (Now)<br>2. <strong>AI Supercomputing Platforms</strong> (Now)<br>3. <strong>Confidential Computing</strong> (Near)</td>
+                  <td>Build secure, scalable, high-speed AI-ready infrastructure &amp; hardware-isolated data processing.</td>
+                </tr>
+                <tr>
+                  <td><strong>The Synthesist</strong><br><em>(Value Orchestration)</em></td>
+                  <td>4. <strong>Multiagent Systems</strong> (Near)<br>5. <strong>Domain-Specific Language Models (DSLMs)</strong> (Now)<br>6. <strong>Physical AI</strong> (Near)</td>
+                  <td>Orchestrate specialized models, collaborating agents, and embodied robotics/sensors.</td>
+                </tr>
+                <tr>
+                  <td><strong>The Vanguard</strong><br><em>(Trust &amp; Governance)</em></td>
+                  <td>7. <strong>Preemptive Cybersecurity</strong> (Now)<br>8. <strong>Digital Provenance</strong> (Near)<br>9. <strong>AI Security Platforms</strong> (Near)<br>10. <strong>Geopatriation</strong> (Near)</td>
+                  <td>Proactive defense, content authenticity verification, AI guardrails, and sovereign data residency.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Deep-Dive Quantified Targets (Trends #1, #5, #7):</strong>
+              <ul>
+                <li><em>Trend #1 (AI-Native Dev):</em> By 2030, <strong>$80\%$</strong> of orgs shift large engineering teams into smaller AI-augmented <em>"tiny teams"</em>; <strong>$40\%$</strong> of enterprise app portfolios include custom AI-native apps (up from $2\%$ in 2025).</li>
+                <li><em>Trend #5 (DSLMs):</em> By 2028, <strong>$+60\%$</strong> of enterprise GenAI models will be domain-specific, and <strong>$30\%$</strong> of GenAI workloads will run on-premises or on-device.</li>
+                <li><em>Trend #7 (Preemptive Cybersecurity):</em> By 2030, <strong>$50\%$</strong> of security software spending goes to preemptive solutions (<em>3 Ds: Deny, Deceive, Disrupt</em>) as annual documented vulnerabilities surpass <strong>$1\text{ million}$</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. ECOM6013 Master Course Map &amp; Final Exam Logistics</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>Core Focus &amp; Related HKU Module</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Topics 1–2</strong></td>
+                  <td>E-Commerce foundations &amp; architecture; Internet protocols, TCP/IP, Web stack [<code>ICOM6012</code>].</td>
+                </tr>
+                <tr>
+                  <td><strong>Topics 3–4</strong></td>
+                  <td>E-Commerce presence, SDLC, design, testing; Security, encryption, PKI [<code>ICOM6034</code>, <code>ICOM6045</code>].</td>
+                </tr>
+                <tr>
+                  <td><strong>Topics 5–6</strong></td>
+                  <td>Mobile/wireless, BeiDou, Starlink LEO; E-Payment systems &amp; security [<code>ECOM7124</code>, <code>ECOM6016</code>].</td>
+                </tr>
+                <tr>
+                  <td><strong>Topics 7–8</strong></td>
+                  <td>Blockchain, BTC/ETH, Stablecoins, CBDC; NFT, IoT, VR/AR, Metaverse [<code>ECOM6023</code>, <code>FITE7409</code>, <code>ECOM7123</code>].</td>
+                </tr>
+                <tr>
+                  <td><strong>Topics 9–10</strong></td>
+                  <td>AI, Neural Networks, ML/DL, GenAI, LLMs, Agents; Gartner Trends &amp; Review [<code>ECOM7126</code>].</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <strong>Final Examination Details (Slide 23):</strong><br>
+            • <strong>Date &amp; Venue:</strong> 3 December 2026 • Loke Yew Hall, HKU Main Campus<br>
+            • <strong>Format:</strong> Open Book, Open Notes (50% of final grade; Assignments 20%, Mini-Project 30%)<br>
+            • <strong>Structure:</strong> Section A: MCQs (<strong>45%</strong>) + Section B: Short Questions (<strong>30%</strong>) + Section C: Discussion Question (<strong>25%</strong>)
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. Gartner Hype Cycle Framework: AI (2025) &amp; Agentic AI (2026)</h2>
+          <span class="slide-pill">Slides 1–9</span>
+        </div>
+        <p>The <strong>Gartner Hype Cycle</strong> models how emerging technologies mature through five predictable stages of market expectations and adoption: (1) <strong>Innovation Trigger</strong> (R&amp;D and early VC funding), (2) <strong>Peak of Inflated Expectations</strong> (mass media hype, supplier proliferation, expensive first-generation tools), (3) <strong>Trough of Disillusionment</strong> (negative press, vendor failures, under $5\%$ full adoption), (4) <strong>Slope of Enlightenment</strong> (second- and third-generation out-of-the-box suites and proven best practices), and (5) <strong>Plateau of Productivity</strong> (mainstream high-growth adoption reaching $20\%\text{–}30\%$ of the target market).</p>
+        <p>In Gartner's <strong>2025 AI Hype Cycle</strong>, <em>Generative AI</em> and <em>Foundation Models</em> have already crossed the peak and are sliding into the Trough of Disillusionment, while <em>AI Agents</em>, <em>AI-Ready Data</em>, and <em>AI Engineering</em> sit squarely at the Peak of Inflated Expectations. By the <strong>2026 Agentic AI Hype Cycle</strong>, specialized enablers—such as <em>Model Context Protocol (MCP)</em>, <em>AI Coding Agents</em>, <em>Multiagent Systems</em>, and <em>Machine Customers</em>—cluster at the peak, whereas <em>Agentic Commerce</em>, <em>Guardian Agents</em>, and <em>Context Graphs</em> are rising from the Innovation Trigger.</p>
+        <div class="callout warn">
+          <span class="callout-title">Gartner's Reality Check on Enterprise AI Agents</span>
+          Gartner warns that over <strong>$70\%$ of enterprise agentic AI projects will fail by 2029</strong> due to <em>"agent washing"</em> (vendors relabeling traditional RPA scripts as AI agents) and poor governance. While $17\%$ of firms have deployed agents today, enterprises must plan for <strong>semi-autonomous deployments</strong> with human-in-the-loop oversight rather than full autonomy.
+        </div>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Gartner Top 10 Strategic Technology Trends for 2026</h2>
+          <span class="slide-pill">Slides 10–17</span>
+        </div>
+        <p>Gartner organizes its <strong>Top 10 Strategic Technology Trends for 2026</strong> into three strategic leadership archetypes across <em>Now (1–3 years)</em> and <em>Near (3–5 years)</em> horizons:</p>
+        <ul>
+          <li><strong>The Architect (Foundations):</strong> <em>1. AI-Native Development Platforms</em> (empowering small "tiny teams" via prompt/vibe coding and agentic builders so $80\%$ of firms shrink large engineering teams into AI-augmented squads by 2030); <em>2. AI Supercomputing Platforms</em>; and <em>3. Confidential Computing</em>.</li>
+          <li><strong>The Synthesist (Value Orchestration):</strong> <em>4. Multiagent Systems</em>; <em>5. Domain-Specific Language Models (DSLMs)</em> (trained on specialized industry datasets for higher accuracy, regulatory compliance, and on-premises/on-device deployment—projected to represent $+60\%$ of enterprise GenAI models by 2028); and <em>6. Physical AI</em>.</li>
+          <li><strong>The Vanguard (Trust &amp; Governance):</strong> <em>7. Preemptive Cybersecurity</em> (shifting from reactive detection to AI-driven <strong>Deny, Deceive, and Disrupt</strong> defense as annual vulnerabilities surpass $1\text{ million}$ by 2030); <em>8. Digital Provenance</em>; <em>9. AI Security Platforms</em>; and <em>10. Geopatriation</em> (sovereign control over data and cloud infrastructure).</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. ECOM6013 Course Synthesis, Assessment Blueprint &amp; Epistemological Philosophy</h2>
+          <span class="slide-pill">Slides 18–26</span>
+        </div>
+        <p>Across Topics 1 through 10, ECOM6013 builds a full-stack understanding of modern digital commerce: starting from foundational business models and TCP/IP/Web infrastructure (Topics 1–2), through SDLC engineering, encryption/PKI security, wireless/LEO satellite mobility, and electronic payment/FPS clearing (Topics 3–6), to decentralized blockchain/stablecoins/CBDCs, spatial IoT/VR/AR/Metaverse interfaces, and machine learning/agentic AI trends (Topics 7–10).</p>
+        <div class="callout">
+          <span class="callout-title">Exam Strategy &amp; Closing Philosophy (Delors &amp; Confucius)</span>
+          The Final Examination on <strong>3 December 2026 at Loke Yew Hall</strong> is <strong>Open Book, Open Notes</strong> ($45\%$ MCQs, $30\%$ Short Questions, $25\%$ Discussion Question), rewarding structured synthesis and critical judgment over rote memorization. The course concludes with Jacques Delors' <em>Four Pillars of Education</em> (learning to know, to do, to be, to live together) and Confucius' timeless principle: <em>"知之為知之，不知為不知，是知也"</em> — knowing what you know, and knowing what you don't know, is true knowledge.
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 3</span>
+        </div>
+        <div class="qa-question">Q1. What are the five phases of the Gartner Hype Cycle, and how do adoption rates and product maturity evolve across them?</div>
+        <div class="qa-answer">
+          The five phases are: (1) <strong>Innovation Trigger</strong> (R&amp;D and initial VC funding); (2) <strong>Peak of Inflated Expectations</strong> (media hype, supplier proliferation, expensive 1st-gen products requiring heavy customization); (3) <strong>Trough of Disillusionment</strong> (negative press, supplier failures/consolidation, with $&lt;5\%$ full audience adoption); (4) <strong>Slope of Enlightenment</strong> (2nd/3rd-generation out-of-the-box product suites and documented best practices); and (5) <strong>Plateau of Productivity</strong> (mainstream high-growth adoption reaching <strong>$20\% \text{ to } 30\%$</strong> of the potential audience).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Technologies move from media hype at the Peak ($&lt;5\%$ adoption in the Trough) to standardized out-of-the-box suites at the Plateau ($20\text{–}30\%$ adoption).
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 6 &amp; 8</span>
+        </div>
+        <div class="qa-question">Q2. What is "agent washing," and why does Gartner predict over 70% of enterprise agentic AI initiatives will fail by 2029?</div>
+        <div class="qa-answer">
+          <strong>Agent washing</strong> occurs when vendors rebrand legacy automation tools and traditional Robotic Process Automation (RPA) scripts as "AI agent platforms" without genuine autonomous reasoning capabilities. Gartner projects over <strong>$70\%$ failure by 2029</strong> because agent washing confuses buyers and organizations deploy agents without use-case optimization, risk tolerance alignment, compliance guardrails, or human-supervised <strong>semi-autonomous</strong> workflows.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Enterprises must look past RPA "agent washing" and deploy human-supervised, semi-autonomous agents backed by clear audit and compliance controls.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 11–12</span>
+        </div>
+        <div class="qa-question">Q3. How are Gartner's Top 10 Strategic Technology Trends for 2026 categorized into three leadership roles?</div>
+        <div class="qa-answer">
+          Gartner groups the 10 trends into three archetypes: (1) <strong>The Architect</strong> (building scalable foundations: <em>AI-native development platforms, AI supercomputing platforms, confidential computing</em>); (2) <strong>The Synthesist</strong> (orchestrating specialized value: <em>multiagent systems, domain-specific language models, physical AI</em>); and (3) <strong>The Vanguard</strong> (elevating trust and governance: <em>preemptive cybersecurity, digital provenance, AI security platforms, geopatriation</em>).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Successful 2026 technology strategy balances infrastructure architecture (Architect), multi-model orchestration (Synthesist), and proactive security/sovereignty (Vanguard).
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 13 &amp; 15</span>
+        </div>
+        <div class="qa-question">Q4. What are AI-Native Development Platforms and Domain-Specific Language Models (DSLMs), and how will they reshape enterprise IT by 2028–2030?</div>
+        <div class="qa-answer">
+          <strong>AI-Native Development Platforms</strong> use generative AI ("one-shot" prompts, "vibe coding," and coding agents) to let small <em>"tiny teams"</em> build software rapidly—driving $80\%$ of organizations to transition large engineering teams into smaller AI-augmented squads and raising custom AI-native apps from $2\%$ (2025) to $40\%$ of enterprise portfolios by 2030. <strong>Domain-Specific Language Models (DSLMs)</strong> are trained on specialized industry datasets for higher accuracy and regulatory compliance, projected to account for $+60\%$ of enterprise GenAI models by 2028 (with $30\%$ running on-premises or on-device).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Enterprise AI is shifting from huge general-purpose cloud models and large dev teams toward compact, specialized DSLMs and AI-augmented "tiny teams."
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 17</span>
+        </div>
+        <div class="qa-question">Q5. What is Preemptive Cybersecurity (PCS), and what are its "3 Ds"?</div>
+        <div class="qa-answer">
+          <strong>Preemptive Cybersecurity (PCS)</strong> uses AI-driven predictive techniques to anticipate, block, and neutralize cyberattacks <em>before</em> they occur—replacing passive post-breach detection and response. Its <strong>3 Ds</strong> framework comprises: (1) <strong>Deny</strong> (advanced obfuscation and preemptive exposure management), (2) <strong>Deceive</strong> (advanced cyber deception and automated moving-target defense), and (3) <strong>Disrupt</strong> (predictive threat intelligence to neutralize attackers proactively), projected to capture $50\%$ of security software spending by 2030.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Preemptive Cybersecurity shifts defense from reactive incident response to proactive AI-driven Denial, Deception, and Disruption.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 4–9, 12–17</span>
+        </div>
+        <div class="qa-question">Q6. How do Gartner's 2025–2026 trends connect back to the core e-commerce infrastructure, security, and AI themes across ECOM6013?</div>
+        <div class="qa-answer">
+          Gartner's 2026 trends synthesize the entire ECOM6013 curriculum: <em>AI-Native Development Platforms</em> transform the Web SDLC (Topic 3); <em>Preemptive Cybersecurity, Digital Provenance, and Confidential Computing</em> address deepfakes, breaches, and PKI/encryption limits (Topics 4 &amp; 9); <em>Geopatriation</em> reflects cross-border data sovereignty and regulatory compliance like GDPR/PDPO/HK Cap. 656 (Topics 3 &amp; 7); and <em>Multiagent Systems, MCP, and Machine Customers</em> represent the next evolution of Web 3.0/agentic commerce (Topics 2 &amp; 9).
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Modern e-commerce engineering integrates AI-native software delivery, domain-specific models, agentic protocols (MCP), and preemptive zero-trust security.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

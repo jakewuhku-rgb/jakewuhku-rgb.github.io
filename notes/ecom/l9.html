@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOM6013 Topic 9: Artificial Intelligence &amp; Machine Learning — Master Study Suite</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warn: #b45309;
+      --warn-light: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .course-badge span {
+      background: var(--primary-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Fluid Container */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Views */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tab 1: Cheatsheet Grid */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card ul, .card ol, .chapter-block ul, .chapter-block ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card li, .chapter-block li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Responsive Tables */
+    .table-responsive {
+      overflow-x: auto;
+      width: 100%;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 480px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fcfdfe;
+    }
+
+    /* Tab 2: Detailed Summary */
+    .chapter-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-header h2 {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      color: var(--text);
+    }
+
+    .slide-pill {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+      margin: 14px 0 6px;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      font-size: 0.95rem;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Tab 3: Q&A Bank */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-explicit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-inferred {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .badge-slide {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .qa-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .qa-answer {
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .key-takeaway {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .key-takeaway strong {
+      color: var(--primary);
+    }
+
+    code {
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 12px;
+      }
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-block, .card, .qa-card {
+        padding: 16px 14px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Print & PDF Export Optimization */
+    @media print {
+      .sticky-header {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000;
+        box-shadow: none !important;
+      }
+      .tab-view {
+        display: block !important;
+        page-break-after: always;
+      }
+      .card, .chapter-block, .qa-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="nav-inner">
+      <div class="course-badge">
+        <span>ECOM6013</span>
+        <div>Topic 9: Artificial Intelligence &amp; Machine Learning</div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="tab-cheatsheet" onclick="switchTab('tab-cheatsheet', this)">1. Exam Fast-Review Cheatsheet</button>
+        <button class="tab-btn" data-target="tab-summary" onclick="switchTab('tab-summary', this)">2. Detailed Course Summary</button>
+        <button class="tab-btn" data-target="tab-qa" onclick="switchTab('tab-qa', this)">3. Complete Slide Q&amp;A Bank</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Topic 9: Artificial Intelligence and Machine Learning</h1>
+      <p>ECOM6013 E-Commerce Technologies (2026–27) • Prof. Paul Cheung (HKU) • AI History, Neural Networks, ML Paradigms, Generative AI, ReAct Agents &amp; State of AI 2026</p>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: EXAM FAST-REVIEW CHEATSHEET
+         ========================================================= -->
+    <div id="tab-cheatsheet" class="tab-view active">
+      <div class="cheatsheet-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+          <div class="card-title">1. AI Taxonomy, Milestones &amp; Neural Network Architectures</div>
+          <ul>
+            <li><strong>Four Core Sub-Disciplines of AI (Slide 32):</strong>
+              <ol>
+                <li><strong>Supervised Learning:</strong> Training models on labeled input-output pairs (classification, regression, fraud detection).</li>
+                <li><strong>Unsupervised Learning:</strong> Discovering hidden structure/clusters in unlabeled data.</li>
+                <li><strong>Reinforcement Learning (RL):</strong> Learning optimal actions via environment rewards—exemplified by DeepMind's <strong>AlphaGo</strong> (defeated Lee Sedol $4\text{–}1$ in Mar 2016; defeated Ke Jie in Wuzhen in May 2017) and <strong>AlphaGo Zero</strong> (self-play from scratch without human game data).</li>
+                <li><strong>Generative AI:</strong> Foundation models synthesizing novel text, images, code, audio, and video.</li>
+              </ol>
+            </li>
+            <li><strong>Historical AI Milestones (Slide 4):</strong> Sony AIBO (1999) $\to$ DARPA Grand Challenge (2004) $\to$ Google self-driving car (2009) $\to$ Quill NLG (2010) $\to$ Apple Siri &amp; IBM Watson Jeopardy! (2011) $\to$ OpenAI founded with $\$1\text{B}$ &amp; Stanford AI100 launched (2015) $\to$ DeepMind AlphaGo (2016) $\to$ Scaling Era &amp; Open-Weights Frontier (2025–2026).</li>
+            <li><strong>Neural Networks &amp; Asimov Zoo (Slides 7–9):</strong> Inspired by the human brain ($\sim 100\text{ billion}$ parallel neurons connected via dendrites, cell body/nucleus, axon, and synapses). Key architectures: <code>Perceptron (P)</code>, <code>Feed Forward (FF/DFF)</code>, <code>Deep Convolutional Network (DCN)</code>, <code>RNN / LSTM / GRU</code>, <code>Autoencoders (AE/VAE)</code>, <code>Generative Adversarial Network (GAN)</code>, and <strong><code>Attention Network (AN)</code></strong> (foundation of Transformers).</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <div class="card-title">2. Traditional Programming vs. ML vs. Generative AI</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Traditional Rule-Based</th>
+                  <th>Traditional ML</th>
+                  <th>Generative AI / Foundation Models</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Core Mechanism</strong></td>
+                  <td>Humans hand-code explicit <code>if-then</code> rules; breaks when adversaries adapt (e.g., spam changing <code>"4U"</code> $\to$ <code>"For U"</code>).</td>
+                  <td>Trains statistical algorithms on data to learn patterns without explicit programming (Arthur Samuel, 1959).</td>
+                  <td>Trains deep neural networks (Transformers, GANs, Diffusion) on massive corpora to generate novel outputs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data &amp; Training</strong></td>
+                  <td>No training phase; high manual maintenance.</td>
+                  <td>Labeled data (supervised) or unlabeled data (unsupervised); moderate compute.</td>
+                  <td>Massive multimodal datasets; computationally intensive pre-training + RL post-training (RLHF/GRPO).</td>
+                </tr>
+                <tr>
+                  <td><strong>Output &amp; Roles</strong></td>
+                  <td>Deterministic rule execution.</td>
+                  <td>Predictions, classifications, fraud scores, recommendations (data scientists, fraud analysts).</td>
+                  <td>Original text, images, code, synthetic data (developers, marketers, artists, customer service).</td>
+                </tr>
+                <tr>
+                  <td><strong>Key Limitation</strong></td>
+                  <td>Rigid; brittle to unseen variations.</td>
+                  <td>Requires feature engineering; narrow task scope.</td>
+                  <td>Hallucinations, low interpretability, high energy/compute cost, copyright &amp; bias risks.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <div class="card-title">3. Traditional LLM vs. ReAct Agentic AI &amp; Interoperability Protocols</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Architecture</th>
+                  <th>Execution Loop</th>
+                  <th>Capabilities &amp; Governance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Traditional LLM Interaction</strong></td>
+                  <td>Single-turn linear flow: <code>User Prompt</code> $\to$ <code>LLM</code> $\to$ <code>Static Answer</code>.</td>
+                  <td>No external tool execution, no live state updates, no iterative self-correction.</td>
+                </tr>
+                <tr>
+                  <td><strong>ReAct / Agentic AI (Princeton &amp; Google)</strong></td>
+                  <td>Iterative closed loop until goal completion:<br><code>Goal</code> $\to$ <code>Reasoning</code> $\to$ <code>Action (Tool Call)</code> $\to$ <code>Observe Result</code> $\to$ <code>Update State</code> $\to$ <code>Re-reason</code>.</td>
+                  <td>Executes multi-step workflows (search, DB queries, code compilers, API calls); task duration doubling every $\sim 7\text{ months}$ (METR).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Emerging Agentic Standards &amp; Memory (Slide 41):</strong>
+              <ul>
+                <li><strong>Interoperability Protocols:</strong> <code>MCP</code> (Model Context Protocol — connecting models to external tools/data), <code>A2A</code> (Agent-to-Agent cross-platform communication), and <code>ACP</code> (local network agent protocol).</li>
+                <li><strong>Agent Memory &amp; RPA Convergence:</strong> Context graphs (Zep, Letta, Magma) + biologically inspired <em>"technology of forgetting"</em>; convergence with Robotic Process Automation (RPA) governed by <strong>"governance as code"</strong> to prevent hallucinated actions.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <div class="card-title">4. Quantitative AI Benchmarks, Energy &amp; 2026 Industry Reality</div>
+          <div class="formula-box">
+            <strong>Reasoning Energy &amp; Cost Scaling Benchmarks (2026):</strong>
+            $$E_{\text{reasoning}} \approx (10\times \text{ to } 30\times) \, E_{\text{non-reasoning}} \quad (\text{for a } 1,000\text{-word essay})$$
+            $$\text{Local Small Models } (&lt;150\text{B params}) \approx 5.3\times \text{ more energy-efficient than cloud models}$$
+          </div>
+          <ul>
+            <li><strong>Hardware &amp; Power Bottlenecks (Slides 39, 43–44):</strong>
+              <ul>
+                <li><strong>Nvidia Rubin GPU:</strong> Consumes $2.3\text{ kW}$ ($+2\times$ power) but generates <strong>$10\times$ more AI tokens per dollar</strong> and cools with $45^\circ\text{C}$ ambient water (eliminating energy-heavy chillers).</li>
+                <li><strong>Grid vs. Compute Bottleneck:</strong> BigTech invested $\$300\text{B}+$ in data centers in 2025; data centers will consume $\sim 10\%$ of global electricity by 2030, making the <strong>power grid</strong> the binding constraint and forcing <strong>BYOE (Bring Your Own Energy)</strong> power plants and space-based orbital data centers (Lumen Orbit, Loft Orbital, Axiom).</li>
+                <li><strong>GPU Depreciation Mismatch:</strong> Accounting depreciation runs $5\text{–}6\text{ years}$ vs. $2\text{–}3\text{ years}$ effective operational lifespan.</li>
+              </ul>
+            </li>
+            <li><strong>Open-Weights Disruption &amp; Enterprise ROI Gap (Slides 43–44):</strong> Chinese open-weight models dominate global inference traffic—<strong>DeepSeek ($42\%$ of processed tokens)</strong> and <strong>Qwen ($16\%$)</strong>—rivaling frontier proprietary models (GPT-5.2, Gemini 3, Claude Code) at a fraction of training cost (Llama3 70B $\sim \$1\text{–}2\text{M}$; fine-tuning from $\$500$). Yet while <strong>$88\%$</strong> of organizations use GenAI, <strong>$&lt; 10\%$</strong> scale successfully due to <strong>$88\text{–}95\%$ pilot failure rates</strong> driven by hallucinations and poor data readiness.</li>
+          </ul>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card full-width">
+          <div class="card-title">5. Key 2025–2026 Research Breakthroughs &amp; Responsible AI Governance</div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Breakthrough / Governance Pillar</th>
+                  <th>Technical Significance &amp; E-Commerce Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>DeepSeek-R1 &amp; GRPO</strong></td>
+                  <td>Incentivizes LLM reasoning via <em>Group Relative Policy Optimization (GRPO)</em> and <em>RL with Verifiable Rewards (RLVR)</em>—eliminating separate critic models and achieving SOTA reasoning with open weights.</td>
+                </tr>
+                <tr>
+                  <td><strong>Qwen3 &amp; Compact Models</strong></td>
+                  <td>Combines Gated DeltaNet + Attention with Ultra-Sparse MoE; compact models like <code>Qwen3-VL 4B</code> ($\sim 8\text{ GB}$ RAM) surpass $60\%$ on MMLU-Pro, enabling local laptop/edge deployment.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tiny Recursive Model (TRM) &amp; ScaleRL</strong></td>
+                  <td>7M-parameter recursive network outperforming giant LLMs on ARC-AGI logic puzzles; <em>ScaleRL</em> unifies RLHF/RLAIF into predictable compute-scaling laws.</td>
+                </tr>
+                <tr>
+                  <td><strong>World Models, SAM 3D &amp; Quantum</strong></td>
+                  <td><em>Dreamer 4</em> trains agents in scalable world models on 1 A100 GPU (vs. 720 GPUs for OpenAI VPT); <em>SAM 3D</em> reconstructs 3D e-commerce products from single cluttered images; <em>Hybrid Quantum Transformer</em> replaces $10\%+$ classical parameters using 10 qubits.</td>
+                </tr>
+                <tr>
+                  <td><strong>GenAI Risks &amp; 5 Best Practices</strong></td>
+                  <td><strong>6 Key Risks (Slide 23):</strong> Copyright infringement, data privacy violations, algorithmic discrimination, deepfakes ("seeing is no longer believing"), phony messaging, deceptive practices.<br><strong>5 Best Practices (Slide 26):</strong> (1) Label all AI-generated content; (2) Vet credibility via primary sources; (3) Audit for bias; (4) Verify AI-generated code/content with dedicated tools; (5) Know each tool's strengths &amp; limits.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: DETAILED COURSE SUMMARY
+         ========================================================= -->
+    <div id="tab-summary" class="tab-view">
+
+      <!-- Chapter 1 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>1. AI Evolution, DeepMind AlphaGo &amp; Neural Network Foundations</h2>
+          <span class="slide-pill">Slides 1–9</span>
+        </div>
+        <p>Artificial Intelligence has progressed from early robotics and rule engines (Sony AIBO 1999, DARPA 2004, IBM Watson 2011, Siri 2011) to deep reinforcement learning and foundation models. A watershed moment occurred when Google DeepMind's <strong>AlphaGo</strong> defeated world champion Lee Sedol ($4\text{–}1$ in March 2016) and Ke Jie (May 2017), followed by <strong>AlphaGo Zero</strong>, which mastered Go from scratch purely via self-play without human game records.</p>
+        <p>Modern deep learning draws inspiration from the human brain's $\sim 100\text{ billion}$ parallel neurons (receiving signals via <em>dendrites</em>, processing in the <em>cell body</em>, and transmitting across <em>axons</em> and <em>synapses</em>). As cataloged in the <em>Neural Network Zoo</em>, specialized architectures address distinct data structures: <strong>Deep Convolutional Networks (DCNs)</strong> for computer vision, <strong>RNNs/LSTMs/GRUs</strong> for sequences, <strong>GANs</strong> (a generator pitted against a discriminator) for synthetic media, and <strong>Attention Networks</strong> (Transformers) for modern language and multimodal reasoning.</p>
+      </article>
+
+      <!-- Chapter 2 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>2. Machine Learning vs. Generative AI &amp; Enterprise Use Cases</h2>
+          <span class="slide-pill">Slides 10–27</span>
+        </div>
+        <p>Coined by Arthur Samuel (1959), <strong>Machine Learning</strong> gives computers the ability to learn from data without explicit hard-coded rules. In an email spam filter, traditional rule-based programs fail whenever spammers tweak text (e.g., changing <code>"4U"</code> to <code>"For U"</code>), whereas an ML pipeline continuously retrains on updated data to adapt automatically.</p>
+        <ul>
+          <li><strong>Traditional AI/ML vs. Generative AI:</strong> Traditional ML focuses on predictive/analytical tasks (fraud detection, churn classification, recommendation engines), while <strong>Generative AI</strong> (ChatGPT, DeepSeek R1, Midjourney, DALL-E, Codex) synthesizes brand-new text, poetry, images, interactive data visualizations (such as DeepSeek R1 generating a Python world map of the 12 most populous nations in 17 seconds), and software code from natural-language prompts.</li>
+          <li><strong>Risks &amp; Governance:</strong> GenAI introduces six major enterprise risks—<em>deepfakes, copyright infringement, data privacy leaks, discrimination/bias, phony messaging, and deceptive practices</em>—requiring organizations to label AI outputs, verify primary sources, audit bias, and validate AI-written code.</li>
+        </ul>
+      </article>
+
+      <!-- Chapter 3 -->
+      <article class="chapter-block">
+        <div class="chapter-header">
+          <h2>3. Agentic AI (ReAct), Interoperability Protocols &amp; State of AI 2026</h2>
+          <span class="slide-pill">Slides 28–46</span>
+        </div>
+        <p>While a <strong>Traditional LLM</strong> operates as a single-turn Q&amp;A engine with no external side effects, <strong>Agentic AI</strong>—exemplified by the <strong>ReAct (Reasoning + Acting)</strong> framework—executes an iterative autonomous loop: defining a goal, reasoning about the next step, invoking external tools/APIs, observing feedback, updating state/memory, and re-planning until completion.</p>
+        <div class="callout">
+          <span class="callout-title">Key Strategic Findings from the State of AI 2026 Reports</span>
+          1. <strong>Open-Weights Shift:</strong> Chinese open-weight models—led by <strong>DeepSeek ($42\%$ of inference tokens)</strong> and <strong>Qwen ($16\%$)</strong>—have displaced Western defaults for cost-efficient deployment, while specialized models differentiate by strength (Claude Code for coding, Kimi K2 for creative writing, Nova for customer service).<br>
+          2. <strong>Agent Protocols &amp; Memory:</strong> Standardized protocols—<strong>MCP</strong> (tools), <strong>A2A</strong> (cross-platform agents), and <strong>ACP</strong> (local agents)—are maturing alongside context-graph memory and "governance as code" guardrails.<br>
+          3. <strong>The Enterprise ROI &amp; Power-Grid Bottlenecks:</strong> Although $88\%$ of firms experiment with GenAI, $88\text{–}95\%$ of pilots fail to scale due to hallucinations and data-readiness gaps. Meanwhile, reasoning models consume $10\text{–}30\times$ more energy than non-reasoning models, making electrical grid capacity the primary constraint on AI growth and driving <strong>Bring Your Own Energy (BYOE)</strong> data centers, efficient Nvidia Rubin cooling, and compact local models ($&lt;8\text{B}\text{–}150\text{B}$ parameters).
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =========================================================
+         TAB 3: COMPLETE SLIDE Q&A KNOWLEDGE BANK
+         ========================================================= -->
+    <div id="tab-qa" class="tab-view">
+
+      <!-- Q1 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 10–11</span>
+        </div>
+        <div class="qa-question">Q1. What is Machine Learning, and why does it outperform traditional rule-based programming for tasks like spam filtering?</div>
+        <div class="qa-answer">
+          Defined by Arthur Samuel (1959) as <em>"a field of study that gives computers the ability to learn without being explicitly programmed,"</em> <strong>Machine Learning</strong> trains statistical models on historical data rather than relying on manually coded <code>if-then</code> rules. When spammers alter patterns (e.g., changing <code>"4U"</code> to <code>"For U"</code>), rule-based programs require constant manual rewrites, whereas ML pipelines automatically retrain on new labeled examples to adapt without human rule engineering.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> ML replaces brittle, manually maintained rule sets with data-driven models that automatically adapt to evolving patterns.
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 13–14, 23</span>
+        </div>
+        <div class="qa-question">Q2. How do Traditional AI/ML and Generative AI differ in purpose, architecture, and e-commerce applications?</div>
+        <div class="qa-answer">
+          <strong>Traditional AI/ML</strong> uses supervised or unsupervised learning to analyze existing data, classify patterns, detect fraud, and power product recommendation engines. <strong>Generative AI</strong> uses deep neural architectures (Transformers, GANs, Diffusion models) trained on vast multimodal datasets to synthesize brand-new content—including customer chat responses, marketing copy, product images, synthetic datasets, and software code.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Traditional ML predicts and classifies existing data; Generative AI synthesizes novel text, visuals, and code.
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slide 30</span>
+        </div>
+        <div class="qa-question">Q3. How does a ReAct / Agentic AI system differ from a traditional single-turn LLM interaction?</div>
+        <div class="qa-answer">
+          A <strong>Traditional LLM</strong> follows a passive, single-turn pipeline: a user asks a question, the LLM processes the prompt in isolation, and generates a text answer without taking external actions. By contrast, a <strong>ReAct (Reasoning + Acting) Agent</strong> operates in an iterative closed loop—breaking down a goal, reasoning about the next step, invoking external tools (APIs, databases, web search, code execution), observing the tool output, updating its internal state, and repeating until the objective is achieved.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Traditional LLMs answer questions in one pass; ReAct Agents combine chain-of-thought reasoning with iterative tool execution and state updates.
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-explicit">[Explicit]</span>
+          <span class="badge badge-slide">Slides 23 &amp; 26</span>
+        </div>
+        <div class="qa-question">Q4. What are the major risks of Generative AI, and what five best practices should organizations follow?</div>
+        <div class="qa-answer">
+          The six primary risks are <strong>copyright infringement, data privacy violations, algorithmic discrimination, deepfakes, phony messaging, and deceptive practices</strong>. To mitigate them, organizations should follow five best practices: (1) <strong>label</strong> all AI-generated content affecting employees/customers; (2) <strong>vet credibility</strong> against primary sources; (3) monitor and mitigate <strong>bias</strong>; (4) <strong>double-check AI-generated code and content</strong> using dedicated verification software; and (5) understand the specific strengths and limitations of each AI tool.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Enterprise GenAI requires transparency labeling, primary-source fact-checking, bias audits, and automated code/output verification.
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 39–44</span>
+        </div>
+        <div class="qa-question">Q5. Why is the electrical power grid—rather than GPU compute—identified as the binding constraint on AI infrastructure in 2026?</div>
+        <div class="qa-answer">
+          While chip architectures like Nvidia's Rubin GPU deliver $10\times$ more tokens per dollar and eliminate water chillers via $45^\circ\text{C}$ ambient cooling, frontier reasoning models consume $10\text{–}30\times$ more watt-hours per output than standard LLMs, and BigTech invested $\$300\text{B}+$ in data centers in 2025 alone (projected to reach $\sim 10\%$ of global electricity by 2030). Because utility transmission grids cannot expand fast enough to supply gigawatt-scale campuses, power grid interconnection has become the primary bottleneck—forcing operators to adopt <strong>Bring Your Own Energy (BYOE)</strong> on-site power plants, compact local models ($5.3\times$ more efficient), and experimental orbital space data centers.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Gigawatt data-center demand and energy-hungry reasoning models have shifted AI's bottleneck from silicon supply to electrical grid capacity.
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="qa-card">
+        <div class="qa-meta">
+          <span class="badge badge-inferred">[Inferred Core]</span>
+          <span class="badge badge-slide">Slides 41–44</span>
+        </div>
+        <div class="qa-question">Q6. Why do 88–95% of enterprise GenAI pilots fail to scale despite 88% organizational adoption, and how do protocols like MCP and "governance as code" help?</div>
+        <div class="qa-answer">
+          Although $88\%$ of enterprises experiment with GenAI, fewer than $10\%$ reach production scale because standalone chatbots suffer from <strong>hallucinations, lack of proprietary data readiness, and disconnected enterprise workflows</strong>. Standardized integration protocols—such as <strong>MCP</strong> (connecting models safely to enterprise tools/databases) and <strong>A2A</strong>—combined with <strong>"governance as code"</strong> (deterministic policy guardrails and RPA triggers bounding agent actions) bridge the gap between ad-hoc chat demos and reliable, auditable enterprise ROI.
+        </div>
+        <div class="key-takeaway">
+          <strong>Key Takeaway:</strong> Scaling GenAI from pilot to ROI requires clean enterprise data, standardized tool protocols (MCP), and deterministic "governance as code" guardrails.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchTab(targetId, btnElement) {
+      document.querySelectorAll('.tab-view').forEach(function(view) {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add('active');
+      }
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
